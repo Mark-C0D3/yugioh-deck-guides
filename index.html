@@ -269,6 +269,13 @@ dialog::backdrop{background:rgba(8,6,12,.75)}
 .mrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .mrow a{text-decoration:none;font:700 22px "Barlow Condensed",sans-serif}.mrow a:hover{color:var(--acc)}
 .mrow .sc{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin-top:8px}
+.hcard{position:relative;display:inline-block}
+.hand .hcard button,.st .row .hcard button{width:76px;padding:0;border:0;background:none;cursor:pointer;display:block}
+.st .row .hcard button{width:64px}
+.hv{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font:700 12px/20px Barlow,sans-serif;font-style:normal;padding:0 7px;border-radius:10px;background:#1f6f5c;color:#e6fff7;white-space:nowrap;pointer-events:none}
+.hv.no{background:var(--acc);color:#1a0b0a}
+.st.bad:before{background:#7a2a30;color:#ffc2bb}
+.mis{margin-top:8px!important;padding:8px 12px;border-radius:8px;background:#35151a;border:1px solid #7a2a30;font-size:15px}
 @media(max-width:820px){.up,.three,.myhead,.mrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -358,7 +365,7 @@ function boardHTML(d){
 const WHERE={h:'kommt auf die Hand',g:'geht in den Friedhof',b:'wird verbannt',x:'geht offen ins Extra Deck',d:'geht zurück ins Deck',gone:'verlässt das Feld',f:'wird als Feldzauber aktiviert',m:'wird beschworen',e:'wird in die Extra-Monsterzone beschworen',s:'wird aktiviert',o:'landet auf der Seite des Gegners'};
 function who(i){return i===-1?'<b>Beliebige Karte</b>':typeof i==='string'?'<b>'+esc(i)+'</b>':chip(i)}
 function mvText([k,i,z]){const [zn,...m]=z.split('+'),b=zn.replace(/\d/,'');let w=m.includes('u')?'wird Xyz-Material':m.includes('f')?'wird verdeckt gesetzt':(WHERE[b]||zn);if(m.includes('d')&&b!=='d')w+=' (aus dem Deck)';return who(i)+' '+w}
-function Board(root,d,al){al=al||[];
+function Board(root,d,al,ttl){al=al||[];
  const bd=root.querySelector('.bd'),layer=root.querySelector('.layer'),bp=root.querySelector('.bp'),ctl=root.querySelector('.ctl'),prog=root.querySelector('.prog');
  const ST=d.board.steps,L=ST.length,els=new Map(),cnt={},SPD=[[1,'normal'],[1.7,'schnell'],[.6,'langsam']];
  let S,ord=0,n=0,playing=false,busy=false,tok=0,pid=0,si=0,sp=1,shown=[0,null];
@@ -400,7 +407,7 @@ function Board(root,d,al){al=al||[];
   else{h='<p class="sn">Schritt '+j+' von '+L+'</p><p>'+rich(d.combo.steps[j-1][1])+'</p><ol class="mv">'+ST[j-1].map((m,x)=>'<li class="'+(hot==null?'':x===hot?'on':x>hot?'wait':'')+'">'+mvText(m)+'</li>').join('')+'</ol>';
    if(j===L&&hot==null)h+='<div class="endbox"><h3>Dein Feld am Ende</h3><p>'+rich(d.combo.et)+'</p></div>'}
   const A=j>0?al[j-1]:null;
-  if(A&&A.length)h+='<div class="alert"><p class="sn">Hier kann der Gegner stören</p><ul>'+A.map(a=>'<li>'+chip(a.i)+' <span class="pc">'+a.pct+'%</span> '+esc(a.why)+'</li>').join('')+'</ul></div>';
+  if(A&&A.length)h+='<div class="alert"><p class="sn">'+(ttl||'Hier kann der Gegner stören')+'</p><ul>'+A.map(a=>'<li>'+chip(a.i)+(a.pct?' <span class="pc">'+a.pct+'%</span>':'')+' '+esc(a.why)+'</li>').join('')+'</ul></div>';
   bp.innerHTML=h;
   let hx=bd.querySelector('.htx');if(!hx){hx=document.createElement('div');hx.className='htx';bd.appendChild(hx)}
   hx.innerHTML=A&&A.length?A.map(a=>'<img alt="" src="'+IMG(a.i)+'">').join(''):'';
@@ -747,10 +754,37 @@ function myRender(){
  '</div></section>'+
  '<section class="band alt"><div class="wrap"><h2>Deine Liste</h2><div class="dsec"><h3>Main Deck · '+dk.main.length+'</h3>'+grid(dk.main)+(dk.extra.length?'<h3>Extra Deck · '+dk.extra.length+'</h3>'+grid(dk.extra):'')+(dk.side.length?'<h3>Side Deck · '+dk.side.length+'</h3>'+grid(dk.side):'')+'</div></div></section>'+
  '<section class="band" id="mycmpsec"><div class="wrap"><h2>Vergleich mit den Top-Listen</h2><div class="vsbar" style="margin:0 0 22px"><label>Vergleichen mit<select id="mycmp">'+D.map(d=>'<option value="'+d.s+'"'+(d.s===MYS.cmp?' selected':'')+'>'+esc(d.n)+' ('+Math.round((det.find(x=>x.d===d)||{sc:0}).sc*100)+' %)</option>').join('')+'</select></label></div><div id="mycmpbody"></div></div></section>'+
- '<section class="band alt"><div class="wrap"><h2>Starthand</h2><p class="note" style="margin:-8px 0 16px">Wahrscheinlichkeiten für die ersten 5 Karten (du beginnst) und 6 Karten (du bist Zweiter), bei '+dk.main.length+' Karten im Main Deck.</p><div id="myprob"></div></div></section>'+
- '<section class="band"><div class="wrap"><h2>Deine Hand-Traps gegen die Top-Decks</h2><p class="note" style="margin:-8px 0 18px">An welchem Schritt der Beispiel-Kombo jedes Top-Decks deine Hand-Traps aus dem Main Deck greifen. Beginnt der Gegner, ist das deine Chance.</p><div id="mymu"></div></div></section>';
+ '<section class="band alt" id="mycombo"></section>'+
+ '<section class="band"><div class="wrap"><h2>Starthand</h2><p class="note" style="margin:-8px 0 16px">Wahrscheinlichkeiten für die ersten 5 Karten (du beginnst) und 6 Karten (du bist Zweiter), bei '+dk.main.length+' Karten im Main Deck.</p><div id="myprob"></div></div></section>'+
+ '<section class="band alt"><div class="wrap"><h2>Deine Hand-Traps gegen die Top-Decks</h2><p class="note" style="margin:-8px 0 18px">An welchem Schritt der Beispiel-Kombo jedes Top-Decks deine Hand-Traps aus dem Main Deck greifen. Beginnt der Gegner, ist das deine Chance.</p><div id="mymu"></div></div></section>';
  document.title=e.name+' · Mein Deck';
- myCmp();myProb();myMu();
+ myCmp();myCombo();myProb();myMu();
+}
+
+function comboNeeds(d){
+ const seen=new Set(),opp=new Set(),keys=new Map(),first=new Map(),hand=new Set();
+ const use=(k,i,s,z)=>{if(typeof i!=='number'||i<0)return;if(!seen.has(k)){seen.add(k);if(z&&z[0]==='o'){opp.add(k);return}}if(opp.has(k))return;
+  if(!keys.has(i))keys.set(i,new Set());keys.get(i).add(k);if(s===0)hand.add(i);else if(!first.has(i))first.set(i,s)};
+ d.board.hand.forEach(([k,i])=>use(k,i,0,'h'));
+ d.board.steps.forEach((st,s)=>st.forEach(([k,i,z])=>use(k,i,s+1,z)));
+ return [...keys].map(([i,ks])=>({i,n:ks.size,s:first.get(i)||1,h:hand.has(i)}));
+}
+function myCombo(){
+ if(BD){BD.stop();BD=null}
+ const {dk}=MYS,d=D.find(x=>x.s===MYS.cmp),c=d.combo,have=countOf([...dk.main,...dk.extra]),sd=countOf(dk.side);
+ const need=comboNeeds(d),miss=need.filter(x=>(have.get(x.i)||0)<x.n).sort((a,b)=>a.s-b.s);
+ const L=d.board.steps.length,al=Array.from({length:L},()=>[]);
+ miss.forEach(x=>al[x.s-1].push({i:x.i,pct:0,why:(have.get(x.i)?'du spielst nur '+have.get(x.i)+'×, die Kombo braucht '+x.n+'×':'fehlt in deiner Liste')+(sd.get(x.i)?' (liegt in deinem Side)':'')}));
+ const tag=i=>{const h=have.get(i)||0;return h?'<em class="hv">×'+h+'</em>':'<em class="hv no">fehlt</em>'};
+ const stepMiss=s=>miss.filter(x=>x.s===s+1);
+ const el=document.getElementById('mycombo');
+ el.innerHTML='<div class="wrap"><h2>Kombo: '+esc(c.t)+'</h2><p class="note" style="margin:-8px 0 18px">Die Beispiel-Kombo aus dem '+esc(d.n)+'-Guide, geprüft gegen deine Liste. Wähle oben ein anderes Deck, um dessen Kombo zu sehen.</p>'+
+  (miss.length?'<div class="warn"><p><b>Dir '+(miss.length>1?'fehlen '+miss.length+' Karten':'fehlt 1 Karte')+' für diese Kombo.</b> '+(miss.some(x=>x.h)?'Die Starthand kannst du mit deiner Liste nicht ziehen. ':'')+'Ohne sie bricht die Kombo in Schritt '+miss[0].s+' ab.</p><p>'+miss.map(x=>chip(x.i)+' <span class="note" style="margin:0">'+(x.h?'Starthand, gebraucht in Schritt '+x.s:'Schritt '+x.s)+(have.get(x.i)?', du hast '+have.get(x.i)+' von '+x.n:'')+(sd.get(x.i)?', in deinem Side':'')+'</span>').join(' · ')+'</p></div>':'<div class="warn ok"><p><b>Diese Kombo kannst du mit deiner Liste spielen.</b> Alle '+need.length+' Karten, die sie braucht, sind in deinem Main oder Extra Deck.</p></div>')+
+  '<div class="hand" style="margin-top:20px"><span>Starthand:</span>'+c.hand.map(i=>i>=0?'<span class="hcard">'+pic(i)+tag(i)+'</span>':'').join('')+'<span>+ beliebige Karten</span></div>'+
+  boardHTML(d)+
+  '<h3 style="margin:30px 0 14px">Schritt für Schritt</h3><ol class="steps">'+c.steps.map((st,s)=>{const m=stepMiss(s);return '<li class="st'+(m.length?' bad':'')+'"><div><div class="row">'+st[0].map(i=>'<span class="hcard">'+pic(i)+(i>=0&&!have.get(i)&&need.some(x=>x.i===i)?'<em class="hv no">fehlt</em>':'')+'</span>').join('')+'</div><p>'+rich(st[1])+'</p>'+(m.length?'<p class="mis">Fehlt dir: '+m.map(x=>chip(x.i)).join(' ')+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
+  '<div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div></div>';
+ BD=Board(el,d,al,'Fehlt in deiner Liste');
 }
 function myCmp(){
  const {dk}=MYS,d=D.find(x=>x.s===MYS.cmp),have=countOf([...dk.main,...dk.extra]),side=countOf(dk.side);
@@ -833,7 +867,7 @@ document.getElementById('dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener('change',e=>{
  if(e.target.id==='myfile'){myFile(e.target.files[0]);return}
- if(e.target.id==='mycmp'){MYS.cmp=e.target.value;if(!MYS.touched)MYS.st=defStarters(D.find(x=>x.s===MYS.cmp),MYS.dk);myCmp();myProb();loadText(deckCards(D.find(x=>x.s===MYS.cmp))).then(ch=>{if(ch)refreshNames()});return}
+ if(e.target.id==='mycmp'){MYS.cmp=e.target.value;if(!MYS.touched)MYS.st=defStarters(D.find(x=>x.s===MYS.cmp),MYS.dk);myCmp();myCombo();myProb();loadText(deckCards(D.find(x=>x.s===MYS.cmp))).then(ch=>{if(ch)refreshNames()});return}
  if(e.target.dataset&&e.target.dataset.st){const i=+e.target.dataset.st;e.target.checked?MYS.st.add(i):MYS.st.delete(i);MYS.touched=true;document.getElementById('mystres').innerHTML=stRes();return}
 if(e.target.id==='va'||e.target.id==='vb')location.hash='#vs/'+document.getElementById('va').value+'/'+document.getElementById('vb').value});
 ['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest('#mydrop');if(z){e.preventDefault();z.classList.add('on')}}));
