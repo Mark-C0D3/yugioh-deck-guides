@@ -276,6 +276,11 @@ dialog::backdrop{background:rgba(8,6,12,.75)}
 .hv.no{background:var(--acc);color:#1a0b0a}
 .st.bad:before{background:#7a2a30;color:#ffc2bb}
 .mis{margin-top:8px!important;padding:8px 12px;border-radius:8px;background:#35151a;border:1px solid #7a2a30;font-size:15px}
+.xl{margin-top:30px}.xl h3{margin:0 0 12px}
+.xlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.xla{display:block;padding:14px 16px;border-radius:12px;border:1px solid #3a3346;background:#1b1724;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.xla:hover,.xla:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.xla b{display:block;font-size:17px;margin-bottom:4px;color:#fff}.xla span{font-size:14px;opacity:.8}
 @media(max-width:820px){.up,.three,.myhead,.mrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -331,6 +336,12 @@ function home(){
  document.title='Yu-Gi-Oh! Deck-Guides';
 }
 
+
+const XL={angelechy:['angelechgy',0,'Angelechy'],elfnote:['elfnote','elfnote','Elfnote'],toon:['toon',0,'Toon'],artmage:['artmage','artmage','Artmage'],unchained:['unchained',0,'Unchained'],'light-and-darkness-ritual':['light-and-darkness',0,'Light and Darkness'],'radiant-typhoon':['radiant-typhoon',0,'Radiant Typhoon'],'fairy-tail':['fairy-tail',0,'Fairy Tail'],'sky-striker':['sky-striker','sky-striker','Sky Striker'],'sacred-beasts':['sacred-beasts',0,'Sacred Beast'],'destiny-hero':['destiny-hero','archetype/destiny-hero','Destiny HERO'],witchcrafter:['witchcrafter','witchcrafter','Witchcrafter'],maliss:['maliss','maliss','Maliss'],'power-patron':['power-patron',0,'Power Patron'],blitzclique:['blitzclique','blitzclique','Blitzclique'],rokket:['rokket','rokket','Rokket'],branded:['branded','branded','Branded'],doomz:['doomz','doomz','DoomZ'],dracotail:['dracotail','dracotail','Dracotail'],'blue-eyes':['blue-eyes','blue-eyes','Blue-Eyes']};
+function moreCombos(d){const x=XL[d.s];if(!x)return '';const L=[['https://www.ygocombo.com/archetype/'+x[0],'YgoCombo','Viele TCG-Kombos aus echten Duellen, Schritt für Schritt']];
+ if(x[1])L.push(['https://yugiohcombo.com/'+x[1],'Yu-Gi-Oh! Combo Atlas','Ausführlicher Guide mit Starthand, Schritten und Endfeld']);
+ L.push(['https://www.masterduelmeta.com/tier-list/deck-types/'+encodeURIComponent(x[2]),'Master Duel Meta','Deck-Seite mit Community-Kombos (Master Duel, Banliste kann abweichen)']);
+ return '<div class="xl"><h3>Mehr '+esc(d.n)+'-Kombos</h3><div class="xlg">'+L.map(l=>'<a class="xla" href="'+l[0]+'" target="_blank" rel="noopener"><b>'+l[1]+' ↗</b><span>'+l[2]+'</span></a>').join('')+'</div><p class="note">Externe Seiten, nicht von dieser Seite geprüft.</p></div>'}
 function deck(d){
  const c=d.combo,maxp=100;
  const diff=['','Einsteiger','Mittel','Anspruchsvoll'][d.diff];
@@ -339,7 +350,7 @@ function deck(d){
  '<section class="band alt" id="board"><div class="wrap"><h2>Live-Board: '+esc(c.t)+'</h2><p class="note" style="margin:-8px 0 18px">Die Kombo läuft Zug für Zug auf dem Spielfeld ab. Tippe auf eine Karte, um ihren Effekt zu lesen. Mit den Pfeiltasten gehst du Schritt für Schritt vor und zurück.</p>'+boardHTML(d)+'</div></section>'+
  '<section class="band" id="plan"><div class="wrap"><h2>Spielplan</h2><div class="two"><div class="box"><h3>Wenn du beginnst</h3><p>'+rich(d.first)+'</p></div><div class="box"><h3>Wenn du als Zweiter spielst</h3><p>'+rich(d.second)+'</p></div></div></div></section>'+
  '<section class="band alt" id="karten"><div class="wrap"><h2>Karten, auf die es ankommt</h2><div class="keys">'+d.key.map(k=>'<div class="key">'+pic(k[0])+'<div><h3 data-n="'+k[0]+'">'+esc(nm(k[0]))+'</h3><p>'+rich(k[1])+'</p></div></div>').join('')+'</div></div></section>'+
- '<section class="band" id="kombo"><div class="wrap"><h2>Kombo Schritt für Schritt: '+esc(c.t)+'</h2><div class="hand"><span>Starthand:</span>'+c.hand.map(i=>pic(i)).join('')+'<span>+ beliebige Karten</span></div><ol class="steps">'+c.steps.map(s=>'<li class="st"><div><div class="row">'+s[0].map(i=>pic(i)).join('')+'</div><p>'+rich(s[1])+'</p></div></li>').join('')+'</ol><div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div><p class="note">Beispiel-Linie aus den aktuellen Listen. Mit anderen Starthänden spielst du andere Reihenfolgen.</p></div></section>'+
+ '<section class="band" id="kombo"><div class="wrap"><h2>Kombo Schritt für Schritt: '+esc(c.t)+'</h2><div class="hand"><span>Starthand:</span>'+c.hand.map(i=>pic(i)).join('')+'<span>+ beliebige Karten</span></div><ol class="steps">'+c.steps.map(s=>'<li class="st"><div><div class="row">'+s[0].map(i=>pic(i)).join('')+'</div><p>'+rich(s[1])+'</p></div></li>').join('')+'</ol><div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div><p class="note">Beispiel-Linie aus den aktuellen Listen. Mit anderen Starthänden spielst du andere Reihenfolgen.</p>'+moreCombos(d)+'</div></section>'+
  '<section class="band alt" id="tipps"><div class="wrap"><div class="two"><div class="box"><h3>Tipps</h3><ul class="li">'+d.tips.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div><div class="box"><h3>Darauf musst du achten</h3><ul class="li">'+d.weak.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div></div></div></section>'+
  '<section class="band" id="liste"><div class="wrap"><h2>Was in den Listen steckt</h2><p class="note" style="margin:-8px 0 16px">Anteil der '+d.lists+' Top-Listen, die die Karte spielen, und durchschnittliche Anzahl.</p><div class="ratios">'+d.main.map(m=>'<div class="ra"><button class="nm" data-i="'+m[0]+'" data-n="'+m[0]+'">'+esc(nm(m[0]))+'</button><span class="t"><i style="width:'+m[1]+'%;background:var(--'+({spell:'spell',trap:'trap',xtra:'xtra'}[kind(m[0])]||'mon')+')"></i></span><em>'+m[1]+'% · ×'+m[2].toFixed(1)+'</em></div>').join('')+'</div><h3 style="margin:26px 0 10px">Häufig im Side Deck</h3><div class="side">'+d.side.map(s=>chip(s[0])+'<span class="note" style="margin:0 6px 0 -2px">'+s[1]+'%</span>').join('')+'</div></div></section>';
  document.title=d.n+' Deck-Guide';
@@ -783,7 +794,7 @@ function myCombo(){
   '<div class="hand" style="margin-top:20px"><span>Starthand:</span>'+c.hand.map(i=>i>=0?'<span class="hcard">'+pic(i)+tag(i)+'</span>':'').join('')+'<span>+ beliebige Karten</span></div>'+
   boardHTML(d)+
   '<h3 style="margin:30px 0 14px">Schritt für Schritt</h3><ol class="steps">'+c.steps.map((st,s)=>{const m=stepMiss(s);return '<li class="st'+(m.length?' bad':'')+'"><div><div class="row">'+st[0].map(i=>'<span class="hcard">'+pic(i)+(i>=0&&!have.get(i)&&need.some(x=>x.i===i)?'<em class="hv no">fehlt</em>':'')+'</span>').join('')+'</div><p>'+rich(st[1])+'</p>'+(m.length?'<p class="mis">Fehlt dir: '+m.map(x=>chip(x.i)).join(' ')+'</p>':'')+'</div></li>'}).join('')+'</ol>'+
-  '<div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div></div>';
+  '<div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div>'+moreCombos(d)+'</div>';
  BD=Board(el,d,al,'Fehlt in deiner Liste');
 }
 function myCmp(){
