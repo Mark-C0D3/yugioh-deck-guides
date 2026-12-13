@@ -207,6 +207,69 @@ dialog::backdrop{background:rgba(8,6,12,.75)}
 .load{color:var(--mute);font-size:14px}
 @media(max-width:820px){.homehero,.dhero,.two{grid-template-columns:minmax(0,1fr)}.md{grid-template-columns:minmax(0,1fr)}.md img{max-width:260px;margin:0 auto;display:block}.fan{height:clamp(260px,70vw,380px)}.fan button{width:clamp(130px,36vw,200px)}.top .meta{display:none}}
 @media(max-width:520px){.ra{grid-template-columns:minmax(0,1fr) 4.6em}.ra .t{display:none}.bar{grid-template-columns:1.6em minmax(0,1fr) 3em}.bar .t{display:none}}
+/* mein deck */
+.up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;margin-top:24px}
+.drop{position:relative;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;min-height:240px;border:2px dashed #4a4458;border-radius:16px;background:var(--panel);cursor:pointer;padding:20px;transition:border-color .2s,background .2s}
+.drop.on,.drop:hover,.drop:focus-within{border-color:var(--acc);background:#241d27}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{width:44px;height:44px;fill:var(--acc)}
+.drop b{font:700 24px "Barlow Condensed",sans-serif}
+.drop span{color:var(--mute)}
+.fl{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.fl input,.fl textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px}
+.fl textarea{font:14px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.err{color:#ff8a80;font-weight:600;margin:10px 0 0;min-height:1em}
+.btn:disabled{opacity:.6;cursor:wait}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sv{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sv img{width:52px;border-radius:5px;flex:none}
+.sv a{flex:1;text-decoration:none}
+.sv b{display:block;font-size:18px}.sv a:hover b{color:var(--acc)}
+.sv small{color:var(--mute);font-size:13px}
+.sv button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:20px}
+.myhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:20px}
+.tbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 6px;background:#262233;max-width:520px}
+.tbar i{display:block}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn2{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.btn2:hover{border-color:var(--acc)}
+.warn{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:#35151a;border:1px solid #7a2a30}
+.warn p{margin:4px 0}
+.warn.ok{background:#12291f;border-color:#1f6f5c}
+.warn.info{background:#1f1d33;border-color:#3e3874}
+.match{display:grid;gap:8px;margin-top:10px}
+.mr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px;text-decoration:none}
+.mr b{font-weight:600}.mr:hover b{color:var(--acc)}
+.mr .t{height:10px;background:#262233;border-radius:5px;overflow:hidden}.mr i{display:block;height:10px;background:var(--acc);border-radius:5px}
+.mr em{font-style:normal;color:var(--mute);text-align:right}
+.dsec h3{margin:20px 0 10px}.dsec h3:first-child{margin-top:0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
+.dc{position:relative}
+.dc button{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}
+.dc img{width:100%;border-radius:5px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.dc b{position:absolute;right:-5px;top:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:#1a0b0a;font:700 14px/24px Barlow,sans-serif;text-align:center;padding:0 6px;pointer-events:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.cl li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
+.cl li:last-child{border-bottom:0}
+.cl em{font-style:normal;color:var(--mute);font-size:14px;text-align:right}
+.cl small.note{display:block;margin:2px 0 0}
+.prob{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:16px 0 0}
+.prob div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.alt .box .prob div{background:var(--panel)}
+.prob b{display:block;font:700 38px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin-bottom:4px}
+.prob span{color:var(--mute);font-size:14px}
+.stc{display:flex;flex-wrap:wrap;gap:8px}
+.stc label{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;min-height:44px}
+.stc label:has(input:checked){border-color:var(--acc);background:#3a1f22}
+.stc input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.mtab{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mrow a{text-decoration:none;font:700 22px "Barlow Condensed",sans-serif}.mrow a:hover{color:var(--acc)}
+.mrow .sc{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin-top:8px}
+@media(max-width:820px){.up,.three,.myhead,.mrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -253,11 +316,11 @@ async function loadText(list){
 }
 function deckCards(d){return [...d.board.hand.map(h=>h[1]),...d.board.steps.flat().map(m=>m[1]),...d.cover,...d.key.map(k=>k[0]),...d.combo.hand,...d.combo.end,...d.combo.steps.flatMap(s=>s[0]),...d.main.map(m=>m[0]),...d.side.map(s=>s[0]),...[d.sum,d.first,d.second,d.combo.et,...d.tips,...d.weak,...d.key.map(k=>k[1]),...d.combo.steps.map(s=>s[1])].flatMap(t=>[...t.matchAll(/\{(\d+)\}/g)].map(m=>+m[1]))].filter(i=>typeof i==='number'&&i>=0)}
 
-function renderNav(cur){nav.innerHTML='<a href="#start"'+(cur?'':' aria-current="page"')+'>Übersicht</a><a href="#vs"'+(cur==='vs'?' aria-current="page"':'')+'>Matchup</a>'+D.map(d=>'<a href="#'+d.s+'"'+(cur===d.s?' aria-current="page"':'')+'>'+esc(d.n)+'<span>'+d.share+'%</span></a>').join('');const a=nav.querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
+function renderNav(cur){nav.innerHTML='<a href="#start"'+(cur?'':' aria-current="page"')+'>Übersicht</a><a href="#vs"'+(cur==='vs'?' aria-current="page"':'')+'>Matchup</a><a href="#meindeck"'+(cur==='my'?' aria-current="page"':'')+'>Mein Deck</a>'+D.map(d=>'<a href="#'+d.s+'"'+(cur===d.s?' aria-current="page"':'')+'>'+esc(d.n)+'<span>'+d.share+'%</span></a>').join('');const a=nav.querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 
 function home(){
  const max=D[0].share;
- app.innerHTML='<section class="band"><div class="wrap homehero"><div><h1>Die 20 Decks, die gerade gewinnen, Schritt für Schritt erklärt</h1><p class="lead">Für jedes Deck: der Spielplan als Erster und als Zweiter, die Karten, auf die es ankommt, eine Kombo in Einzelschritten mit Kartenbildern, typische Fehler und die aktuelle Liste. Jede Kombo läuft außerdem live auf einem Spielfeld ab. Tippe auf einen Kartennamen, um Bild und Effekt zu sehen.</p><a class="btn" href="#vs/blue-eyes/elfnote">Matchups vergleichen</a></div><div class="bars">'+D.map(d=>'<a class="bar" href="#'+d.s+'"><span>'+d.rank+'</span><b>'+esc(d.n)+'</b><span class="t"><i style="width:'+(d.share/max*100)+'%"></i></span><em>'+d.share+'%</em></a>').join('')+'<p class="note">Anteil an 476 Turnier-Tops im TCG seit 12.11.2026</p></div></div></section><section class="band alt"><div class="wrap"><h2>Alle Guides</h2><div class="grid">'+D.map(d=>'<a class="tile" href="#'+d.s+'"><span class="rk">#'+d.rank+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p></div></a>').join('')+'</div></div></section>';
+ app.innerHTML='<section class="band"><div class="wrap homehero"><div><h1>Die 20 Decks, die gerade gewinnen, Schritt für Schritt erklärt</h1><p class="lead">Für jedes Deck: der Spielplan als Erster und als Zweiter, die Karten, auf die es ankommt, eine Kombo in Einzelschritten mit Kartenbildern, typische Fehler und die aktuelle Liste. Jede Kombo läuft außerdem live auf einem Spielfeld ab. Tippe auf einen Kartennamen, um Bild und Effekt zu sehen.</p><a class="btn" href="#vs/blue-eyes/elfnote">Matchups vergleichen</a> <a class="btn" style="background:var(--panel);color:var(--ink);border:1px solid var(--line)" href="#meindeck">Mein Deck analysieren</a></div><div class="bars">'+D.map(d=>'<a class="bar" href="#'+d.s+'"><span>'+d.rank+'</span><b>'+esc(d.n)+'</b><span class="t"><i style="width:'+(d.share/max*100)+'%"></i></span><em>'+d.share+'%</em></a>').join('')+'<p class="note">Anteil an 476 Turnier-Tops im TCG seit 12.11.2026</p></div></div></section><section class="band alt"><div class="wrap"><h2>Alle Guides</h2><div class="grid">'+D.map(d=>'<a class="tile" href="#'+d.s+'"><span class="rk">#'+d.rank+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p></div></a>').join('')+'</div></div></section>';
  document.title='Yu-Gi-Oh! Deck-Guides';
 }
 
@@ -505,12 +568,237 @@ function vsBody(A,B,rA,rB){
  el.innerHTML=h;
  BD=Board(el,P,al);
 }
+/* ---------- Mein Deck ---------- */
+const MYK='ygo-mydecks-v1',MYC=new Map();
+let MYL=[];try{MYL=JSON.parse(localStorage.getItem(MYK)||'[]')}catch(e){MYL=[]}
+const mySave=()=>{try{localStorage.setItem(MYK,JSON.stringify(MYL))}catch(e){}};
+const IDX=new Map(),NIX=new Map(),XI={};
+C.forEach((c,i)=>{if(!IDX.has(c[1]))IDX.set(c[1],i);if(!IDX.has(c[2]))IDX.set(c[2],i);NIX.set(c[0].toLowerCase(),i)});
+const chunk=(a,n)=>{const r=[];for(let k=0;k<a.length;k+=n)r.push(a.slice(k,k+n));return r};
+const low=s=>String(s).toLowerCase().replace(/\s+/g,' ').trim();
+function addCard(c){
+ const k=c.name.toLowerCase();let i=NIX.get(k);
+ const img=(c.card_images&&c.card_images[0]&&c.card_images[0].id)||c.id;
+ if(i==null){i=C.length;C.push([c.name,c.id,img,c.frameType||'']);NIX.set(k,i)}
+ [c.id,...(c.card_images||[]).map(x=>x.id)].forEach(v=>{if(!IDX.has(v))IDX.set(v,i)});
+ XI[i]={ban:(c.banlist_info||{}).ban_tcg||'',arch:c.archetype||'',ty:c.type||''};
+ return i;
+}
+async function apiIds(ids){for(const p of chunk(ids,40)){try{const j=await getJSON(API+'?id='+p.join(','));(j.data||[]).forEach(addCard)}catch(e){}}}
+async function resolveIds(ids){
+ await apiIds(ids.filter(id=>!IDX.has(id)||!XI[IDX.get(id)]));
+ const guess=[],miss=ids.filter(id=>!IDX.has(id));
+ if(miss.length){
+  const cand=[...new Set(miss.flatMap(id=>[1,2,3].map(d=>id-d)))].filter(v=>v>0&&!IDX.has(v));
+  await apiIds(cand);
+  miss.forEach(id=>{for(const d of [1,2,3])if(IDX.has(id-d)){IDX.set(id,IDX.get(id-d));guess.push([String(id),IDX.get(id)]);break}});
+ }
+ return guess;
+}
+async function resolveNames(names){
+ const res=new Map(),guess=[];
+ const loc=n=>{const l=low(n);if(NIX.has(l))return NIX.get(l);for(const id in info){const x=info[id];if(x&&x.n&&low(x.n)===l&&IDX.has(+id))return IDX.get(+id)}return null};
+ let todo=[];names.forEach(n=>{const i=loc(n);i!=null?res.set(n,i):todo.push(n)});
+ for(const p of chunk(todo,20)){try{const j=await getJSON(API+'?name='+p.map(encodeURIComponent).join('|'));(j.data||[]).forEach(c=>{const i=addCard(c),n=p.find(x=>low(x)===low(c.name));if(n)res.set(n,i)})}catch(e){}}
+ todo=todo.filter(n=>!res.has(n));
+ const deIds=new Map();
+ for(const p of chunk(todo,20)){try{const j=await getJSON(API+'?name='+p.map(encodeURIComponent).join('|')+'&language=de');(j.data||[]).forEach(c=>{const n=p.find(x=>low(x)===low(c.name));if(n){deIds.set(n,c.id);if(!info[c.id])info[c.id]={n:c.name,d:c.desc,t:c.type,a:c.attribute,r:c.race,l:c.level??c.linkval,atk:c.atk,def:c.def,de:1}}})}catch(e){}}
+ if(deIds.size){await apiIds([...deIds.values()]);deIds.forEach((id,n)=>{if(IDX.has(id))res.set(n,IDX.get(id))})}
+ todo=todo.filter(n=>!res.has(n));
+ for(const n of todo.slice(0,15)){
+  let hit=null;
+  for(const de of [0,1]){try{const j=await getJSON(API+'?fname='+encodeURIComponent(n)+(de?'&language=de':''));const a=(j.data||[]).sort((x,y)=>x.name.length-y.name.length);if(a.length){hit=de?a[0].id:addCard(a[0]);if(de){await apiIds([hit]);hit=IDX.get(hit)}break}}catch(e){}}
+  if(hit!=null){res.set(n,hit);guess.push([n,hit])}
+ }
+ return{res,guess};
+}
+function parseDeck(txt){
+ const items=[];txt=String(txt||'').trim();
+ const y=txt.match(/ydke:\/\/(\S*)/);
+ if(y){y[1].split('!').slice(0,3).forEach((b,k)=>{if(!b)return;try{const s=atob(b);for(let o=0;o+3<s.length;o+=4)items.push({s:['main','extra','side'][k],id:(s.charCodeAt(o)|s.charCodeAt(o+1)<<8|s.charCodeAt(o+2)<<16|s.charCodeAt(o+3)<<24)>>>0,n:1})}catch(e){}});return items}
+ let sec='main';
+ for(let line of txt.split(/\r?\n/)){
+  line=line.trim();if(!line)continue;const l=line.toLowerCase();
+  if(l.startsWith('#main')){sec='main';continue}if(l.startsWith('#extra')){sec='extra';continue}if(l.startsWith('!side')){sec='side';continue}
+  if(line[0]==='#'||line.startsWith('//'))continue;
+  const h=l.replace(/\(\d+\)|\d+\s*karten|\d+\s*cards|[:=\-–]+/g,'').trim();
+  if(/^(main|main ?deck|hauptdeck|deck)$/.test(h)){sec='main';continue}
+  if(/^(monsters?|monster ?karten|spells?|spell cards|zauber|zauberkarten|traps?|trap cards|fallen|fallenkarten)$/.test(h)){if(sec!=='side')sec=sec==='extra'?'main':sec;continue}
+  if(/^(extra|extra ?deck)$/.test(h)){sec='extra';continue}
+  if(/^(side|side ?deck)$/.test(h)){sec='side';continue}
+  if(/^\d{5,9}$/.test(line)){items.push({s:sec,id:+line,n:1});continue}
+  let m=line.match(/^(\d)\s*[x×]?\s+(.+)$/),n=1,name=line;
+  if(m){n=+m[1];name=m[2]}else if((m=line.match(/^(.+?)\s*[x×]\s*(\d)$/))){n=+m[2];name=m[1]}
+  name=name.replace(/^[-•*]\s*/,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s*\[[^\]]*\]\s*$/,'').trim();
+  if(name&&n>0)items.push({s:sec,name,n:Math.min(n,3)});
+ }
+ return items;
+}
+async function buildDeck(items){
+ const ids=[...new Set(items.filter(x=>x.id).map(x=>x.id))],names=[...new Set(items.filter(x=>x.name).map(x=>x.name))];
+ const g1=await resolveIds(ids),{res,guess:g2}=await resolveNames(names);
+ const dk={main:[],extra:[],side:[],miss:[],guess:[...g1,...g2]};
+ for(const it of items){
+  const i=it.id?IDX.get(it.id):res.get(it.name);
+  if(i==null){if(!dk.miss.includes(String(it.id||it.name)))dk.miss.push(String(it.id||it.name));continue}
+  let s=it.s;if(s==='main'&&kind(i)==='xtra')s='extra';if(s==='extra'&&kind(i)!=='xtra'&&!it.id)s='main';
+  for(let k=0;k<it.n;k++)dk[s].push(i);
+ }
+ const need=[...new Set([...dk.main,...dk.extra,...dk.side])].filter(i=>!XI[i]).map(i=>C[i][1]);
+ if(need.length)await apiIds(need);
+ return dk;
+}
+const countOf=a=>{const m=new Map();a.forEach(i=>m.set(i,(m.get(i)||0)+1));return m};
+const hyp0=(N,k,n)=>{if(k<=0)return 1;let p=1;for(let j=0;j<n;j++)p*=Math.max(0,N-k-j)/(N-j);return p};
+const hypGE=(N,k,n,m)=>{let s=0;const cb=(a,b)=>{if(b<0||b>a)return 0;let r=1;for(let t=1;t<=b;t++)r=r*(a-b+t)/t;return r};for(let x=m;x<=Math.min(k,n);x++)s+=cb(k,x)*cb(N-k,n-x);return s/cb(N,n)};
+const pc=x=>(Math.round(x*1000)/10).toLocaleString('de-DE')+' %';
+const HTX=['Maxx "C"','Dimension Shifter','Bystial Magnamhut','Bystial Druiswurm','PSY-Framegear Gamma','Mulcharmy Meowls','Retaliating "C"'];
+const isHT=i=>!!HT[C[i][0]]||HTX.includes(C[i][0]);
+const G2={
+ 'Raigeki':['tot','Zerstört nur gegnerische Monster. Im ersten Zug hat der Gegner keine.'],
+ 'Lightning Storm':['tot','Braucht ein leeres eigenes Feld und gegnerische Karten.'],
+ 'Pot of Sloth':['tot','Zieht so viele Karten, wie der Gegner kontrolliert. Im ersten Zug sind das 0.'],
+ "Harpie's Feather Duster":['tot','Im ersten Zug hat der Gegner keine Zauber oder Fallen.'],
+ 'Dark Ruler No More':['tot','Im ersten Zug gibt es keine gegnerischen Monster zum Annullieren.'],
+ 'Dark Hole':['tot','Im ersten Zug zerstört er nur deine eigenen Monster.'],
+ 'Hey, Space Trunade!':['tot','Im ersten Zug liegt beim Gegner nichts zum Zurückgeben.'],
+ 'Interrupted Kaiju Slumber':['tot','Im ersten Zug gibt es keine gegnerischen Monster.'],
+ 'Lava Golem':['tot','Braucht zwei gegnerische Monster als Opfer.'],
+ 'Gameciel, the Sea Turtle Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Kumongous, the Sticky String Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Gadarla, the Mystery Dust Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Dogoran, the Mad Flame Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Radian, the Multidimensional Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Thunder King, the Lightning-Strike Kaiju':['tot','Braucht ein gegnerisches Monster als Opfer.'],
+ 'Mulcharmy Fuwalos':['eng','Geht nur, wenn du keine Karten kontrollierst. Nach deinem Aufbau meist nicht mehr.'],
+ 'Mulcharmy Purulia':['eng','Geht nur, wenn du keine Karten kontrollierst. Nach deinem Aufbau meist nicht mehr.'],
+ 'Mulcharmy Meowls':['eng','Geht nur, wenn du keine Karten kontrollierst. Nach deinem Aufbau meist nicht mehr.']
+};
+let WT=null;
+function detect(have){
+ if(!WT){WT=new Map();D.forEach(d=>d.main.forEach(([i,p])=>{if(p>=25)WT.set(i,(WT.get(i)||0)+1)}))}
+ return D.map(d=>{let t=0,h=0;d.main.forEach(([i,p])=>{const w=p/100/(WT.get(i)||1);t+=w;if(have.has(i))h+=w});return{d,sc:t?h/t:0}}).sort((a,b)=>b.sc-a.sc);
+}
+const MYS={e:null,dk:null,cmp:null,st:null,touched:false};
+const ydke=dk=>['main','extra','side'].map(s=>{let b='';dk[s].forEach(i=>{const v=C[i][1];b+=String.fromCharCode(v&255,v>>>8&255,v>>>16&255,v>>>24&255)});return btoa(b)}).join('!')+'!';
+function myHome(){
+ app.innerHTML='<section class="band"><div class="wrap"><h1>Mein Deck</h1><p class="lead">Lade dein Deck hoch oder füge die Liste ein. Die Seite erkennt, welches Top-Deck es ist, vergleicht es mit den Turnierlisten, rechnet deine Starthände durch und zeigt, gegen welche Decks deine Hand-Traps greifen.</p>'+
+ '<div class="up"><label class="drop" id="mydrop"><input type="file" id="myfile" accept=".ydk,.txt,text/plain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5h-3v6h-4V8H7zM5 17h14v3H5z"/></svg><b>.ydk-Datei hierher ziehen</b><span>oder klicken und auswählen</span></label>'+
+ '<div><label class="fl">Name<input id="myname" placeholder="z. B. Mein Sky Striker" maxlength="60"></label><label class="fl">Oder Deckliste einfügen<textarea id="mytxt" rows="11" spellcheck="false" placeholder="Main\n3 Ash Blossom & Joyous Spring\n3 Sky Striker Ace - Raye\n…\nExtra\n3 Sky Striker Ace - Kagari\n…\nSide\n2 Solemn Accusation"></textarea></label><button class="btn" style="margin-top:4px;border:0;cursor:pointer" data-myrun>Deck analysieren</button><p class="err" id="myerr" role="alert"></p></div></div>'+
+ '<p class="note">Geht mit .ydk-Dateien aus EDOPro, YGO Omega, Duelingbook oder YGOPRODeck, mit ydke://-Links und mit Textlisten wie „3 Ash Blossom &amp; Joyous Spring“, auf Deutsch oder Englisch. Kartennamen und Bilder kommen aus der Datenbank von YGOPRODeck. Deine Decks werden nur in diesem Browser gespeichert.</p></div></section>'+
+ '<section class="band alt"><div class="wrap"><h2>Gespeicherte Decks</h2>'+(MYL.length?'<div class="saved">'+MYL.map(e=>{return '<div class="sv">'+(e.cimg?'<img src="https://images.ygoprodeck.com/images/cards_small/'+e.cimg+'.jpg" alt="">':'')+'<a href="#meindeck/'+e.id+'"><span><b>'+esc(e.name)+'</b><small>'+e.main.length+' Main · '+e.extra.length+' Extra · '+e.side.length+' Side'+(e.det?' · '+esc(e.det):'')+'</small></span></a><button data-mydel="'+e.id+'" aria-label="'+esc(e.name)+' löschen">×</button></div>'}).join('')+'</div>':'<p class="note" style="margin:0">Noch keine Decks gespeichert. Jedes Deck, das du analysierst, landet hier.</p>')+'</div></section>';
+ document.title='Mein Deck · Deck-Guides';
+}
+async function myRun(){
+ const t=document.getElementById('mytxt').value,err=document.getElementById('myerr'),b=document.querySelector('[data-myrun]');
+ const items=parseDeck(t);
+ if(!items.length){err.textContent='Ich habe keine Karten gefunden. Füge eine .ydk-Datei, einen ydke://-Link oder eine Liste wie „3 Kartenname“ ein.';return}
+ err.textContent='';b.disabled=true;b.textContent='Karten werden gesucht …';
+ const dk=await buildDeck(items);
+ b.disabled=false;b.textContent='Deck analysieren';
+ if(!dk.main.length&&!dk.extra.length){err.textContent='Keine der Karten wurde in der Datenbank gefunden.'+(dk.miss.length?' Zum Beispiel: '+dk.miss.slice(0,3).join(', '):'');return}
+ const name=(document.getElementById('myname').value||'').trim()||'Mein Deck '+(MYL.length+1);
+ const det=detect(new Set([...dk.main,...dk.extra]))[0];
+ const e={id:Date.now().toString(36),name,t:Date.now(),main:dk.main.map(i=>C[i][1]),extra:dk.extra.map(i=>C[i][1]),side:dk.side.map(i=>C[i][1]),guess:dk.guess.map(([r,i])=>[r,C[i][1]]),miss:dk.miss,det:det.sc>=.3?det.d.n:'',cimg:dk.main.length?C[mostPlayed(dk)][2]:null};
+ MYL.unshift(e);MYL=MYL.slice(0,30);mySave();MYC.set(e.id,dk);
+ location.hash='#meindeck/'+e.id;
+}
+function mostPlayed(dk){const m=countOf(dk.main);let best=dk.main[0],bc=0;m.forEach((c,i)=>{if(kind(i)!=='spell'&&kind(i)!=='trap'&&c>bc){bc=c;best=i}});return best}
+async function myOpen(h){
+ const q=h.split('/'),tok=h;let e=null,dk=null;
+ app.innerHTML='<section class="band"><div class="wrap"><p class="load">Deck wird analysiert …</p></div></section>';
+ if(q[1]==='ydke'){const raw=decodeURIComponent(q.slice(2).join('/'));dk=await buildDeck(parseDeck('ydke://'+raw));e={id:null,name:'Geteiltes Deck',guess:[],miss:dk.miss}}
+ else{e=MYL.find(x=>x.id===q[1]);if(!e){location.hash='#meindeck';return}
+  dk=MYC.get(e.id);if(!dk){dk=await buildDeck([...['main','extra','side'].flatMap(s=>e[s].map(id=>({s,id,n:1})))]);MYC.set(e.id,dk)}
+  dk.guess=(e.guess||[]).map(([r,id])=>[r,IDX.get(id)]).filter(x=>x[1]!=null);dk.miss=e.miss||[]}
+ if(location.hash.slice(1)!==tok)return;
+ MYS.e=e;MYS.dk=dk;MYS.touched=false;
+ const det=detect(new Set([...dk.main,...dk.extra]));
+ MYS.det=det;MYS.cmp=det[0].d.s;MYS.st=defStarters(det[0].d,dk);
+ myRender();
+ loadText([...dk.main,...dk.extra,...dk.side]).then(ch=>{if(ch&&location.hash.slice(1)===tok)refreshNames()});
+}
+function defStarters(d,dk){const m=new Set(dk.main);return new Set([...d.combo.hand,...d.key.map(k=>k[0])].filter(i=>typeof i==='number'&&i>=0&&m.has(i)&&!isHT(i)&&!G2[C[i][0]]))}
+function grid(a){const m=countOf(a);return '<div class="dgrid">'+[...m.keys()].sort((x,y)=>{const o={'':0,spell:1,trap:2,xtra:3};return (o[kind(x)]-o[kind(y)])||(m.get(y)-m.get(x))}).map(i=>'<div class="dc">'+pic(i)+(m.get(i)>1?'<b>'+m.get(i)+'</b>':'')+'</div>').join('')+'</div>'}
+function myRender(){
+ const {e,dk,det}=MYS,best=det[0];
+ const M=countOf(dk.main),all=countOf([...dk.main,...dk.extra,...dk.side]);
+ const ty={mon:0,spell:0,trap:0};dk.main.forEach(i=>{const k=kind(i);ty[k==='spell'?'spell':k==='trap'?'trap':'mon']++});
+ const N=dk.main.length||1;
+ const warn=[];
+ if(dk.main.length<40)warn.push('Main Deck hat nur '+dk.main.length+' Karten. Erlaubt sind 40 bis 60.');
+ if(dk.main.length>60)warn.push('Main Deck hat '+dk.main.length+' Karten. Erlaubt sind höchstens 60.');
+ if(dk.extra.length>15)warn.push('Extra Deck hat '+dk.extra.length+' Karten. Erlaubt sind höchstens 15.');
+ if(dk.side.length>15)warn.push('Side Deck hat '+dk.side.length+' Karten. Erlaubt sind höchstens 15.');
+ const lim={Forbidden:0,Limited:1,'Semi-Limited':2};
+ all.forEach((c,i)=>{const b=XI[i]&&XI[i].ban,mx=b in lim?lim[b]:3;if(c>mx)warn.push(chip(i)+': '+c+'× im Deck, '+(mx===0?'aber in der TCG-Banliste verboten.':'erlaubt sind '+mx+' ('+({Limited:'limitiert','Semi-Limited':'semi-limitiert'}[b]||'Höchstzahl')+').'))});
+ const info2=[];
+ if(dk.miss.length)info2.push('Nicht gefunden: '+dk.miss.map(esc).join(', ')+'. Diese Karten fehlen in der Analyse.');
+ dk.guess.forEach(([r,i])=>info2.push('„'+esc(r)+'“ habe ich als '+chip(i)+' erkannt'+(/^\d+$/.test(r)?' (vermutlich Alternativ-Artwork).':'.')));
+ const matches=det.slice(0,3).map(x=>'<a class="mr" href="#'+x.d.s+'"><b>'+esc(x.d.n)+'</b><span class="t"><i style="width:'+Math.round(x.sc*100)+'%"></i></span><em>'+Math.round(x.sc*100)+' %</em></a>').join('');
+ const share=location.origin+location.pathname+'#meindeck/ydke/'+ydke(dk);
+ app.innerHTML=
+ '<section class="band"><div class="wrap"><p class="note" style="margin:0 0 8px"><a href="#meindeck">← Mein Deck</a></p><div class="myhead"><div><h1>'+esc(e.name)+'</h1>'+
+  '<div class="figs"><div><b>'+dk.main.length+'</b><span>Main Deck</span></div><div><b>'+dk.extra.length+'</b><span>Extra Deck</span></div><div><b>'+dk.side.length+'</b><span>Side Deck</span></div></div>'+
+  '<div class="tbar" aria-hidden="true"><i style="width:'+ty.mon/N*100+'%;background:var(--mon)"></i><i style="width:'+ty.spell/N*100+'%;background:var(--spell)"></i><i style="width:'+ty.trap/N*100+'%;background:var(--trap)"></i></div><div class="leg"><span style="--c:var(--mon)">'+ty.mon+' Monster</span><span style="--c:var(--spell)">'+ty.spell+' Zauber</span><span style="--c:var(--trap)">'+ty.trap+' Fallen</span></div>'+
+  '<div class="acts">'+(e.id?'':'<button class="btn2" data-mysave>Speichern</button>')+'<button class="btn2" data-myshare="'+esc(share)+'">Link kopieren</button><button class="btn2" data-myydk>Als .ydk herunterladen</button></div></div>'+
+  '<div class="box"><h3>'+(best.sc>=.3?'Erkannt: '+esc(best.d.n):'Kein Top-Deck sicher erkannt')+'</h3><p class="note" style="margin:0 0 6px">Übereinstimmung mit den typischen Karten der Top-Listen</p><div class="match">'+matches+'</div>'+(best.sc>=.3?'<p style="margin-top:12px"><a href="#'+best.d.s+'">Zum '+esc(best.d.n)+'-Guide</a> · <a href="#vs/'+best.d.s+'/'+(best.d.s==='elfnote'?'angelechy':'elfnote')+'">Matchups</a></p>':'<p style="margin-top:12px;font-size:15px">Die Analyse vergleicht trotzdem mit dem ähnlichsten Deck. Du kannst unten ein anderes wählen.</p>')+'</div></div>'+
+  (warn.length?'<div class="warn">'+warn.map(w=>'<p>'+w+'</p>').join('')+'</div>':'<div class="warn ok"><p>Deckgröße und Kartenanzahl passen zur TCG-Banliste.</p></div>')+(info2.length?'<div class="warn info">'+info2.map(w=>'<p>'+w+'</p>').join('')+'</div>':'')+
+ '</div></section>'+
+ '<section class="band alt"><div class="wrap"><h2>Deine Liste</h2><div class="dsec"><h3>Main Deck · '+dk.main.length+'</h3>'+grid(dk.main)+(dk.extra.length?'<h3>Extra Deck · '+dk.extra.length+'</h3>'+grid(dk.extra):'')+(dk.side.length?'<h3>Side Deck · '+dk.side.length+'</h3>'+grid(dk.side):'')+'</div></div></section>'+
+ '<section class="band" id="mycmpsec"><div class="wrap"><h2>Vergleich mit den Top-Listen</h2><div class="vsbar" style="margin:0 0 22px"><label>Vergleichen mit<select id="mycmp">'+D.map(d=>'<option value="'+d.s+'"'+(d.s===MYS.cmp?' selected':'')+'>'+esc(d.n)+' ('+Math.round((det.find(x=>x.d===d)||{sc:0}).sc*100)+' %)</option>').join('')+'</select></label></div><div id="mycmpbody"></div></div></section>'+
+ '<section class="band alt"><div class="wrap"><h2>Starthand</h2><p class="note" style="margin:-8px 0 16px">Wahrscheinlichkeiten für die ersten 5 Karten (du beginnst) und 6 Karten (du bist Zweiter), bei '+dk.main.length+' Karten im Main Deck.</p><div id="myprob"></div></div></section>'+
+ '<section class="band"><div class="wrap"><h2>Deine Hand-Traps gegen die Top-Decks</h2><p class="note" style="margin:-8px 0 18px">An welchem Schritt der Beispiel-Kombo jedes Top-Decks deine Hand-Traps aus dem Main Deck greifen. Beginnt der Gegner, ist das deine Chance.</p><div id="mymu"></div></div></section>';
+ document.title=e.name+' · Mein Deck';
+ myCmp();myProb();myMu();
+}
+function myCmp(){
+ const {dk}=MYS,d=D.find(x=>x.s===MYS.cmp),have=countOf([...dk.main,...dk.extra]),side=countOf(dk.side);
+ const meta=new Map(d.main.map(m=>[m[0],m])),mside=new Map(d.side.map(s=>[s[0],s[1]]));
+ let tot=0,hit=0;d.main.forEach(([i,p])=>{tot+=p;if(have.has(i))hit+=p});
+ const miss=d.main.filter(([i,p])=>p>=50&&!have.has(i));
+ const diff=d.main.filter(([i,p,c])=>have.has(i)&&Math.abs(have.get(i)-Math.round(c))>=1);
+ const own=[...have.keys()].filter(i=>!meta.has(i));
+ const li=(i,r)=>'<li><span>'+chip(i)+'</span><em>'+r+'</em></li>';
+ document.getElementById('mycmpbody').innerHTML='<p class="lead" style="color:var(--ink);margin:0 0 20px">Dein Deck enthält Karten, die zusammen '+Math.round(hit/(tot||1)*100)+' % der typischen '+esc(d.n)+'-Liste ausmachen (gewichtet danach, wie viele der '+d.lists+' Top-Listen sie spielen).</p><div class="three">'+
+  '<div class="box"><h3>Fehlt dir</h3><p class="note" style="margin:0 0 10px">Mindestens die Hälfte der Top-Listen spielt diese Karten.</p>'+(miss.length?'<ul class="cl">'+miss.map(([i,p,c])=>li(i,p+' % · Ø '+c.toFixed(1)+(side.has(i)?' · in deinem Side':''))).join('')+'</ul>':'<p>Nichts. Du spielst alle Karten, die mindestens die Hälfte der Listen nutzt.</p>')+'</div>'+
+  '<div class="box"><h3>Andere Anzahl</h3><p class="note" style="margin:0 0 10px">Du spielst die Karte, aber anders oft als der Schnitt.</p>'+(diff.length?'<ul class="cl">'+diff.map(([i,p,c])=>li(i,'du '+have.get(i)+'× · Listen Ø '+c.toFixed(1))).join('')+'</ul>':'<p>Bei allen gemeinsamen Karten liegst du beim Schnitt.</p>')+'</div>'+
+  '<div class="box"><h3>Nur bei dir</h3><p class="note" style="margin:0 0 10px">Karten, die weniger als ein Viertel der Top-Listen im Main oder Extra Deck spielt.</p>'+(own.length?'<ul class="cl">'+own.map(i=>li(i,(have.get(i))+'×'+(mside.has(i)?' · Side bei '+mside.get(i)+' %':'')+(G2[C[i][0]]&&G2[C[i][0]][0]==='tot'?' · als Erster tot':''))).join('')+'</ul>':'<p>Keine. Deine Liste besteht nur aus üblichen Karten.</p>')+'</div></div>';
+}
+function myProb(){
+ const {dk,st}=MYS,M=countOf(dk.main),N=dk.main.length;
+ if(!N){document.getElementById('myprob').innerHTML='<p>Kein Main Deck.</p>';return}
+ const ht=[...M.keys()].filter(isHT),kh=ht.reduce((a,i)=>a+M.get(i),0);
+ const dead=[...M.keys()].filter(i=>G2[C[i][0]]),kd=dead.filter(i=>G2[C[i][0]][0]==='tot').reduce((a,i)=>a+M.get(i),0),ke=dead.reduce((a,i)=>a+M.get(i),0);
+ const brk=[...M.keys()].filter(i=>BRK[C[i][0]]);
+ const card=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+ document.getElementById('myprob').innerHTML=
+  '<h3 style="margin:0 0 10px">Starter</h3><p style="margin:0 0 12px;max-width:70ch">Markiere die Karten, mit denen du deine Kombo starten kannst. Vorausgewählt sind die Starthand und die Kernkarten des verglichenen Decks, soweit sie in deiner Liste stehen. Nicht jede davon startet allein: Pass die Auswahl an deine Linien an.</p><div class="stc">'+[...M.keys()].filter(i=>kind(i)!=='xtra').map(i=>'<label><input type="checkbox" data-st="'+i+'"'+(st.has(i)?' checked':'')+'><span data-n="'+i+'">'+esc(nm(i))+'</span> ×'+M.get(i)+'</label>').join('')+'</div>'+
+  '<div class="prob" id="mystres" aria-live="polite">'+stRes()+'</div>'+
+  '<div class="two" style="margin-top:24px"><div class="box"><h3>Hand-Traps im Main Deck: '+kh+'</h3>'+(ht.length?'<ul class="cl">'+ht.map(i=>'<li><span>'+chip(i)+'</span><em>×'+M.get(i)+'</em></li>').join('')+'</ul><div class="prob">'+card(pc(1-hyp0(N,kh,5)),'mindestens 1 Hand-Trap, du beginnst')+card(pc(1-hyp0(N,kh,6)),'mindestens 1 Hand-Trap als Zweiter')+'</div>':'<p>Keine bekannten Hand-Traps im Main Deck. Gegen Kombo-Decks hast du im Zug des Gegners dann kaum Antworten.</p>')+'</div>'+
+  '<div class="box"><h3>Schwach, wenn du beginnst: '+ke+'</h3>'+(dead.length?'<ul class="cl">'+dead.map(i=>'<li><span>'+chip(i)+' ×'+M.get(i)+'<br><small class="note">'+G2[C[i][0]][1]+'</small></span><em>'+(G2[C[i][0]][0]==='tot'?'tot':'eingeschränkt')+'</em></li>').join('')+'</ul><div class="prob">'+card(pc(1-hyp0(N,kd,5)),'mindestens 1 tote Karte, du beginnst')+card(pc(1-hyp0(N,ke,5)),'mindestens 1 schwache Karte, du beginnst')+'</div>':'<p>Keine typischen Going-Second-Karten im Main Deck. Als Erster ist nichts tot.</p>')+
+  (brk.length?'<h3 style="margin-top:18px">Board-Breaker</h3><ul class="cl">'+brk.map(i=>'<li><span>'+chip(i)+' ×'+M.get(i)+'<br><small class="note">'+BRK[C[i][0]]+'</small></span></li>').join('')+'</ul>':'')+'</div></div>';
+}
+function stRes(){const {dk,st}=MYS,M=countOf(dk.main),N=dk.main.length,k=[...st].reduce((a,i)=>a+(M.get(i)||0),0);const card=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+ return card(pc(1-hyp0(N,k,5)),'mindestens 1 Starter, du beginnst ('+k+' Karten markiert)')+card(pc(1-hyp0(N,k,6)),'mindestens 1 Starter als Zweiter')+card(pc(hypGE(N,k,5,2)),'2 oder mehr Starter, du beginnst')+card(pc(hyp0(N,k,5)),'kein Starter, du beginnst')}
+function myMu(){
+ const {dk}=MYS,M=countOf(dk.main),S=countOf(dk.side);
+ const X={main:[...M.keys()].filter(i=>HT[C[i][0]]).map(i=>[i,100,M.get(i)]),side:[...S.keys()].filter(i=>HT[C[i][0]]).map(i=>[i,100])};
+ const el=document.getElementById('mymu');
+ if(!X.main.length&&!X.side.length){el.innerHTML='<p>In deinem Deck sind keine Hand-Traps, für die die Seite Störpunkte kennt (zum Beispiel Ash Blossom, Effect Veiler, Infinite Impermanence, Ghost Ogre, Droll &amp; Lock Bird, Nibiru oder die Mulcharmy-Karten).</p>';return}
+ el.innerHTML='<div class="mtab">'+D.map(Y=>{const rows=htList(X,Y),m=rows.filter(r=>r.pct>0),h=m.filter(r=>r.hits.length),sd=rows.filter(r=>!r.pct&&r.side&&r.hits.length);
+  return '<div class="mrow"><div><a href="#'+Y.s+'">'+esc(Y.n)+'</a><span class="note" style="margin:0;display:block">'+Y.share+' % Meta</span><span class="sc">'+h.length+' / '+m.length+'</span><span class="note" style="margin:0">Hand-Traps greifen</span></div><div>'+(h.length?'<ul class="cl">'+h.map(r=>'<li><span>'+chip(r.i)+' ×'+r.cp+'</span><em>'+r.hits.map(([s,w])=>'Schritt '+(s+1)+': '+esc(w)).join('<br>')+'</em></li>').join('')+'</ul>':'<p style="margin:0">Keine deiner Main-Deck-Hand-Traps trifft die Beispiel-Kombo von '+esc(Y.n)+'.</p>')+(sd.length?'<p class="note">Aus deinem Side würden zusätzlich greifen: '+sd.map(r=>chip(r.i)).join(' ')+'</p>':'')+'</div></div>'}).join('')+'</div>';
+}
+function myFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('mytxt').value=r.result;const n=document.getElementById('myname');if(!n.value)n.value=f.name.replace(/\.(ydk|txt)$/i,'');myRun()};r.readAsText(f)}
+function myDl(){const {dk,e}=MYS;const t='#created by Deck-Guides\n#main\n'+dk.main.map(i=>C[i][1]).join('\n')+'\n#extra\n'+dk.extra.map(i=>C[i][1]).join('\n')+'\n!side\n'+dk.side.map(i=>C[i][1]).join('\n')+'\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=(e.name||'deck').replace(/[\\/:*?"<>|]/g,'')+'.ydk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
 function refreshNames(){document.querySelectorAll('[data-n]').forEach(e=>e.textContent=nm(+e.dataset.n));if(BD)BD.refresh()}
 
 function route(){
  const h=location.hash.slice(1),d=D.find(x=>x.s===h);
  const dl=document.getElementById('dlg');if(dl&&dl.open)dl.close();
  if(BD){BD.stop();BD=null}
+ if(h.startsWith('meindeck')){renderNav('my');h.split('/')[1]?myOpen(h):myHome();window.scrollTo(0,0);return}
  if(h.startsWith('vs')){const q=h.split('/');if(D.some(x=>x.s===q[1]))VS.a=q[1];if(D.some(x=>x.s===q[2]))VS.b=q[2];renderNav('vs');vs();window.scrollTo(0,0);
   const A=D.find(x=>x.s===VS.a),B=D.find(x=>x.s===VS.b);loadText([...deckCards(A),...deckCards(B)]).then(ch=>{if(ch&&location.hash.slice(1)===h)refreshNames()});return}
  renderNav(d?d.s:'');
@@ -534,11 +822,23 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g&&BD){BD.go(+g.dataset.go);document.getElementById('vsboard').scrollIntoView({behavior:'smooth'});return}
  const t=e.target.closest('[data-t]');if(t){VS.t=t.dataset.t;document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===t));const A=D.find(x=>x.s===VS.a),B=D.find(x=>x.s===VS.b);vsBody(A,B,htList(A,B),htList(B,A));return}
  if(e.target.closest('[data-swap]')){location.hash='#vs/'+VS.b+'/'+VS.a;return}
+ if(e.target.closest('[data-myrun]')){myRun();return}
+ const md2=e.target.closest('[data-mydel]');if(md2){MYL=MYL.filter(x=>x.id!==md2.dataset.mydel);MYC.delete(md2.dataset.mydel);mySave();myHome();return}
+ if(e.target.closest('[data-mysave]')){const {dk}=MYS,det=MYS.det[0];const en={id:Date.now().toString(36),name:'Geteiltes Deck '+(MYL.length+1),t:Date.now(),main:dk.main.map(i=>C[i][1]),extra:dk.extra.map(i=>C[i][1]),side:dk.side.map(i=>C[i][1]),guess:[],miss:dk.miss,det:det.sc>=.3?det.d.n:'',cimg:dk.main.length?C[mostPlayed(dk)][2]:null};MYL.unshift(en);mySave();MYC.set(en.id,dk);location.hash='#meindeck/'+en.id;return}
+ const sh=e.target.closest('[data-myshare]');if(sh){const u=sh.dataset.myshare,ok=()=>{sh.textContent='Link kopiert';setTimeout(()=>sh.textContent='Link kopieren',2000)};navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>prompt('Link zum Kopieren:',u)):prompt('Link zum Kopieren:',u);return}
+ if(e.target.closest('[data-myydk]')){myDl();return}
  const b=e.target.closest('[data-i]');if(b){e.preventDefault();open(+b.dataset.i)}
 });
 document.getElementById('dlgx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.addEventListener('change',e=>{if(e.target.id==='va'||e.target.id==='vb')location.hash='#vs/'+document.getElementById('va').value+'/'+document.getElementById('vb').value});
+document.addEventListener('change',e=>{
+ if(e.target.id==='myfile'){myFile(e.target.files[0]);return}
+ if(e.target.id==='mycmp'){MYS.cmp=e.target.value;if(!MYS.touched)MYS.st=defStarters(D.find(x=>x.s===MYS.cmp),MYS.dk);myCmp();myProb();loadText(deckCards(D.find(x=>x.s===MYS.cmp))).then(ch=>{if(ch)refreshNames()});return}
+ if(e.target.dataset&&e.target.dataset.st){const i=+e.target.dataset.st;e.target.checked?MYS.st.add(i):MYS.st.delete(i);MYS.touched=true;document.getElementById('mystres').innerHTML=stRes();return}
+if(e.target.id==='va'||e.target.id==='vb')location.hash='#vs/'+document.getElementById('va').value+'/'+document.getElementById('vb').value});
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest('#mydrop');if(z){e.preventDefault();z.classList.add('on')}}));
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('#mydrop');if(z)z.classList.remove('on')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('#mydrop');if(z){e.preventDefault();z.classList.remove('on');myFile(e.dataTransfer.files[0])}});
 window.addEventListener('hashchange',route);
 route();
 }
