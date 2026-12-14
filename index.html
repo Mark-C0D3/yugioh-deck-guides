@@ -424,7 +424,7 @@ header{background:rgba(3,5,14,.78);backdrop-filter:blur(20px) saturate(140%);bor
 .bfoot .hz{grid-area:hand;grid-column:auto;aspect-ratio:auto;height:calc(100cqw / 7 * 1.14);margin:0;border:0;border-radius:14px;background:radial-gradient(ellipse 55% 75% at 50% 100%,rgba(202,162,74,.11),transparent 70%)}
 .bfoot .ctl{grid-area:ctl;justify-self:end;margin:0;flex-wrap:nowrap;gap:0;padding:5px}
 @container (min-width:1060px){.bfoot{grid-template-columns:minmax(150px,1fr) minmax(0,2.3fr) minmax(150px,auto);grid-template-areas:"lp hand ctl";align-items:end}}
-@container (max-width:560px){.bfoot{grid-template-columns:minmax(0,1fr);grid-template-areas:"hand" "ctl"}.bfoot .lp.me{display:none}.bfoot .ctl{justify-self:stretch;justify-content:center}.ctl .lb span,.ctl .lt b{display:none}.bc .ad{display:none}.toast small{display:none}.bd.spotting .toast{display:none}.lmsg{bottom:auto;top:52px;left:8px;right:8px;max-width:none}}
+@container (max-width:560px){.bfoot{grid-template-columns:minmax(0,1fr);grid-template-areas:"hand" "ctl"}.bfoot .lp.me{display:none}.bfoot .ctl{justify-self:stretch;justify-content:center}.ctl .lb span,.ctl .lt b{display:none}.bc .ad{display:none}.toast small{display:none}.bd.spotting .toast{display:none}.bd .lmsg{bottom:auto;top:52px;left:8px;right:8px;max-width:none}}
 .cg{display:flex;align-items:center;gap:2px}
 .ctl .cl{display:none}.learning .ctl .cp{display:none}.learning .ctl .cl{display:flex}
 .ctl button{min-height:40px;min-width:40px;padding:0 10px}
@@ -673,6 +673,17 @@ body.noscroll{overflow:hidden}
 .bwrap.full>.bp{height:calc(100vh - 28px);max-height:none;overflow:hidden;align-self:center}
 @media(max-width:980px){.bwrap.full{grid-template-columns:minmax(0,1fr)}.bwrap.full>.bp{height:auto}}
 @container (max-width:560px){.evc{max-width:58%;padding:4px 10px 4px 4px;gap:6px}.evc img{display:none}.evc .ci{width:24px;height:24px}.evc b{font-size:11.5px}.evc small{display:none}.chain{padding:4px 6px 6px}.chain em{font-size:8px;margin-bottom:3px}.chain .cl{width:24px}.ebox{width:82%;padding:8px 11px 9px}.ebox b{font-size:12.5px}.ebox p{font-size:11.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.nxt{max-width:72%}.nxt p{display:none}.etp{font-size:10.5px;padding:8px 12px}}
+.acts{position:absolute;z-index:2750;display:flex;flex-direction:column;align-items:center;gap:6px;animation:ein .2s ease-out}
+.acts[hidden]{display:none}
+.acts>b{max-width:240px;padding:2px 10px;border-radius:999px;background:rgba(8,12,26,.92);border:1px solid rgba(148,163,184,.25);font:700 11px/1.6 Poppins,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts>span{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(8,12,26,.96);border:1px solid rgba(250,204,21,.42);box-shadow:0 12px 26px rgba(0,0,0,.55)}
+.acts button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:#111827;color:#e2e8f0;font:700 12px Poppins,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s}
+.acts button svg{width:15px;height:15px;fill:#facc15;flex:none}
+.acts button:hover,.acts button:focus-visible{border-color:#facc15;background:#1e293b;color:#fff;outline:none}
+.acts button.hint{animation:hint 1s ease-in-out infinite;border-color:#facc15}
+.acts button.bad{animation:shake .4s;border-color:#f43f5e}
+.acts .ls{display:none}
+@container (max-width:620px){.acts{gap:4px}.acts>b{font-size:10px}.acts>span{gap:4px;padding:4px;border-radius:14px}.acts button{flex-direction:column;justify-content:center;height:auto;min-width:56px;padding:6px 6px 4px;gap:2px;border-radius:10px;font-size:10px;line-height:1.1}.acts button svg{width:14px;height:14px}.acts .lf{display:none}.acts .ls{display:inline}}
 /* ---- Auswahlfenster ---- */
 .pick{position:absolute;z-index:2800;transform:translateX(-50%);width:max-content;max-width:min(580px,94%);padding:10px 12px 12px;border-radius:14px;background:rgba(8,12,26,.97);border:1px solid rgba(250,204,21,.38);box-shadow:0 18px 40px rgba(0,0,0,.62)}
 .pick[hidden]{display:none}
@@ -822,7 +833,7 @@ function boardHTML(d){
   '<div class="bfoot"><div class="lp me"><small>Du</small><b>LP 8000</b><span class="lpc"><i>Hand <b data-hc>0</b></i><i>Friedhof <b data-gc>0</b></i></span></div><div class="hz" data-z="h"></div>'+
   '<div class="ctl"><span class="cg cp">'+B('again','start','Zur Starthand')+B('prev','back','Schritt zurück')+'<button class="pri" data-b="play" aria-label="Abspielen">'+svg('play')+'</button>'+B('next','fwd','Nächster Schritt')+B('end','end','Zum Endfeld')+'<span class="scn"><b data-sc>0 / '+L+'</b><small>Schritte</small></span><button data-b="speed" class="spd" aria-label="Tempo" title="Tempo">×1</button><button data-b="skipc" class="skc" aria-pressed="false" title="Auswahlfenster beim Abspielen überspringen" aria-label="Auswahlfenster beim Abspielen überspringen">'+svg('eye')+'</button><button data-b="learn" class="lb" title="Kombo selbst nachspielen">'+svg('learn')+'<span>Lernen</span></button></span>'+
   '<span class="cg cl"><span class="lt">'+svg('learn')+'<b>Lernmodus</b><span data-lc></span></span>'+B('tip','tip','Tipp anzeigen')+B('lreset','again','Von vorn üben')+B('lexit','close','Lernmodus beenden')+'</span></div></div>'+
-  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="pick" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div><div class="lmsg" hidden></div></div>'+
+  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="pick" hidden></div><div class="acts" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div><div class="lmsg" hidden></div></div>'+
   '<div class="prog"><button data-p="0" aria-label="Starthand"></button>'+d.board.steps.map((s,j)=>'<button data-p="'+(j+1)+'" aria-label="Schritt '+(j+1)+'"></button>').join('')+'</div></div>'+
   '<div class="bp"><div class="rd"></div><div class="bpt"><span class="bpn">'+svg('list')+'Aktionen</span><button class="tb" data-b="tree" title="Alle Züge als Baum">'+svg('tree')+'<span>Baum</span></button></div><div class="bpl" aria-live="polite"></div></div>'+
   '<div class="tree" hidden><div class="tbox" role="dialog" aria-label="Baum"><div class="thd"><span>'+svg('tree')+'<b>Baum</b><small>Tippe auf einen Zug, um dorthin zu springen.</small></span><button data-b="treex" aria-label="Schließen">'+svg('close')+'</button></div><div class="trow"></div></div></div></div>';
@@ -834,11 +845,11 @@ function mvText([k,i,z]){const [zn,...m]=z.split('+'),b=zn.replace(/\d/,'');let 
 const ATTR={LIGHT:'Licht',DARK:'Finsternis',WATER:'Wasser',FIRE:'Feuer',EARTH:'Erde',WIND:'Wind',DIVINE:'Göttlich'};
 const KW={h:/hinzu|zur Hand|deiner Hand|to your hand|add /i,ss:/beschwör|Special Summon/i,mill:/Friedhof|send|GY|Graveyard/i,ban:/verbann|banish/i,set:/setz|\bSet\b/i,back:/ins Deck|mische|shuffle/i};
 function Board(root,d,al,ttl){al=al||[];
- const wrap=root.querySelector('.bwrap'),bd=wrap.querySelector('.bd'),layer=bd.querySelector('.layer'),bp=wrap.querySelector('.bp'),bpl=bp.querySelector('.bpl'),rd=bp.querySelector('.rd'),ctl=bd.querySelector('.ctl'),prog=wrap.querySelector('.prog'),zg=bd.querySelector('.zg'),spl=bd.querySelector('.spotl'),evc=bd.querySelector('.evc'),ebox=bd.querySelector('.ebox'),chn=bd.querySelector('.chain'),nxt=bd.querySelector('.nxt'),etp=bd.querySelector('.etp'),lmsg=bd.querySelector('.lmsg'),fsb=bd.querySelector('[data-b=full]'),tree=wrap.querySelector('.tree'),ohEl=bd.querySelector('.oh'),pk=bd.querySelector('.pick');
+ const wrap=root.querySelector('.bwrap'),bd=wrap.querySelector('.bd'),layer=bd.querySelector('.layer'),bp=wrap.querySelector('.bp'),bpl=bp.querySelector('.bpl'),rd=bp.querySelector('.rd'),ctl=bd.querySelector('.ctl'),prog=wrap.querySelector('.prog'),zg=bd.querySelector('.zg'),spl=bd.querySelector('.spotl'),evc=bd.querySelector('.evc'),ebox=bd.querySelector('.ebox'),chn=bd.querySelector('.chain'),nxt=bd.querySelector('.nxt'),etp=bd.querySelector('.etp'),lmsg=bd.querySelector('.lmsg'),fsb=bd.querySelector('[data-b=full]'),tree=wrap.querySelector('.tree'),ohEl=bd.querySelector('.oh'),pk=bd.querySelector('.pick'),acts=bd.querySelector('.acts');
  const ST=d.board.steps,L=ST.length,els=new Map(),cnt={},SPD=[[1,'×1'],[2,'×2'],[.5,'×½']];
  const MV=ST.flatMap((s,j)=>s.map((m,x)=>({m,j,x}))),ML=MV.length,D0=40-d.board.hand.length;
  const OPP=!ttl&&al.some(a=>a&&a.length),MISS=new Set(ttl?al.flat().map(a=>a.i):[]);
- let PK=null,skipC=false,S,ord=0,n=0,playing=false,busy=false,tok=0,pid=0,si=0,sp=1,shown=[0,null],LR=null,fx=[],focus=null,hov=null,rdi=null,scj=-1,ett=0;
+ let PK=null,skipC=false,ebId=0,S,ord=0,n=0,playing=false,busy=false,tok=0,pid=0,si=0,sp=1,shown=[0,null],LR=null,fx=[],focus=null,hov=null,rdi=null,scj=-1,ett=0;
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const zEl=z=>bd.querySelector('[data-z="'+z+'"]');
  const rel=el=>{const r=el.getBoundingClientRect(),b=bd.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
@@ -926,14 +937,24 @@ function Board(root,d,al,ttl){al=al||[];
  }
 
  /* ---- Auswahlfenster wie im Simulator: Karten aus Deck, Extra Deck, Friedhof, Verbannt ---- */
- const PILES=['d','xd','g','b','x'],PN={d:'Deck',xd:'Extra Deck',g:'Friedhof',b:'Verbannt',x:'Extra Deck (offen)'},PIC={d:'deck',xd:'deck',g:'gy',b:'ban',x:'deck'};
- const pileOf=(s,x)=>{const v=MI[s]&&MI[s][x];return v&&real(v.i)&&PILES.includes(v.from)&&v.from!==v.z?v.from:null};
+ const PILES=['d','xd','g','b','x'],PN={d:'Deck',xd:'Extra Deck',g:'Friedhof',b:'Verbannt',x:'Extra Deck (offen)',h:'Hand',fm:'Feld',fs:'Feld'},PIC={d:'deck',xd:'deck',g:'gy',b:'ban',x:'deck',h:'hand',fm:'star',fs:'star'};
+ const grp=z=>PILES.includes(z)?z:z==='h'?'h':/^[me]\d$/.test(z)?'fm':/^s\d$|^f$/.test(z)?'fs':null,HF=g=>g==='h'||g==='fm'||g==='fs';
+ /* Zugarten je Schritt: act = Karte selbst handelt (Aktions-Knöpfe), pick = Auswahlfenster, auto = spielt sich selbst; va = Aktivierung ohne eigenen Zug */
+ const LS=MI.map((mv,s)=>{const I=SI[s],bz=I.before?I.before.z:null,onHF=real(I.act)&&HF(grp(bz)),seen=new Set();
+  const k=mv.map((v,x)=>{const later=seen.has(v.k);seen.add(v.k);if(!real(v.i)||base(v.z)==='gone'||v.from===v.z||later)return 'auto';if(x===I.own&&onHF&&HF(grp(v.from)))return 'act';if(v.from==='h'&&v.f&&/^s\d$/.test(v.z))return 'set';return grp(v.from)?'pick':'auto'});
+  const fx=k.findIndex(t=>t!=='auto');let va=-1;if(onHF&&k[fx]!=='act'){va=fx<0?0:fx;k.forEach((t,x)=>{if(t==='act')k[x]='auto'})}
+  return{k,va}});
+ const pileOf=(s,x)=>LS[s]&&LS[s].k[x]==='pick'?grp(MI[s][x].from):null;
+ function dstFor(s,x){const v=MI[s][x],I=SI[s],o=I.own>=0?MI[s][I.own]:null;
+  if(o&&o.k!==v.k&&(o.from==='xd'||o.from==='x')&&/^[me]$/.test(base(o.z))&&HF(grp(v.from))&&(/^[gbx]$/.test(base(v.z))||v.u))return 'die als Material für '+cname(I.act)+' dient';
+  return dstText(ST[s][x][2])}
  function dstText(z){const m=z.split('+'),b=base(m[0]);if(m.includes('u'))return 'die Xyz-Material wird';if(m.includes('f'))return 'die du verdeckt setzt';return {h:'die auf deine Hand kommt',g:'die in den Friedhof kommt',b:'die du verbannst',x:'die offen ins Extra Deck kommt',d:'die zurück ins Deck kommt',m:'die du beschwörst',e:'die du beschwörst',s:'die du aktivierst',f:'die du aktivierst',o:'die auf die Gegnerseite kommt'}[b]||'die du nimmst'}
  /* Sitzung: aufeinanderfolgende Züge eines Schritts aus demselben Stapel mit demselben Ziel */
- function session(s,x){const p=pileOf(s,x),b=base(MI[s][x].z),out=[];for(let y=x;y<MI[s].length;y++){if(pileOf(s,y)!==p||base(MI[s][y].z)!==b||!!MI[s][y].u!==!!MI[s][x].u)break;out.push(y)}return out}
+ function session(s,x){const p=pileOf(s,x),b=base(MI[s][x].z),out=[];for(let y=x;y<MI[s].length;y++){if(pileOf(s,y)!==p||base(MI[s][y].z)!==b||!!MI[s][y].u!==!!MI[s][x].u||(y>x&&LS[s].va===y))break;out.push(y)}return out}
  function cands(p,need,s){
   const V=[...S.values()],want=new Map();need.forEach(i=>want.set(i,(want.get(i)||0)+1));let list=[];
   if(p==='g'||p==='b'||p==='x'){list=V.filter(c=>c.z===p&&real(c.i)).sort((a,b)=>b.o-a.o).map(c=>c.i)}
+  else if(HF(p)){const re=p==='h'?/^h$/:p==='fm'?/^[me]\d$/:/^s\d$|^f$/;list=V.filter(c=>re.test(c.z)&&real(c.i)).sort((a,b)=>a.o-b.o).map(c=>c.i)}
   else{const xt=p==='xd',used=new Map();V.forEach(c=>{if(c.src===p&&c.z!==p)used.set(c.i,(used.get(c.i)||0)+1)});
    const L=(d.main||[]).filter(([j,pc,nn])=>real(j)&&(kind(j)==='xtra')===xt&&(nn||1)-(used.get(j)||0)>0).sort((a,b)=>b[1]-a[1]).map(r=>r[0]);
    const n0=need.find(real),same=xt?(j=>C[j][3]===C[n0][3]):(j=>kind(j)===kind(n0));let A=n0!=null?L.filter(same):L;if(A.length<4)A=L;
@@ -944,7 +965,7 @@ function Board(root,d,al,ttl){al=al||[];
   return list}
  function pickRender(){if(!PK)return;const o=PK,many=o.need.length>1;
   pk.className='pick'+(o.mode==='view'?' view':'');
-  const hd=o.mode==='view'?'<em>'+svg(PIC[o.p])+esc(PN[o.p])+(o.p==='d'||o.p==='xd'?'':' · '+o.count)+'</em><small>'+(o.p==='d'||o.p==='xd'?'Was laut Turnierliste noch drin ist. ':'')+'Tippe eine Karte an, um ihren Effekt zu lesen.</small>':'<em>'+(many?'Wähle die Karten nacheinander':'Wähle eine Karte')+(many?' · '+o.done.length+' / '+o.need.length:'')+'</em><small>Aus: '+esc(PN[o.p])+' · die Karte, '+esc(dstText(o.dst))+'.</small>';
+  const hd=o.mode==='view'?'<em>'+svg(PIC[o.p])+esc(PN[o.p])+(o.p==='d'||o.p==='xd'?'':' · '+o.count)+'</em><small>'+(o.p==='d'||o.p==='xd'?'Was laut Turnierliste noch drin ist. ':'')+'Tippe eine Karte an, um ihren Effekt zu lesen.</small>':'<em>'+(many?'Wähle die Karten nacheinander':'Wähle eine Karte')+(many?' · '+o.done.length+' / '+o.need.length:'')+'</em><small>Aus: '+esc(PN[o.p])+' · die Karte, '+esc(o.dt||dstText(o.dst))+'.</small>';
   pk.innerHTML='<div class="pkh"><div>'+hd+'</div>'+(o.mode==='view'?'<button data-b="pkx" aria-label="Schließen">'+svg('close')+'</button>':'')+'</div><div class="pkl">'+o.list.map((i,q)=>{const dn=o.done.includes(q);return '<button class="pkc'+(dn?' done':'')+'" '+(o.mode==='view'?'data-i="'+i+'"':'data-pc="'+q+'" data-ri="'+i+'"')+' aria-label="'+esc(nm(i))+(dn?' (gewählt)':'')+'"'+(dn?' tabindex="-1"':'')+'><img alt="" draggable="false" src="'+IMG(i)+'"><span class="pks">'+svg(PIC[o.p])+'</span>'+(o.cnt&&o.cnt[q]>1?'<span class="pkn">×'+o.cnt[q]+'</span>':'')+'</button>'}).join('')+'</div>';
   pk.hidden=false;placePick()}
  function placePick(){if(pk.hidden)return;const Z=rel(zg);pk.style.left=(Z.x+Z.w/2)+'px';pk.style.top=PK&&PK.mode==='view'?(Z.y+Z.h/2)+'px':(Z.y+6)+'px'}
@@ -973,7 +994,7 @@ function Board(root,d,al,ttl){al=al||[];
  }
  function setFocus(i){focus=i;if(hov==null)setReader(i)}
  /* ---- Anzeigen auf dem Feld ---- */
- function cleanFx(){pickClose();fx.forEach(e=>e.remove());fx=[];ebox.hidden=true;spl.hidden=true;chn.hidden=true;etp.hidden=true;clearTimeout(ett);bd.classList.remove('spotting');bd.querySelectorAll('.bc.act').forEach(e=>e.classList.remove('act'));if(ohEl)ohEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used'))}
+ function cleanFx(){pickClose();acts.hidden=true;acts.innerHTML='';fx.forEach(e=>e.remove());fx=[];ebox.hidden=true;spl.hidden=true;chn.hidden=true;etp.hidden=true;clearTimeout(ett);bd.classList.remove('spotting');bd.querySelectorAll('.bc.act').forEach(e=>e.classList.remove('act'));if(ohEl)ohEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used'))}
  function placeAbove(el,r,gap){gap=gap||10;const W=bd.clientWidth,w=el.offsetWidth,h=el.offsetHeight,Z=rel(zg);let x=r.x+r.w/2-w/2;x=Math.max(8,Math.min(W-w-8,x));let y=r.y-h-gap;if(y<Z.y-6)y=r.y+r.h+gap;el.style.left=x+'px';el.style.top=y+'px'}
  function actorRect(s){const I=SI[s],k=I.before?I.before.k:I.own>=0?MI[s][I.own].k:null,c=k!=null&&S.get(k);
   if(c&&SHOW(c.z)&&els.get(k))return{r:rel(els.get(k)),el:els.get(k)};
@@ -991,7 +1012,7 @@ function Board(root,d,al,ttl){al=al||[];
  function placeChain(){const lp=bd.querySelector('.lp.me'),Z=rel(zg);if(lp&&lp.offsetParent&&bd.clientWidth>=560){const r=rel(lp);chn.style.left=r.x+'px';chn.style.top=Math.max(Z.y,r.y-chn.offsetHeight-8)+'px'}else{chn.style.left=(Z.x+6)+'px';chn.style.top=(Z.y+6)+'px'}}
  function setPhase(p){bd.querySelectorAll('.ph b').forEach(b=>b.classList.toggle('on',b.dataset.ph===p))}
  function burst(k,big){const c=S.get(k);if(!c||!/^[meo]\d/.test(c.z))return;const b=box(c.z),e=document.createElement('span');e.className='burst'+(big?' big':'');e.style.left=(b.x+b.w/2)+'px';e.style.top=(b.y+b.h/2)+'px';e.style.setProperty('--bs',(b.w*(big?2.1:1.5))+'px');e.style.animationDelay=(380/sp)+'ms';layer.appendChild(e);setTimeout(()=>e.remove(),1400/sp+400)}
- async function effBox(s,my){
+ async function effBox(s,my){const id=++ebId;
   const T=sty(s),a=SI[s].act,{r,el}=actorRect(s),cl=clause(s),mc=document.createElement('div');
   mc.className='mcirc '+(T.kd==='spell'?'sp':T.kd==='trap'?'tr':'mo');const D=Math.max(r.w,r.h)*1.85;mc.style.cssText='left:'+(r.x+r.w/2)+'px;top:'+(r.y+r.h/2)+'px;width:'+D+'px;height:'+D+'px';mc.innerHTML=RUNE;layer.appendChild(mc);fx.push(mc);
   if(el)el.classList.add('act');
@@ -1000,7 +1021,7 @@ function Board(root,d,al,ttl){al=al||[];
   ebox.hidden=false;placeAbove(ebox,r,12);ebox.classList.remove('in');ebox.offsetWidth;ebox.classList.add('in');
   showChain([a]);setFocus(a);
   await wait(1700/sp);
-  ebox.hidden=true;mc.remove();if(el)el.classList.remove('act');if(!OPP||!(al[s]&&al[s].length))chn.hidden=true;
+  mc.remove();if(el)el.classList.remove('act');if(id===ebId){ebox.hidden=true;if(!OPP||!(al[s]&&al[s].length))chn.hidden=true}
   return my===tok;
  }
  async function oppAlert(s,my){
@@ -1070,7 +1091,7 @@ function Board(root,d,al,ttl){al=al||[];
   if(T.box&&T.pre){if(!await effBox(s,my))return false;if(!await alertNow())return false}
   for(let x=0;x<st.length;x++){
    const pp=!skipC&&pileOf(s,x);
-   if(pp){if(!PK||PK.mode!=='show'||PK.s!==s||!PK.sess.includes(x)){const ss=session(s,x);pickOpen({mode:'show',s,p:pp,sess:ss,need:ss.map(y=>MI[s][y].i),dst:ST[s][x][2],list:cands(pp,ss.map(y=>MI[s][y].i),s)});await wait(520/sp);if(my!==tok)return false}
+   if(pp){if(!PK||PK.mode!=='show'||PK.s!==s||!PK.sess.includes(x)){const ss=session(s,x);pickOpen({mode:'show',s,p:pp,sess:ss,need:ss.map(y=>MI[s][y].i),dst:ST[s][x][2],dt:dstFor(s,x),list:cands(pp,ss.map(y=>MI[s][y].i),s)});await wait(520/sp);if(my!==tok)return false}
     pickMark(MI[s][x].i);await wait(560/sp);if(my!==tok)return false;if(PK.sess[PK.sess.length-1]===x)pickClose()}
    if(!await doMove(st[x],s,x,my))return false;
    if(x===0){if(T.box&&!T.pre&&!await effBox(s,my))return false;if(!await alertNow())return false}
@@ -1096,69 +1117,87 @@ function Board(root,d,al,ttl){al=al||[];
   h+='<button class="tn'+(n===L?' cur':'')+'" data-t="'+L+'"><span class="tc e">'+svg('endturn')+'</span><small>Zug beenden</small></button>';
   row.innerHTML=h;tree.hidden=false;const c=row.querySelector('.cur');if(c)row.scrollLeft=c.offsetLeft-row.clientWidth/2+c.offsetWidth/2;tree.querySelector('[data-b=treex]').focus()}
  function treeClose(){tree.hidden=true;bd.focus({preventScroll:true})}
- /* ---- Lernmodus ---- */
- const isAuto=([k,i,z])=>base(z.split('+')[0])==='gone'||(!S.has(k)&&!real(i));
+ /* ---- Lernmodus: Karte antippen, Aktion wählen, Kosten/Material im Auswahlfenster ---- */
  const lName=()=>cname(MV[LR.mi].m[1]);
  function clearMarks(){bd.querySelectorAll('.sel,.hint,.bad').forEach(e=>e.classList.remove('sel','hint','bad'))}
  function lMsg(t,c){lmsg.textContent=t;lmsg.className='lmsg '+(c||'');lmsg.hidden=false}
+ const vaPend=()=>{const {j,x}=MV[LR.mi];return LS[j].va===x&&LR.vaDone!==j};
+ function autoAt(mi){const {j,x}=MV[mi];return LS[j].k[x]==='auto'&&!(LS[j].va===x&&LR.vaDone!==j)}
+ function wantKey(){const {j,x}=MV[LR.mi];return vaPend()?SI[j].before.k:MI[j][x].k}
+ function wantAct(){const {j,x}=MV[LR.mi],a=SI[j].act,kd=real(a)?kind(a):'',st=kd==='spell'||kd==='trap';
+  if(vaPend())return st?'act':'eff';
+  const v=MI[j][x],b=base(v.z);
+  if(v.from==='h'&&/^[me]$/.test(b))return v.f?'set':SI[j].ns?'ns':'ss';
+  if(v.from==='h'&&/^[sf]$/.test(b))return v.f?'set':'act';
+  return st?'act':'eff'}
+ const AL={ns:'Normalbeschwörung',ss:'Spezialbeschwörung',set:'Setzen',act:'Aktivieren',eff:'Effekt aktivieren'},AS={ns:'Normal',ss:'Spezial',set:'Setzen',act:'Aktivieren',eff:'Effekt'};
+ const eqA=(a,b)=>a===b||(/^(act|eff)$/.test(a)&&/^(act|eff)$/.test(b));
+ function actOpts(c){const kd=real(c.i)?kind(c.i):'';
+  if(c.z==='h')return kd==='spell'||kd==='trap'?[['act','bolt'],['set','set']]:[['ns','up'],['ss','up'],['set','set'],['eff','star']];
+  if(/^s\d$|^f$/.test(c.z))return [[c.f?'act':'eff','bolt']];
+  return [['eff','star']]}
+ function closeActs(){acts.hidden=true;acts.innerHTML='';if(LR)LR.menu=null;bd.querySelectorAll('.bc.sel').forEach(e=>e.classList.remove('sel'))}
+ function openActs(key,el){const c=S.get(key);
+  if(LR.menu===key){closeActs();lPanel();return}
+  closeActs();if(!c||!real(c.i)){lMsg('Diese Karte hat hier keine Aktion.','bad');return}
+  LR.menu=key;el.classList.add('sel');setFocus(c.i);
+  acts.innerHTML='<b>'+esc(nm(c.i))+'</b><span>'+actOpts(c).map(([a,ic])=>'<button data-act="'+a+'" title="'+AL[a]+'">'+svg(ic)+'<span class="lf">'+AL[a]+'</span><span class="ls">'+AS[a]+'</span></button>').join('')+'</span>';
+  acts.hidden=false;placeAbove(acts,rel(el),10);lMsg('Was macht '+nm(c.i)+'? Wähle die Aktion.');lPanel()}
  function lPanel(){
   const R=LR;let h='<div class="lpan"><p class="sn">Lernmodus · Zug '+Math.min(R.mi+1,ML)+' von '+ML+'</p>';
-  if(R.mi>=ML){h+='<h3>Kombo geschafft!</h3><p>Du hast alle '+ML+' Züge selbst nachgespielt'+(R.err?', mit '+R.err+' Fehlversuch'+(R.err>1?'en':'')+'.':', ohne einen einzigen Fehler.')+'</p><div class="endbox"><h3>Dein Feld am Ende</h3><p>'+rich(d.combo.et)+'</p></div><p class="lbtns"><button class="btn" data-b="lreset">'+svg('again')+'Nochmal üben</button><button class="btn ghost" data-b="lexit">Lernmodus beenden</button></p>'}
-  else{const j=MV[R.mi].j;
-   h+='<h3>Schritt '+(j+1)+' von '+L+'</h3><p>'+(PK&&PK.mode==='learn'?'Wähle im Auswahlfenster auf dem Spielfeld die Karte, '+esc(dstText(PK.dst))+'.':R.sel?'Wohin kommt <b>'+esc(lName())+'</b>? Tippe die Zone an.':'Welche Karte ist als Nächstes dran? Tippe sie an.')+'</p>'+
-    '<p class="note">Karten aus Deck, Extra Deck, Friedhof oder Verbannt wählst du im Auswahlfenster, das sich von selbst öffnet. Die genaue Zone setzt der Player selbst.</p>'+
+  if(R.mi>=ML){h+='<h3>Kombo geschafft!</h3><p>Du hast alle Züge selbst nachgespielt'+(R.err?', mit '+R.err+' Fehlversuch'+(R.err>1?'en':'')+'.':', ohne einen einzigen Fehler.')+'</p><div class="endbox"><h3>Dein Feld am Ende</h3><p>'+rich(d.combo.et)+'</p></div><p class="lbtns"><button class="btn" data-b="lreset">'+svg('again')+'Nochmal üben</button><button class="btn ghost" data-b="lexit">Lernmodus beenden</button></p>'}
+  else{const j=MV[R.mi].j,mc=R.menu!=null&&S.get(R.menu);
+   h+='<h3>Schritt '+(j+1)+' von '+L+'</h3><p>'+(PK&&PK.mode==='learn'?'Wähle im Auswahlfenster auf dem Spielfeld die Karte, '+esc(PK.dt)+'.':mc?'Was macht <b>'+esc(cname(mc.i))+'</b>? Wähle über der Karte die Aktion.':'Welche Karte ist als Nächstes dran? Tippe sie in deiner Hand oder auf dem Feld an und wähle, was sie tut.')+'</p>'+
+    '<p class="note">Über einer angetippten Karte erscheinen Knöpfe wie „Normalbeschwörung“, „Aktivieren“ oder „Setzen“. Karten aus dem Deck, Kosten und Material wählst du im Auswahlfenster. Zonen und Auflösungen spielen sich von selbst.</p>'+
     (R.tip?'<div class="tipbox"><p class="sn">Tipp</p><p>'+rich(d.combo.steps[j][1])+'</p></div>':'<button class="btn ghost" data-b="tip">'+svg('tip')+'Tipp anzeigen</button>');
    if(R.done>=0)h+='<div class="donebox"><p class="sn">✓ Schritt '+(R.done+1)+' geschafft</p><p>'+rich(d.combo.steps[R.done][1])+'</p></div>';
    h+='<p class="note">Fehlversuche: '+R.err+'</p>'}
   bpl.innerHTML=h+'</div>';bpl.scrollTop=0;
  }
-
  function lAuto(){
-  if(!LR||LR.mi>=ML){if(PK&&PK.mode==='learn'){pickClose();if(LR)lPanel()}return}
-  const {j,x}=MV[LR.mi],p=pileOf(j,x);
-  if(!p){if(PK&&PK.mode==='learn'){pickClose();lPanel()}return}
-  if(PK&&PK.mode==='learn'&&PK.s===j&&PK.sess.includes(x)){pickRender();return}
-  const ss=session(j,x),need=ss.map(y=>MI[j][y].i);
-  pickOpen({mode:'learn',s:j,p,sess:ss,need,dst:ST[j][x][2],list:cands(p,need,j)});
-  lMsg('Wähle im Auswahlfenster die Karte, '+dstText(ST[j][x][2])+'.');lPanel()}
+  if(!LR||LR.mi>=ML){if(PK&&PK.mode==='learn')pickClose();if(LR)lPanel();return}
+  const {j,x}=MV[LR.mi];
+  if(vaPend()||LS[j].k[x]!=='pick'){if(PK&&PK.mode==='learn')pickClose();lPanel();return}
+  if(PK&&PK.mode==='learn'&&PK.s===j&&PK.sess.includes(x)){pickRender();lPanel();return}
+  const g=grp(MI[j][x].from),ss=session(j,x),need=ss.map(y=>MI[j][y].i),dt=dstFor(j,x);
+  pickOpen({mode:'learn',s:j,p:g,sess:ss,need,dst:ST[j][x][2],dt,list:cands(g,need,j)});
+  lMsg('Wähle im Auswahlfenster die Karte, '+dt+'.');lPanel()}
+ function lInc(){const pj=MV[LR.mi].j;LR.mi++;LR.tr=0;if(LR.mi>=ML||MV[LR.mi].j!==pj){n=pj+1;LR.done=pj;LR.tip=0;return true}return false}
+ async function lRun(playCur,msg){
+  const my=tok;LR.busy=1;clearMarks();closeActs();let sd=false;
+  if(playCur){const {m,j,x}=MV[LR.mi];if(!await doMove(m,j,x,my,1)||!LR)return;if(playCur==='act'&&sty(j).box)effBox(j,my);sd=lInc()||sd}
+  while(LR.mi<ML&&autoAt(LR.mi)){const {m,j,x}=MV[LR.mi];if(!await doMove(m,j,x,my,1)||!LR)return;sd=lInc()||sd}
+  LR.busy=0;clearMarks();layout(false,null);upd();
+  lMsg(msg||(LR.mi>=ML?'Geschafft! Das ist das Endfeld.':sd&&LR.done>=0?'Schritt '+(LR.done+1)+' geschafft. Welche Karte ist als Nächstes dran?':'Richtig! Und als Nächstes?'),msg?'':'ok');
+  if(LR.mi<ML&&!vaPend()&&LS[MV[LR.mi].j].k[MV[LR.mi].x]==='pick')setTimeout(()=>{if(LR&&!LR.busy)lAuto()},300);else lAuto();
+ }
  function lPick(q,el){
   const want=MV[LR.mi].m[1],i=PK.list[q];
   if(PK.done.includes(q))return;
-  if(i===want){PK.done.push(q);LR.tr=0;pickRender();lGo()}
-  else{LR.err++;LR.tr++;el.classList.remove('bad');el.offsetWidth;el.classList.add('bad');lMsg('Nicht diese Karte. Gesucht ist die Karte, '+dstText(PK.dst)+'.','bad');
+  if(i===want){PK.done.push(q);LR.tr=0;pickRender();lRun(true)}
+  else{LR.err++;LR.tr++;el.classList.remove('bad');el.offsetWidth;el.classList.add('bad');lMsg('Nicht diese Karte. Gesucht ist die Karte, '+PK.dt+'.','bad');
    if(LR.tr>=2){const b=[...pk.querySelectorAll('.pkc:not(.done)')].find(b2=>PK.list[+b2.dataset.pc]===want);if(b)b.classList.add('hint')}lPanel()}}
- async function lAdvance(){
-  for(;;){const pj=MV[LR.mi].j;LR.mi++;LR.sel=null;LR.tr=0;
-   if(LR.mi>=ML||MV[LR.mi].j!==pj){n=pj+1;LR.done=pj;LR.tip=0}
-   if(LR.mi>=ML||!isAuto(MV[LR.mi].m))break;
-   const {m,j,x}=MV[LR.mi],my=tok;if(!await doMove(m,j,x,my,1)||!LR)return}
-  LR.busy=0;clearMarks();layout(false,null);lPanel();upd();
-  lMsg(LR.mi>=ML?'Geschafft! Das ist das Endfeld.':MV[LR.mi].x===0&&LR.done>=0?'Schritt '+(LR.done+1)+' geschafft. Weiter!':'Richtig! Und als Nächstes?','ok');
-  if(LR.mi<ML&&pileOf(MV[LR.mi].j,MV[LR.mi].x))setTimeout(()=>{if(LR&&!LR.busy)lAuto()},350);else lAuto();
+ function lAction(a,btn){
+  const wk=wantKey(),wc=S.get(wk),c=S.get(LR.menu),ok=c&&(LR.menu===wk||(wc&&c.i===wc.i&&c.z===wc.z)),cel=els.get(LR.menu);
+  if(!ok){LR.err++;LR.tr++;closeActs();if(cel){cel.classList.remove('bad');cel.offsetWidth;cel.classList.add('bad')}lMsg('Nicht diese Karte. Welche Karte ist als Nächstes dran?','bad');if(LR.tr>=2){const e2=els.get(wk);if(e2)e2.classList.add('hint')}lPanel();return}
+  const w=wantAct();
+  if(!eqA(a,w)){LR.err++;LR.tr++;btn.classList.remove('bad');btn.offsetWidth;btn.classList.add('bad');lMsg('Richtige Karte, aber '+cname(c.i)+' macht hier etwas anderes.','bad');if(LR.tr>=2){const b2=[...acts.querySelectorAll('button')].find(b3=>eqA(b3.dataset.act,w));if(b2)b2.classList.add('hint')}lPanel();return}
+  LR.tr=0;closeActs();const {j}=MV[LR.mi];
+  if(vaPend()){LR.vaDone=j;setFocus(SI[j].act);if(sty(j).box)effBox(j,tok);if(autoAt(LR.mi))lRun(false);else{lMsg('Richtig! '+cname(SI[j].act)+' wird aktiviert.','ok');lAuto()}}
+  else lRun(w==='set'?'set':'act');
  }
- async function lGo(){LR.busy=1;clearMarks();const {m,j,x}=MV[LR.mi],my=tok;if(!await doMove(m,j,x,my,1)||!LR)return;await lAdvance()}
- async function lStart(){pause();tok++;busy=false;cleanFx();hideNext();n=0;stateAt(0);LR={mi:0,sel:null,err:0,tr:0,tip:0,done:-1,busy:0};wrap.classList.add('learning');clearMarks();layout(false,null);evc.hidden=true;
-  while(LR.mi<ML&&isAuto(MV[LR.mi].m)){const {m,j,x}=MV[LR.mi],my=tok;LR.busy=1;if(!await doMove(m,j,x,my,1)||!LR)return;LR.mi++}
-  LR.busy=0;lPanel();upd();lMsg('Spiel die Kombo selbst nach: Tippe die Karte an, die als Nächstes dran ist, dann ihr Ziel.');lAuto()}
- function lStop(){LR=null;wrap.classList.remove('learning');lmsg.hidden=true;clearMarks();scj=-1;jump(0)}
- function lHit(e){const ce=e.target.closest('.bc');let key=null;if(ce)for(const [k,v] of els)if(v===ce)key=k;const ze=e.target.closest('[data-z]');return{key,zone:key&&S.has(key)?S.get(key).z:ze?ze.dataset.z:null,el:ce||ze}}
- function srcOK(h){const [k,i,z]=MV[LR.mi].m,c=S.get(k);
-  if(c){if(h.key===k)return true;const hc=h.key&&S.get(h.key);if(hc&&hc.i===c.i&&hc.z===c.z)return true;return ['g','b','x','d'].includes(c.z)&&h.zone===c.z}
-  return h.zone===((z.split('+').includes('d')||kind(i)!=='xtra')?'d':'xd')}
- function dstOK(h){return !!h.zone&&base(h.zone)===base(MV[LR.mi].m[2].split('+')[0])}
- function lHint(w){const [k,i,z]=MV[LR.mi].m,c=S.get(k);
-  if(w==='src'){const el=c?(['g','b','x','d'].includes(c.z)?zEl(c.z):els.get(k)):zEl((z.split('+').includes('d')||kind(i)!=='xtra')?'d':'xd');if(el)el.classList.add('hint')}
-  else{const b=base(z.split('+')[0]);bd.querySelectorAll('[data-z]').forEach(e=>{if(base(e.dataset.z)===b)e.classList.add('hint')})}}
- function lBad(el,w){LR.err++;LR.tr++;if(el){el.classList.remove('bad');el.offsetWidth;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),500)}
-  lMsg(w==='src'?'Nicht diese Karte. Versuch es nochmal.':'Falsches Ziel. Wohin gehört '+lName()+'?','bad');if(LR.tr>=2)lHint(w);lPanel()}
+ async function lStart(){pause();tok++;busy=false;cleanFx();hideNext();closeActs();n=0;stateAt(0);LR={mi:0,err:0,tr:0,tip:0,done:-1,busy:0,vaDone:-1,menu:null};wrap.classList.add('learning');clearMarks();layout(false,null);evc.hidden=true;lPanel();upd();
+  await lRun(false,'Spiel die Kombo selbst nach: Tippe die Karte an, die als Nächstes dran ist, und wähle, was sie tut.')}
+ function lStop(){closeActs();LR=null;wrap.classList.remove('learning');lmsg.hidden=true;clearMarks();scj=-1;jump(0)}
+ function lHit(e){const ce=e.target.closest('.bc');let key=null;if(ce)for(const [k,v] of els)if(v===ce)key=k;return{key,el:ce}}
  function lClick(e){
   e.preventDefault();e.stopPropagation();if(LR.busy||LR.mi>=ML)return;
-  if(PK&&PK.mode==='learn'){const pc=e.target.closest('.pkc');if(pc)lPick(+pc.dataset.pc,pc);else if(!e.target.closest('.pick'))lMsg('Wähle zuerst im Auswahlfenster die Karte, '+dstText(PK.dst)+'.','bad');return}
-  const h=lHit(e);if(!h.zone)return;
-  if(!LR.sel){if(srcOK(h)){LR.sel=h;LR.tr=0;bd.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));h.el.classList.add('sel');lMsg('Gut! Wohin kommt '+lName()+'?','ok');lPanel()}else lBad(h.el,'src')}
-  else if(h.el===LR.sel.el){h.el.classList.remove('sel');LR.sel=null;lPanel()}
-  else if(dstOK(h))lGo();
-  else lBad(h.el,'dst');
+  const ab=e.target.closest('.acts button');if(ab){lAction(ab.dataset.act,ab);return}
+  if(PK&&PK.mode==='learn'){const pc=e.target.closest('.pkc');if(pc)lPick(+pc.dataset.pc,pc);else if(!e.target.closest('.pick'))lMsg('Wähle zuerst im Auswahlfenster die Karte, '+PK.dt+'.','bad');return}
+  if(e.target.closest('.acts'))return;
+  const h=lHit(e),c=h.key!=null&&S.get(h.key);
+  if(c&&(c.z==='h'||/^[mes]\d$|^f$/.test(c.z))){openActs(h.key,h.el);return}
+  closeActs();lMsg('Tippe eine Karte in deiner Hand oder auf dem Feld an.','bad');lPanel()
  }
  /* ---- Vollbild ---- */
  function full(on){wrap.classList.toggle('full',on);document.body.classList.toggle('noscroll',on);fsb.innerHTML=svg(on?'close':'full')+'<span>'+(on?'Schließen':'Vollbild')+'</span>';if(on)bd.focus({preventScroll:true})}
