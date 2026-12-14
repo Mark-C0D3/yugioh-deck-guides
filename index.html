@@ -673,6 +673,37 @@ body.noscroll{overflow:hidden}
 .bwrap.full>.bp{height:calc(100vh - 28px);max-height:none;overflow:hidden;align-self:center}
 @media(max-width:980px){.bwrap.full{grid-template-columns:minmax(0,1fr)}.bwrap.full>.bp{height:auto}}
 @container (max-width:560px){.evc{max-width:58%;padding:4px 10px 4px 4px;gap:6px}.evc img{display:none}.evc .ci{width:24px;height:24px}.evc b{font-size:11.5px}.evc small{display:none}.chain{padding:4px 6px 6px}.chain em{font-size:8px;margin-bottom:3px}.chain .cl{width:24px}.ebox{width:82%;padding:8px 11px 9px}.ebox b{font-size:12.5px}.ebox p{font-size:11.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.nxt{max-width:72%}.nxt p{display:none}.etp{font-size:10.5px;padding:8px 12px}}
+/* ---- Auswahlfenster ---- */
+.pick{position:absolute;z-index:2800;transform:translateX(-50%);width:max-content;max-width:min(580px,94%);padding:10px 12px 12px;border-radius:14px;background:rgba(8,12,26,.97);border:1px solid rgba(250,204,21,.38);box-shadow:0 18px 40px rgba(0,0,0,.62)}
+.pick[hidden]{display:none}
+.pick.in{animation:pkin .25s ease-out}
+@keyframes pkin{from{opacity:0;margin-top:-8px}}
+.pick.view{transform:translate(-50%,-50%);border-color:rgba(148,163,184,.3);z-index:2900}
+.bd.viewing::after{content:"";position:absolute;inset:0;z-index:2850;background:rgba(3,5,14,.55);animation:fadein .2s}
+.pkh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}
+.pkh em{display:flex;align-items:center;gap:6px;font:800 10.5px Poppins,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#facc15}
+.pkh em svg{width:13px;height:13px;fill:currentColor}
+.pick.view .pkh em{font-size:13px;letter-spacing:.04em;text-transform:none;color:#fff}
+.pkh small{display:block;font-size:11.5px;line-height:1.4;color:#94a3b8;margin-top:2px;max-width:46ch}
+.pkh button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.8);color:#e2e8f0;display:grid;place-items:center;cursor:pointer}
+.pkh button svg{width:14px;height:14px;fill:currentColor}
+.pkl{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-height:min(290px,48vh);overflow:auto;padding:6px 6px 2px;scrollbar-width:thin}
+.pkc{position:relative;flex:none;width:clamp(42px,5.4vw,60px);padding:0;border:0;background:none;border-radius:5px;cursor:pointer;transition:transform .15s}
+.pkc img{width:100%;display:block;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.6),0 0 0 1px rgba(148,163,184,.3)}
+.pkc:hover,.pkc:focus-visible{transform:translateY(-3px);outline:none}
+.pkc:hover img,.pkc:focus-visible img{box-shadow:0 3px 10px rgba(0,0,0,.6),0 0 0 2px #facc15}
+.pkc .pks{position:absolute;left:3px;bottom:3px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:rgba(3,5,14,.88);box-shadow:0 0 0 1px rgba(148,163,184,.35)}
+.pkc .pks svg{width:10px;height:10px;fill:#cbd5e1}
+.pkc .pkn{position:absolute;right:-6px;top:-6px;padding:0 5px;border-radius:6px;background:#f8fafc;color:#0f172a;font:800 10px/17px Poppins,sans-serif}
+.pkc.done{cursor:default;transform:none}
+.pkc.done img{box-shadow:0 0 0 2px #60a5fa,0 0 14px rgba(96,165,250,.5)}
+.pkc.done::after{content:"✓";position:absolute;right:-7px;top:-7px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#3b82f6;color:#fff;font:800 11px/1 Poppins,sans-serif;box-shadow:0 0 0 2px #070b18}
+.pkc.on img{box-shadow:0 0 0 2px #facc15,0 0 18px rgba(250,204,21,.6)}
+.pkc.hint img{animation:hint 1s ease-in-out infinite}
+.pkc.bad{animation:shake .4s}
+.pke{margin:4px 8px 6px;font-size:12.5px;color:#94a3b8}
+.ctl .skc.off{color:#64748b}
+@container (max-width:560px){.pick{max-width:96%;padding:8px 9px 10px}.pkh small{font-size:10.5px}.pkc{width:44px}.ctl .skc{display:none}}
 @media(max-width:820px){.up,.three,.myhead,.mrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -771,6 +802,7 @@ function deck(d){
 let BD=null;
 const ICON={start:'<path d="M6 5h2v14H6zM20 5v14L9 12z"/>',end:'<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>',back:'<path d="M15.4 4.6 8 12l7.4 7.4-1.5 1.5L5 12l8.9-8.9z"/>',fwd:'<path d="M8.6 4.6 16 12l-7.4 7.4 1.5 1.5L19 12l-8.9-8.9z"/>',play:'<path d="M7 4v16l13-8z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',again:'<path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>',learn:'<path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/>',full:'<path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/>',close:'<path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/>',tip:'<path d="M9 21h6v-1.5H9zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
  bolt:'<path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/>',star:'<path d="m12 2 2.6 6.9 7.4.4-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/>',up:'<path d="M12 3 4.5 10.5h5V21h5V10.5h5z"/>',set:'<path d="M3.3 2 2 3.3l3.4 3.4A11.5 11.5 0 0 0 1 12c1.7 4.4 6 7.5 11 7.5 1.9 0 3.7-.5 5.3-1.3l3.4 3.4L22 20.3zM12 4.5c-1.3 0-2.6.2-3.8.7l2 2A5 5 0 0 1 17 12c0 .6-.1 1.2-.3 1.8l3.1 3.1A11.5 11.5 0 0 0 23 12c-1.7-4.4-6-7.5-11-7.5z"/>',hand:'<path d="M12 4a1.5 1.5 0 0 1 1.5 1.5V11h1V6.5a1.5 1.5 0 0 1 3 0V11h1V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.9-3.2L3 13.6a1.5 1.5 0 0 1 2.4-1.8L8 14.5V5.5a1.5 1.5 0 0 1 3 0V11h-.5V5.5A1.5 1.5 0 0 1 12 4z"/>',chain:'<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2.1 2.1-1.4-1.4 2.1-2.1a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zM7.8 21a3 3 0 0 1-2.1-5.1l2.1-2.1 1.4 1.4-2.1 2.1a1 1 0 1 0 1.4 1.4l3.5-3.5 1.4 1.4-3.5 3.5a3 3 0 0 1-2.1.9z"/>',tree:'<path d="M3 3h7v6H7.5v3H13v-2h8v6h-8v-2H7.5v5H13v-2h8v6h-8v-2H5.5V9H3z"/>',list:'<path d="M3 5h2.5v2.5H3zm5 0h13v2.5H8zm-5 5.8h2.5v2.5H3zm5 0h13v2.5H8zm-5 5.7h2.5V19H3zm5 0h13V19H8z"/>',endturn:'<path d="M17 5h2.5v14H17zM4 5l11 7-11 7z"/>'};
+ICON.deck='<path d="M7 2h12a2 2 0 0 1 2 2v14h-2V4H7zM3 6h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>';ICON.gy='<path d="M12 2a8 8 0 0 0-8 8v3.5L6 16v4h3v-2h2v2h2v-2h2v2h3v-4l2-2.5V10a8 8 0 0 0-8-8zM8.5 13a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>';ICON.ban='<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4 12a8 8 0 0 1 12.9-6.3L5.7 16.9A8 8 0 0 1 4 12zm8 8a8 8 0 0 1-4.9-1.7L18.3 7.1A8 8 0 0 1 12 20z"/>';ICON.eye='<path d="M12 5C7 5 2.7 8.1 1 12.5 2.7 16.9 7 20 12 20s9.3-3.1 11-7.5C21.3 8.1 17 5 12 5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>';
 ICON.prev=ICON.start;ICON.next=ICON.end;
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>';
 const RUNE='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="41" class="r2"/><circle cx="50" cy="50" r="20" class="r2"/><polygon points="50,14 81.2,68 18.8,68"/><polygon points="50,86 18.8,32 81.2,32"/>'+Array.from({length:36},(_,j)=>{const a=j*10*Math.PI/180,r1=j%3?44:42;return '<line x1="'+(50+r1*Math.cos(a)).toFixed(1)+'" y1="'+(50+r1*Math.sin(a)).toFixed(1)+'" x2="'+(50+46.5*Math.cos(a)).toFixed(1)+'" y2="'+(50+46.5*Math.sin(a)).toFixed(1)+'"/>'}).join('')+'</svg>';
@@ -788,9 +820,9 @@ function boardHTML(d){
   '<div class="bhead"><span class="lp op"><small>Gegner</small><b>8000</b></span><span class="oh" hidden></span>'+PH('hd')+'<button class="fs" data-b="full">'+svg('full')+'<span>Vollbild</span></button></div>'+
   '<div class="zrow"><div class="zg">'+g+'</div>'+PH('rail')+'</div>'+
   '<div class="bfoot"><div class="lp me"><small>Du</small><b>LP 8000</b><span class="lpc"><i>Hand <b data-hc>0</b></i><i>Friedhof <b data-gc>0</b></i></span></div><div class="hz" data-z="h"></div>'+
-  '<div class="ctl"><span class="cg cp">'+B('again','start','Zur Starthand')+B('prev','back','Schritt zurück')+'<button class="pri" data-b="play" aria-label="Abspielen">'+svg('play')+'</button>'+B('next','fwd','Nächster Schritt')+B('end','end','Zum Endfeld')+'<span class="scn"><b data-sc>0 / '+L+'</b><small>Schritte</small></span><button data-b="speed" class="spd" aria-label="Tempo" title="Tempo">×1</button><button data-b="learn" class="lb" title="Kombo selbst nachspielen">'+svg('learn')+'<span>Lernen</span></button></span>'+
+  '<div class="ctl"><span class="cg cp">'+B('again','start','Zur Starthand')+B('prev','back','Schritt zurück')+'<button class="pri" data-b="play" aria-label="Abspielen">'+svg('play')+'</button>'+B('next','fwd','Nächster Schritt')+B('end','end','Zum Endfeld')+'<span class="scn"><b data-sc>0 / '+L+'</b><small>Schritte</small></span><button data-b="speed" class="spd" aria-label="Tempo" title="Tempo">×1</button><button data-b="skipc" class="skc" aria-pressed="false" title="Auswahlfenster beim Abspielen überspringen" aria-label="Auswahlfenster beim Abspielen überspringen">'+svg('eye')+'</button><button data-b="learn" class="lb" title="Kombo selbst nachspielen">'+svg('learn')+'<span>Lernen</span></button></span>'+
   '<span class="cg cl"><span class="lt">'+svg('learn')+'<b>Lernmodus</b><span data-lc></span></span>'+B('tip','tip','Tipp anzeigen')+B('lreset','again','Von vorn üben')+B('lexit','close','Lernmodus beenden')+'</span></div></div>'+
-  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div><div class="lmsg" hidden></div></div>'+
+  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="pick" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div><div class="lmsg" hidden></div></div>'+
   '<div class="prog"><button data-p="0" aria-label="Starthand"></button>'+d.board.steps.map((s,j)=>'<button data-p="'+(j+1)+'" aria-label="Schritt '+(j+1)+'"></button>').join('')+'</div></div>'+
   '<div class="bp"><div class="rd"></div><div class="bpt"><span class="bpn">'+svg('list')+'Aktionen</span><button class="tb" data-b="tree" title="Alle Züge als Baum">'+svg('tree')+'<span>Baum</span></button></div><div class="bpl" aria-live="polite"></div></div>'+
   '<div class="tree" hidden><div class="tbox" role="dialog" aria-label="Baum"><div class="thd"><span>'+svg('tree')+'<b>Baum</b><small>Tippe auf einen Zug, um dorthin zu springen.</small></span><button data-b="treex" aria-label="Schließen">'+svg('close')+'</button></div><div class="trow"></div></div></div></div>';
@@ -802,11 +834,11 @@ function mvText([k,i,z]){const [zn,...m]=z.split('+'),b=zn.replace(/\d/,'');let 
 const ATTR={LIGHT:'Licht',DARK:'Finsternis',WATER:'Wasser',FIRE:'Feuer',EARTH:'Erde',WIND:'Wind',DIVINE:'Göttlich'};
 const KW={h:/hinzu|zur Hand|deiner Hand|to your hand|add /i,ss:/beschwör|Special Summon/i,mill:/Friedhof|send|GY|Graveyard/i,ban:/verbann|banish/i,set:/setz|\bSet\b/i,back:/ins Deck|mische|shuffle/i};
 function Board(root,d,al,ttl){al=al||[];
- const wrap=root.querySelector('.bwrap'),bd=wrap.querySelector('.bd'),layer=bd.querySelector('.layer'),bp=wrap.querySelector('.bp'),bpl=bp.querySelector('.bpl'),rd=bp.querySelector('.rd'),ctl=bd.querySelector('.ctl'),prog=wrap.querySelector('.prog'),zg=bd.querySelector('.zg'),spl=bd.querySelector('.spotl'),evc=bd.querySelector('.evc'),ebox=bd.querySelector('.ebox'),chn=bd.querySelector('.chain'),nxt=bd.querySelector('.nxt'),etp=bd.querySelector('.etp'),lmsg=bd.querySelector('.lmsg'),fsb=bd.querySelector('[data-b=full]'),tree=wrap.querySelector('.tree'),ohEl=bd.querySelector('.oh');
+ const wrap=root.querySelector('.bwrap'),bd=wrap.querySelector('.bd'),layer=bd.querySelector('.layer'),bp=wrap.querySelector('.bp'),bpl=bp.querySelector('.bpl'),rd=bp.querySelector('.rd'),ctl=bd.querySelector('.ctl'),prog=wrap.querySelector('.prog'),zg=bd.querySelector('.zg'),spl=bd.querySelector('.spotl'),evc=bd.querySelector('.evc'),ebox=bd.querySelector('.ebox'),chn=bd.querySelector('.chain'),nxt=bd.querySelector('.nxt'),etp=bd.querySelector('.etp'),lmsg=bd.querySelector('.lmsg'),fsb=bd.querySelector('[data-b=full]'),tree=wrap.querySelector('.tree'),ohEl=bd.querySelector('.oh'),pk=bd.querySelector('.pick');
  const ST=d.board.steps,L=ST.length,els=new Map(),cnt={},SPD=[[1,'×1'],[2,'×2'],[.5,'×½']];
  const MV=ST.flatMap((s,j)=>s.map((m,x)=>({m,j,x}))),ML=MV.length,D0=40-d.board.hand.length;
  const OPP=!ttl&&al.some(a=>a&&a.length),MISS=new Set(ttl?al.flat().map(a=>a.i):[]);
- let S,ord=0,n=0,playing=false,busy=false,tok=0,pid=0,si=0,sp=1,shown=[0,null],LR=null,fx=[],focus=null,hov=null,rdi=null,scj=-1,ett=0;
+ let PK=null,skipC=false,S,ord=0,n=0,playing=false,busy=false,tok=0,pid=0,si=0,sp=1,shown=[0,null],LR=null,fx=[],focus=null,hov=null,rdi=null,scj=-1,ett=0;
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const zEl=z=>bd.querySelector('[data-z="'+z+'"]');
  const rel=el=>{const r=el.getBoundingClientRect(),b=bd.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
@@ -890,8 +922,46 @@ function Board(root,d,al,ttl){al=al||[];
   const cn=z=>V.filter(c=>c.z===z).length,dc=D0-V.filter(c=>c.src==='d'&&c.z!=='d').length+V.filter(c=>c.src==='h'&&c.z==='d').length,xc=Math.max(0,15-V.filter(c=>c.src==='xd').length);
   for(const [p,k] of [['g',cn('g')],['b',cn('b')],['x',cn('x')],['d',dc],['xd',xc]]){let e=cnt[p];if(!e){e=cnt[p]=document.createElement('span');e.className='cnt';layer.appendChild(e)}const b=box(p);e.style.left=(b.x+b.w)+'px';e.style.top=b.y+'px';e.textContent=k;e.hidden=k<1}
   const q=(s,v)=>{const e=bd.querySelector(s);if(e)e.textContent=v};q('[data-hc]',hand.length);q('[data-gc]',cn('g'));
-  placeEvc();if(!chn.hidden)placeChain();if(!nxt.hidden)showNext();
+  placeEvc();placePick();if(!chn.hidden)placeChain();if(!nxt.hidden)showNext();
  }
+
+ /* ---- Auswahlfenster wie im Simulator: Karten aus Deck, Extra Deck, Friedhof, Verbannt ---- */
+ const PILES=['d','xd','g','b','x'],PN={d:'Deck',xd:'Extra Deck',g:'Friedhof',b:'Verbannt',x:'Extra Deck (offen)'},PIC={d:'deck',xd:'deck',g:'gy',b:'ban',x:'deck'};
+ const pileOf=(s,x)=>{const v=MI[s]&&MI[s][x];return v&&real(v.i)&&PILES.includes(v.from)&&v.from!==v.z?v.from:null};
+ function dstText(z){const m=z.split('+'),b=base(m[0]);if(m.includes('u'))return 'die Xyz-Material wird';if(m.includes('f'))return 'die du verdeckt setzt';return {h:'die auf deine Hand kommt',g:'die in den Friedhof kommt',b:'die du verbannst',x:'die offen ins Extra Deck kommt',d:'die zurück ins Deck kommt',m:'die du beschwörst',e:'die du beschwörst',s:'die du aktivierst',f:'die du aktivierst',o:'die auf die Gegnerseite kommt'}[b]||'die du nimmst'}
+ /* Sitzung: aufeinanderfolgende Züge eines Schritts aus demselben Stapel mit demselben Ziel */
+ function session(s,x){const p=pileOf(s,x),b=base(MI[s][x].z),out=[];for(let y=x;y<MI[s].length;y++){if(pileOf(s,y)!==p||base(MI[s][y].z)!==b||!!MI[s][y].u!==!!MI[s][x].u)break;out.push(y)}return out}
+ function cands(p,need,s){
+  const V=[...S.values()],want=new Map();need.forEach(i=>want.set(i,(want.get(i)||0)+1));let list=[];
+  if(p==='g'||p==='b'||p==='x'){list=V.filter(c=>c.z===p&&real(c.i)).sort((a,b)=>b.o-a.o).map(c=>c.i)}
+  else{const xt=p==='xd',used=new Map();V.forEach(c=>{if(c.src===p&&c.z!==p)used.set(c.i,(used.get(c.i)||0)+1)});
+   const L=(d.main||[]).filter(([j,pc,nn])=>real(j)&&(kind(j)==='xtra')===xt&&(nn||1)-(used.get(j)||0)>0).sort((a,b)=>b[1]-a[1]).map(r=>r[0]);
+   const n0=need.find(real),same=xt?(j=>C[j][3]===C[n0][3]):(j=>kind(j)===kind(n0));let A=n0!=null?L.filter(same):L;if(A.length<4)A=L;
+   list=[...new Set(A)].filter(j=>!want.has(j)).slice(0,Math.max(3,8-want.size));
+   const pos=(n0||0)*7+s;[...want.keys()].forEach((i,q)=>list.splice((pos+q*3)%(list.length+1),0,i))}
+  /* genug Kopien der gesuchten Karten */
+  want.forEach((k,i)=>{let have=list.filter(j=>j===i).length;while(have<k){list.splice(list.indexOf(i)+1,0,i);have++}});
+  return list}
+ function pickRender(){if(!PK)return;const o=PK,many=o.need.length>1;
+  pk.className='pick'+(o.mode==='view'?' view':'');
+  const hd=o.mode==='view'?'<em>'+svg(PIC[o.p])+esc(PN[o.p])+(o.p==='d'||o.p==='xd'?'':' · '+o.count)+'</em><small>'+(o.p==='d'||o.p==='xd'?'Was laut Turnierliste noch drin ist. ':'')+'Tippe eine Karte an, um ihren Effekt zu lesen.</small>':'<em>'+(many?'Wähle die Karten nacheinander':'Wähle eine Karte')+(many?' · '+o.done.length+' / '+o.need.length:'')+'</em><small>Aus: '+esc(PN[o.p])+' · die Karte, '+esc(dstText(o.dst))+'.</small>';
+  pk.innerHTML='<div class="pkh"><div>'+hd+'</div>'+(o.mode==='view'?'<button data-b="pkx" aria-label="Schließen">'+svg('close')+'</button>':'')+'</div><div class="pkl">'+o.list.map((i,q)=>{const dn=o.done.includes(q);return '<button class="pkc'+(dn?' done':'')+'" '+(o.mode==='view'?'data-i="'+i+'"':'data-pc="'+q+'" data-ri="'+i+'"')+' aria-label="'+esc(nm(i))+(dn?' (gewählt)':'')+'"'+(dn?' tabindex="-1"':'')+'><img alt="" draggable="false" src="'+IMG(i)+'"><span class="pks">'+svg(PIC[o.p])+'</span>'+(o.cnt&&o.cnt[q]>1?'<span class="pkn">×'+o.cnt[q]+'</span>':'')+'</button>'}).join('')+'</div>';
+  pk.hidden=false;placePick()}
+ function placePick(){if(pk.hidden)return;const Z=rel(zg);pk.style.left=(Z.x+Z.w/2)+'px';pk.style.top=PK&&PK.mode==='view'?(Z.y+Z.h/2)+'px':(Z.y+6)+'px'}
+ function pickOpen(o){PK=Object.assign({done:[]},o);pickRender();pk.classList.remove('in');pk.offsetWidth;pk.classList.add('in')}
+ function pickClose(){PK=null;pk.hidden=true;pk.innerHTML='';bd.classList.remove('viewing')}
+ function pickMark(i){if(!PK)return -1;const q=PK.list.findIndex((j,q2)=>j===i&&!PK.done.includes(q2));if(q>=0)PK.done.push(q);pickRender();const b=pk.querySelector('[data-pc="'+q+'"]');if(b)b.classList.add('on');return q}
+ function viewPile(z){
+  if(LR)return;pause();const V=[...S.values()];let list=[],cnt=[],count=0;
+  if(z==='g'||z==='b'||z==='x'){list=V.filter(c=>c.z===z&&real(c.i)).sort((a,b)=>b.o-a.o).map(c=>c.i);count=V.filter(c=>c.z===z).length}
+  else{const used=new Map();V.forEach(c=>{if(c.src===z&&c.z!==z)used.set(c.i,(used.get(c.i)||0)+1)});
+   (d.main||[]).filter(([j])=>real(j)&&(kind(j)==='xtra')===(z==='xd')).forEach(([j,pc,nn])=>{const r=(nn||1)-(used.get(j)||0);if(r>0){list.push(j);cnt.push(r);count+=r}})}
+  hideNext();bd.classList.add('viewing');
+  if(!list.length){list=[];}
+  pickOpen({mode:'view',p:z,list,cnt,count,need:[],dst:''});
+  if(!list.length)pk.querySelector('.pkl').innerHTML='<p class="pke">Hier liegt gerade keine Karte.</p>';
+  pk.querySelector('[data-b=pkx]').focus({preventScroll:true})}
+ function pileHit(e){const ce=e.target.closest('.bc');if(ce){for(const [k,v] of els)if(v===ce){const c=S.get(k);return c&&['g','b','x'].includes(c.z)?c.z:null}return null}const ze=e.target.closest('[data-z]');return ze&&PILES.includes(ze.dataset.z)?ze.dataset.z:null}
  /* ---- Kartenleser ---- */
  function setReader(i){
   if(!real(i)){rdi=null;rd.innerHTML='<p class="rdh">'+svg('tip')+'Fahr mit der Maus über eine Karte, um sie hier zu lesen.</p>';return}
@@ -903,7 +973,7 @@ function Board(root,d,al,ttl){al=al||[];
  }
  function setFocus(i){focus=i;if(hov==null)setReader(i)}
  /* ---- Anzeigen auf dem Feld ---- */
- function cleanFx(){fx.forEach(e=>e.remove());fx=[];ebox.hidden=true;spl.hidden=true;chn.hidden=true;etp.hidden=true;clearTimeout(ett);bd.classList.remove('spotting');bd.querySelectorAll('.bc.act').forEach(e=>e.classList.remove('act'));if(ohEl)ohEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used'))}
+ function cleanFx(){pickClose();fx.forEach(e=>e.remove());fx=[];ebox.hidden=true;spl.hidden=true;chn.hidden=true;etp.hidden=true;clearTimeout(ett);bd.classList.remove('spotting');bd.querySelectorAll('.bc.act').forEach(e=>e.classList.remove('act'));if(ohEl)ohEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used'))}
  function placeAbove(el,r,gap){gap=gap||10;const W=bd.clientWidth,w=el.offsetWidth,h=el.offsetHeight,Z=rel(zg);let x=r.x+r.w/2-w/2;x=Math.max(8,Math.min(W-w-8,x));let y=r.y-h-gap;if(y<Z.y-6)y=r.y+r.h+gap;el.style.left=x+'px';el.style.top=y+'px'}
  function actorRect(s){const I=SI[s],k=I.before?I.before.k:I.own>=0?MI[s][I.own].k:null,c=k!=null&&S.get(k);
   if(c&&SHOW(c.z)&&els.get(k))return{r:rel(els.get(k)),el:els.get(k)};
@@ -952,7 +1022,7 @@ function Board(root,d,al,ttl){al=al||[];
  }
  function showNext(){
   bd.querySelectorAll('.bc.nx').forEach(e=>e.classList.remove('nx'));
-  if(playing||busy||LR||n>=L){nxt.hidden=true;return}
+  if(playing||busy||LR||n>=L||(PK&&PK.mode==='view')){nxt.hidden=true;return}
   const T=sty(n),a=SI[n].act,{r,el}=actorRect(n),cl=T.box?clause(n):'';
   if(el)el.classList.add('nx');
   nxt.innerHTML='<em>'+svg(T.ic)+'Als Nächstes · '+esc(T.lab)+'</em><b>'+esc(cname(a))+'</b>'+(cl?'<p>'+esc(cl.length>120?cl.slice(0,116).replace(/\s+\S*$/,'')+' …':cl)+'</p>':'')+'<span class="go">'+svg('fwd')+'</span>';
@@ -999,6 +1069,9 @@ function Board(root,d,al,ttl){al=al||[];
   let alerted=false;const alertNow=async()=>{if(OPP&&!alerted&&al[s]&&al[s].length){alerted=true;return await oppAlert(s,my)}return my===tok};
   if(T.box&&T.pre){if(!await effBox(s,my))return false;if(!await alertNow())return false}
   for(let x=0;x<st.length;x++){
+   const pp=!skipC&&pileOf(s,x);
+   if(pp){if(!PK||PK.mode!=='show'||PK.s!==s||!PK.sess.includes(x)){const ss=session(s,x);pickOpen({mode:'show',s,p:pp,sess:ss,need:ss.map(y=>MI[s][y].i),dst:ST[s][x][2],list:cands(pp,ss.map(y=>MI[s][y].i),s)});await wait(520/sp);if(my!==tok)return false}
+    pickMark(MI[s][x].i);await wait(560/sp);if(my!==tok)return false;if(PK.sess[PK.sess.length-1]===x)pickClose()}
    if(!await doMove(st[x],s,x,my))return false;
    if(x===0){if(T.box&&!T.pre&&!await effBox(s,my))return false;if(!await alertNow())return false}
   }
@@ -1032,13 +1105,28 @@ function Board(root,d,al,ttl){al=al||[];
   const R=LR;let h='<div class="lpan"><p class="sn">Lernmodus · Zug '+Math.min(R.mi+1,ML)+' von '+ML+'</p>';
   if(R.mi>=ML){h+='<h3>Kombo geschafft!</h3><p>Du hast alle '+ML+' Züge selbst nachgespielt'+(R.err?', mit '+R.err+' Fehlversuch'+(R.err>1?'en':'')+'.':', ohne einen einzigen Fehler.')+'</p><div class="endbox"><h3>Dein Feld am Ende</h3><p>'+rich(d.combo.et)+'</p></div><p class="lbtns"><button class="btn" data-b="lreset">'+svg('again')+'Nochmal üben</button><button class="btn ghost" data-b="lexit">Lernmodus beenden</button></p>'}
   else{const j=MV[R.mi].j;
-   h+='<h3>Schritt '+(j+1)+' von '+L+'</h3><p>'+(R.sel?'Wohin kommt <b>'+esc(lName())+'</b>? Tippe die Zone an.':'Welche Karte ist als Nächstes dran? Tippe sie an.')+'</p>'+
-    '<p class="note">Karten aus dem Deck oder Extra Deck holst du über den Stapel, beim Friedhof reicht ein Tipp auf den Stapel. Die genaue Zone setzt der Player selbst.</p>'+
+   h+='<h3>Schritt '+(j+1)+' von '+L+'</h3><p>'+(PK&&PK.mode==='learn'?'Wähle im Auswahlfenster auf dem Spielfeld die Karte, '+esc(dstText(PK.dst))+'.':R.sel?'Wohin kommt <b>'+esc(lName())+'</b>? Tippe die Zone an.':'Welche Karte ist als Nächstes dran? Tippe sie an.')+'</p>'+
+    '<p class="note">Karten aus Deck, Extra Deck, Friedhof oder Verbannt wählst du im Auswahlfenster, das sich von selbst öffnet. Die genaue Zone setzt der Player selbst.</p>'+
     (R.tip?'<div class="tipbox"><p class="sn">Tipp</p><p>'+rich(d.combo.steps[j][1])+'</p></div>':'<button class="btn ghost" data-b="tip">'+svg('tip')+'Tipp anzeigen</button>');
    if(R.done>=0)h+='<div class="donebox"><p class="sn">✓ Schritt '+(R.done+1)+' geschafft</p><p>'+rich(d.combo.steps[R.done][1])+'</p></div>';
    h+='<p class="note">Fehlversuche: '+R.err+'</p>'}
   bpl.innerHTML=h+'</div>';bpl.scrollTop=0;
  }
+
+ function lAuto(){
+  if(!LR||LR.mi>=ML){if(PK&&PK.mode==='learn'){pickClose();if(LR)lPanel()}return}
+  const {j,x}=MV[LR.mi],p=pileOf(j,x);
+  if(!p){if(PK&&PK.mode==='learn'){pickClose();lPanel()}return}
+  if(PK&&PK.mode==='learn'&&PK.s===j&&PK.sess.includes(x)){pickRender();return}
+  const ss=session(j,x),need=ss.map(y=>MI[j][y].i);
+  pickOpen({mode:'learn',s:j,p,sess:ss,need,dst:ST[j][x][2],list:cands(p,need,j)});
+  lMsg('Wähle im Auswahlfenster die Karte, '+dstText(ST[j][x][2])+'.');lPanel()}
+ function lPick(q,el){
+  const want=MV[LR.mi].m[1],i=PK.list[q];
+  if(PK.done.includes(q))return;
+  if(i===want){PK.done.push(q);LR.tr=0;pickRender();lGo()}
+  else{LR.err++;LR.tr++;el.classList.remove('bad');el.offsetWidth;el.classList.add('bad');lMsg('Nicht diese Karte. Gesucht ist die Karte, '+dstText(PK.dst)+'.','bad');
+   if(LR.tr>=2){const b=[...pk.querySelectorAll('.pkc:not(.done)')].find(b2=>PK.list[+b2.dataset.pc]===want);if(b)b.classList.add('hint')}lPanel()}}
  async function lAdvance(){
   for(;;){const pj=MV[LR.mi].j;LR.mi++;LR.sel=null;LR.tr=0;
    if(LR.mi>=ML||MV[LR.mi].j!==pj){n=pj+1;LR.done=pj;LR.tip=0}
@@ -1046,11 +1134,12 @@ function Board(root,d,al,ttl){al=al||[];
    const {m,j,x}=MV[LR.mi],my=tok;if(!await doMove(m,j,x,my,1)||!LR)return}
   LR.busy=0;clearMarks();layout(false,null);lPanel();upd();
   lMsg(LR.mi>=ML?'Geschafft! Das ist das Endfeld.':MV[LR.mi].x===0&&LR.done>=0?'Schritt '+(LR.done+1)+' geschafft. Weiter!':'Richtig! Und als Nächstes?','ok');
+  if(LR.mi<ML&&pileOf(MV[LR.mi].j,MV[LR.mi].x))setTimeout(()=>{if(LR&&!LR.busy)lAuto()},350);else lAuto();
  }
  async function lGo(){LR.busy=1;clearMarks();const {m,j,x}=MV[LR.mi],my=tok;if(!await doMove(m,j,x,my,1)||!LR)return;await lAdvance()}
  async function lStart(){pause();tok++;busy=false;cleanFx();hideNext();n=0;stateAt(0);LR={mi:0,sel:null,err:0,tr:0,tip:0,done:-1,busy:0};wrap.classList.add('learning');clearMarks();layout(false,null);evc.hidden=true;
   while(LR.mi<ML&&isAuto(MV[LR.mi].m)){const {m,j,x}=MV[LR.mi],my=tok;LR.busy=1;if(!await doMove(m,j,x,my,1)||!LR)return;LR.mi++}
-  LR.busy=0;lPanel();upd();lMsg('Spiel die Kombo selbst nach: Tippe die Karte an, die als Nächstes dran ist, dann ihr Ziel.')}
+  LR.busy=0;lPanel();upd();lMsg('Spiel die Kombo selbst nach: Tippe die Karte an, die als Nächstes dran ist, dann ihr Ziel.');lAuto()}
  function lStop(){LR=null;wrap.classList.remove('learning');lmsg.hidden=true;clearMarks();scj=-1;jump(0)}
  function lHit(e){const ce=e.target.closest('.bc');let key=null;if(ce)for(const [k,v] of els)if(v===ce)key=k;const ze=e.target.closest('[data-z]');return{key,zone:key&&S.has(key)?S.get(key).z:ze?ze.dataset.z:null,el:ce||ze}}
  function srcOK(h){const [k,i,z]=MV[LR.mi].m,c=S.get(k);
@@ -1064,6 +1153,7 @@ function Board(root,d,al,ttl){al=al||[];
   lMsg(w==='src'?'Nicht diese Karte. Versuch es nochmal.':'Falsches Ziel. Wohin gehört '+lName()+'?','bad');if(LR.tr>=2)lHint(w);lPanel()}
  function lClick(e){
   e.preventDefault();e.stopPropagation();if(LR.busy||LR.mi>=ML)return;
+  if(PK&&PK.mode==='learn'){const pc=e.target.closest('.pkc');if(pc)lPick(+pc.dataset.pc,pc);else if(!e.target.closest('.pick'))lMsg('Wähle zuerst im Auswahlfenster die Karte, '+dstText(PK.dst)+'.','bad');return}
   const h=lHit(e);if(!h.zone)return;
   if(!LR.sel){if(srcOK(h)){LR.sel=h;LR.tr=0;bd.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));h.el.classList.add('sel');lMsg('Gut! Wohin kommt '+lName()+'?','ok');lPanel()}else lBad(h.el,'src')}
   else if(h.el===LR.sel.el){h.el.classList.remove('sel');LR.sel=null;lPanel()}
@@ -1072,7 +1162,7 @@ function Board(root,d,al,ttl){al=al||[];
  }
  /* ---- Vollbild ---- */
  function full(on){wrap.classList.toggle('full',on);document.body.classList.toggle('noscroll',on);fsb.innerHTML=svg(on?'close':'full')+'<span>'+(on?'Schließen':'Vollbild')+'</span>';if(on)bd.focus({preventScroll:true})}
- const onKey=e=>{if(e.key!=='Escape')return;if(!tree.hidden){treeClose();return}if(wrap.classList.contains('full'))full(false)};document.addEventListener('keydown',onKey);
+ const onKey=e=>{if(e.key!=='Escape')return;if(!tree.hidden){treeClose();return}if(PK&&PK.mode==='view'){pickClose();showNext();return}if(wrap.classList.contains('full'))full(false)};document.addEventListener('keydown',onKey);
  function act(a,b){
   if(a==='play')play();
   else if(a==='next'){pause();step()}
@@ -1085,9 +1175,11 @@ function Board(root,d,al,ttl){al=al||[];
   else if(a==='tip'){if(LR&&LR.mi<ML){LR.tip=1;lPanel()}}
   else if(a==='full')full(!wrap.classList.contains('full'));
   else if(a==='tree')treeOpen();
+  else if(a==='pkx'){pickClose();showNext();bd.focus({preventScroll:true})}
+  else if(a==='skipc'){skipC=!skipC;b.classList.toggle('off',skipC);b.setAttribute('aria-pressed',String(skipC));b.innerHTML=svg(skipC?'set':'eye');b.title=skipC?'Auswahlfenster beim Abspielen zeigen':'Auswahlfenster beim Abspielen überspringen';if(skipC&&PK&&PK.mode==='show')pickClose()}
   else if(a==='treex')treeClose();
  }
- bd.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){e.stopPropagation();act(b.dataset.b,b);return}if(LR)lClick(e)});
+ bd.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){e.stopPropagation();act(b.dataset.b,b);return}if(LR){lClick(e);return}if(e.target.closest('.pick'))return;const z=pileHit(e);if(z){e.preventDefault();e.stopPropagation();viewPile(z)}else if(PK&&PK.mode==='view'){pickClose();showNext()}});
  bp.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){act(b.dataset.b,b);return}if(e.target.closest('[data-i]'))return;const p=e.target.closest('[data-p]');if(p&&!LR){pause();jump(+p.dataset.p)}});
  bpl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('.ac[data-p]');if(p&&!LR&&e.target===p){e.preventDefault();pause();jump(+p.dataset.p)}});
  tree.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){if(LR){LR=null;wrap.classList.remove('learning');lmsg.hidden=true;clearMarks()}pause();jump(+t.dataset.t);treeClose();return}const b=e.target.closest('[data-b]');if(b||e.target===tree)treeClose()});
