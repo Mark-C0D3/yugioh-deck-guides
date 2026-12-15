@@ -618,15 +618,15 @@ body.noscroll{overflow:hidden}
 .tln line{stroke:#f43f5e;stroke-width:2.5;stroke-dasharray:9 7;filter:drop-shadow(0 0 4px #f43f5e);animation:dash .8s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-32}}
 /* Als Nächstes */
-.nxt{position:absolute;z-index:2650;max-width:min(250px,62%);padding:8px 40px 9px 12px;border-radius:12px;background:rgba(8,12,26,.95);border:1px solid rgba(148,163,184,.32);box-shadow:0 10px 26px rgba(0,0,0,.5);cursor:pointer;animation:ein .3s ease-out}
+.nxt{position:absolute;z-index:2650;max-width:min(260px,62%);padding:8px 46px 9px 12px;border-radius:12px;background:rgba(8,12,26,.95);border:1px solid rgba(148,163,184,.32);box-shadow:0 10px 26px rgba(0,0,0,.5);cursor:pointer;animation:ein .3s ease-out}
 .nxt[hidden]{display:none}
 .nxt:hover{border-color:rgba(250,204,21,.65)}
 .nxt em{display:flex;align-items:center;gap:5px;font:800 9px Poppins,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8}
 .nxt em svg{width:11px;height:11px;fill:#facc15}
 .nxt b{display:block;font:700 12.5px/1.3 Poppins,sans-serif;color:#fff;margin-top:2px}
 .nxt p{margin:3px 0 0;font-size:11.5px;line-height:1.4;color:#94a3b8}
-.nxt .go{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eab308;box-shadow:0 0 12px rgba(234,179,8,.5)}
-.nxt .go svg{width:14px;height:14px;fill:#1c1400}
+.nxt .ngo{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eab308;box-shadow:0 0 12px rgba(234,179,8,.5)}
+.nxt .ngo svg{width:14px;height:14px;fill:#1c1400}
 .bc .nxb{position:absolute;right:-7px;top:-7px;width:19px;height:19px;border-radius:50%;display:none;place-items:center;background:#eab308;box-shadow:0 0 0 2px #070b18,0 0 12px rgba(234,179,8,.8);z-index:2}
 .bc .nxb svg{width:11px;height:11px;fill:#1c1400}
 .bc.nx .nxb{display:grid}
@@ -770,6 +770,63 @@ body.noscroll{overflow:hidden}
 .ckbest b{color:#fca5a5;white-space:nowrap}
 .ckbest.none{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:var(--mute)}
 @media(max-width:640px){.ckhero{grid-template-columns:74px minmax(0,1fr);gap:14px;padding:16px}.ck{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px 14px}.cka em{font-size:12px;padding:4px 6px}.ckf span{width:44px}.ckg{grid-template-columns:minmax(0,1fr)}}
+
+/* Lernhinweis im Fluss, Aktionsmenü als eine Karte */
+.bd .bfoot .lmsg{position:static;grid-area:msg;max-width:none;width:100%;margin:0;box-shadow:none;text-align:center;padding:8px 14px}
+.bfoot{grid-template-areas:"lp hand" "ctl ctl" "msg msg"}
+@container (min-width:1060px){.bfoot{grid-template-areas:"lp hand ctl" "msg msg msg"}}
+@container (max-width:560px){.bfoot{grid-template-areas:"hand" "ctl" "msg"}.bd .bfoot .lmsg{font-size:12px;padding:7px 10px}}
+.acts{padding:8px;border-radius:16px;background:rgba(6,10,22,.97);border:1px solid rgba(250,204,21,.35);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.bd .acts>b{background:none;border:0;box-shadow:none;padding:0 4px}
+.bd .acts>span{background:none;border:0;box-shadow:none;padding:0}
+
+/* Board passt auf den Bildschirm */
+.bd{isolation:isolate}
+.bwrap:not(.full)>.bmain{width:100%;max-width:max(540px,calc((100vh - 200px) * 1.31));justify-self:center}
+.bwrap:not(.full)>.bmain:has(.bd.opp){max-width:max(520px,calc((100vh - 200px) * 1.1))}
+
+/* Reiter auf der Deck-Seite */
+.phero{padding-bottom:22px}
+.tabbar{position:sticky;top:var(--hh,111px);z-index:15;background:rgba(3,5,14,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,.14);box-shadow:0 10px 24px -18px rgba(0,0,0,.9)}
+.tabbar .ptabs{margin:0;border:0;align-items:center;gap:2px}
+.ptabs button{flex:none;border:0;background:none;padding:15px 13px;font:600 14px Poppins,sans-serif;color:var(--mute);position:relative;white-space:nowrap;cursor:pointer;border-radius:0}
+.ptabs button span{opacity:.75}
+.ptabs button:hover{color:#fff}
+.ptabs button.on{color:#fff}
+.ptabs button.on:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:#22d3ee}
+.ptabs button i{display:none;font-style:normal;font-size:10px;margin-left:5px;color:#22c55e;vertical-align:1px}
+.ptabs button.done i{display:inline}
+.ptabs button:focus-visible{outline:2px solid #22d3ee;outline-offset:-4px}
+.tabbar .ptabs .tl{flex:none;margin-left:auto}
+.pgp{flex:none;display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:6px 11px;border-radius:999px;border:1px solid rgba(148,163,184,.2);font:600 12px Poppins,sans-serif;color:var(--mute);white-space:nowrap}
+.pgp i{width:34px;height:5px;border-radius:3px;background:linear-gradient(90deg,#22c55e var(--p),rgba(148,163,184,.25) var(--p))}
+.pgp.all{color:#86efac;border-color:rgba(34,197,94,.4)}
+.dsec{padding-top:34px}
+.dsec[hidden]{display:none}
+@media(max-width:760px){.ptabs button{padding:13px 10px;font-size:13px}.pgp{display:none}}
+.pick:not([hidden]){display:flex;flex-direction:column}.pick .pkl{min-height:0;max-height:none;flex:1 1 auto}
+.vsub{margin:6px 0 22px;border-bottom:1px solid rgba(148,163,184,.14)}
+.vsec[hidden]{display:none}
+.vlead{margin:0 0 16px}
+#vsboard{scroll-margin-top:calc(var(--hh,111px) + 12px)}
+
+/* Startseite */
+.hl{max-width:62ch}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.feat a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(15,23,42,.82),rgba(2,6,23,.74),rgba(139,92,246,.09));color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.feat a:hover{border-color:rgba(139,92,246,.6);transform:translateY(-2px)}
+.feat b{font-size:16px}.feat span{font-size:13.5px;color:var(--mute)}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ghead h2{margin:0}
+.dsearch input{width:min(280px,70vw);height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,163,184,.28);background:rgba(2,6,23,.6);color:#fff;font:500 14px Poppins,sans-serif}
+.dsearch input:focus{outline:none;border-color:#8b5cf6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.th{display:flex;align-items:center;gap:8px;margin:26px 0 12px;font-size:15px;color:#cbd5e1}
+.th span{padding:1px 8px;border-radius:999px;background:rgba(148,163,184,.16);font-size:12px;color:var(--mute)}
+.tgrp[hidden],.tile[hidden]{display:none}
+@media(max-width:720px){.feat{grid-template-columns:minmax(0,1fr)}}
+@container (min-width:561px){.ebox p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}}
+.ebox.hold,.chain.hold,.evc.hold{visibility:hidden}
 </style>
 </head>
 <body>
@@ -819,7 +876,14 @@ function renderNav(cur){nav.innerHTML='<a href="#start"'+(cur?'':' aria-current=
 
 function home(){
  const max=D[0].share;
- app.innerHTML='<section class="band"><div class="wrap homehero"><div><h1>Die 20 Decks, die gerade gewinnen, Schritt für Schritt erklärt</h1><p class="lead">Für jedes Deck: der Spielplan als Erster und als Zweiter, die Karten, auf die es ankommt, eine Kombo in Einzelschritten mit Kartenbildern, typische Fehler und die aktuelle Liste. Jede Kombo läuft außerdem live auf einem Spielfeld ab, und „Wo stoppen?“ zeigt, an welcher Stelle deine Hand-Trap den Gegner am härtesten trifft. Tippe auf einen Kartennamen, um Bild und Effekt zu sehen.</p><a class="btn" href="#vs/blue-eyes/elfnote">Matchups vergleichen</a> <a class="btn" style="background:var(--panel);color:var(--ink);border:1px solid var(--line)" href="#meindeck">Mein Deck analysieren</a></div><div class="bars">'+D.map(d=>'<a class="bar" href="#'+d.s+'"><span>'+d.rank+'</span><b>'+esc(d.n)+'</b><span class="t"><i style="width:'+(d.share/max*100)+'%"></i></span><em>'+d.share+'%</em></a>').join('')+'<p class="note">Anteil an 476 Turnier-Tops im TCG seit 12.11.2026</p></div></div></section><section class="band alt"><div class="wrap"><h2>Alle Guides</h2><div class="grid">'+D.map(d=>'<a class="tile" href="#'+d.s+'"><span class="rk">#'+d.rank+'</span><span class="tier t'+(d.share>=10?1:d.share>=3?2:3)+'">T'+(d.share>=10?1:d.share>=3?2:3)+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p><span class="pill">'+d.share+' % Meta</span></div></a>').join('')+'</div></div></section>';
+ const tier=d=>d.share>=10?1:d.share>=3?2:3,TN=['','Tier 1 · dominiert das Meta','Tier 2 · regelmäßig in den Tops','Tier 3 · Außenseiter mit Potenzial'];
+ const tile=d=>'<a class="tile" href="#'+d.s+'" data-name="'+esc(d.n.toLowerCase())+'"><span class="rk">#'+d.rank+'</span><span class="tier t'+tier(d)+'">T'+tier(d)+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p><span class="pill">'+d.share+' % Meta</span></div></a>';
+ app.innerHTML='<section class="band"><div class="wrap"><h1>Die 20 Decks, die gerade gewinnen</h1><p class="lead hl">Jedes Deck Schritt für Schritt: Kombo live auf dem Spielfeld, Spielplan, Kernkarten und wo du den Gegner am besten stoppst.</p>'+
+  '<div class="feat"><a href="#'+D[0].s+'"><b>▶ Live-Board</b><span>Kombos ansehen und selbst nachspielen</span></a><a href="#vs/blue-eyes/elfnote"><b>⇄ Matchup</b><span>Zwei Decks gegeneinander vergleichen</span></a><a href="#meindeck"><b>☰ Mein Deck</b><span>Eigene Liste hochladen und prüfen</span></a></div></div></section>'+
+  '<section class="band alt"><div class="wrap"><div class="ghead"><h2>Alle Guides</h2><label class="dsearch"><span class="sr">Deck suchen</span><input id="dq" type="search" placeholder="Deck suchen …" autocomplete="off"></label></div>'+
+  [1,2,3].map(t=>{const L=D.filter(d=>tier(d)===t);return L.length?'<div class="tgrp" data-t2="'+t+'"><h3 class="th">'+TN[t]+' <span>'+L.length+'</span></h3><div class="grid">'+L.map(tile).join('')+'</div></div>':''}).join('')+
+  '<p class="note" id="dqn" hidden>Kein Deck gefunden.</p><p class="note">Meta-Anteil aus 476 Turnier-Tops im TCG seit 12.11.2026.</p></div></section>';
+ const q=document.getElementById('dq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.tgrp').forEach(g=>{let k=0;g.querySelectorAll('.tile').forEach(t=>{const on=!v||t.dataset.name.includes(v);t.hidden=!on;if(on)k++});g.hidden=!k;n+=k});document.getElementById('dqn').hidden=!!n});
  document.title='Yu-Gi-Oh! Deck-Guides';
 }
 
@@ -835,11 +899,20 @@ const PRK='ygo-progress-v1';let PIO=null;
 const PSTEPS=[['plan','Spielplan lesen','Was du als Erster und als Zweiter vorhast.'],['board','Kombo ansehen','Die Beispiel-Kombo auf dem Live-Board abspielen.'],['karten','Kernkarten lernen','Die Karten, auf die es ankommt, mit Effekt.'],['liste','Deckliste prüfen','Was in den Top-Listen steckt.']];
 function progGet(){try{return JSON.parse(localStorage.getItem(PRK))||{}}catch(e){return {}}}
 function progRender(d){const el=document.getElementById('prog');if(!el)return;const P=progGet()[d.s]||{},n=PSTEPS.filter(x=>P[x[0]]).length;
- el.innerHTML='<div class="pfs"><p class="kick">Erste Schritte · '+n+' von 4</p><h3>So lernst du '+esc(d.n)+'</h3><div class="pbar"><i style="width:'+n*25+'%"></i></div><div class="pgrid">'+PSTEPS.map(x=>'<a href="#'+d.s+'" data-j="'+x[0]+'" class="pst'+(P[x[0]]?' done':'')+'"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span><em>'+(P[x[0]]?'✓ Erledigt':'Ansehen →')+'</em></a>').join('')+'</div></div>'}
-function trackProgress(d){if(PIO)PIO.disconnect();progRender(d);if(!('IntersectionObserver' in window))return;
- const T={};const mark=id=>{const all=progGet(),P=all[d.s]||(all[d.s]={});if(P[id])return;P[id]=1;try{localStorage.setItem(PRK,JSON.stringify(all))}catch(e){}progRender(d)};
- PIO=new IntersectionObserver(es=>{es.forEach(e=>{const id=e.target.id;clearTimeout(T[id]);if(e.isIntersecting&&window.scrollY>150)T[id]=setTimeout(()=>{if(location.hash.slice(1)===d.s)mark(id)},1500)})},{threshold:.35});
- PSTEPS.forEach(x=>{const t=document.getElementById(x[0]);if(t)PIO.observe(t)})}
+ document.querySelectorAll('.ptabs [data-tab]').forEach(b=>b.classList.toggle('done',!!P[b.dataset.tab]));
+ el.className='pgp'+(n===4?' all':'');el.title='Erste Schritte: '+PSTEPS.map(x=>(P[x[0]]?'✓ ':'○ ')+x[1]).join(', ');
+ el.innerHTML='<i style="--p:'+n*25+'%"></i>'+n+' / 4 gelernt'}
+function progMark(d,id){const all=progGet(),P=all[d.s]||(all[d.s]={});if(P[id])return;P[id]=1;try{localStorage.setItem(PRK,JSON.stringify(all))}catch(e){}progRender(d)}
+const DTABS=[['board','▶','Live-Board'],['plan','◆','Spielplan'],['kombo','↯','Kombo'],['karten','▦','Kernkarten'],['stopp','⛔','Stoppen'],['tipps','✦','Tipps'],['liste','☰','Deckliste']];
+let CUR=null,TABT=null;
+function showTab(d,id,scroll){if(!document.getElementById(id)||!DTABS.some(t=>t[0]===id))id='board';
+ document.querySelectorAll('.dsec').forEach(x=>x.hidden=x.id!==id);
+ document.querySelectorAll('.ptabs [data-tab]').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ if(BD&&id!=='board')BD.pause();
+ clearTimeout(TABT);if(PSTEPS.some(x=>x[0]===id))TABT=setTimeout(()=>{if(CUR===d&&!document.getElementById(id).hidden)progMark(d,id)},1500);
+ const want='#'+d.s+(id==='board'?'':'/'+id);if(location.hash!==want)history.replaceState(null,'',want);
+ if(scroll){const bar=document.querySelector('.tabbar'),pv=bar&&bar.previousElementSibling;if(pv){const hh=document.querySelector('header').offsetHeight,y=Math.round(pv.getBoundingClientRect().bottom+scrollY-hh);if(scrollY>y+2)window.scrollTo({top:y})}}
+ const tb=document.querySelector('.ptabs [data-tab].on');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'})}
 function deck(d){
  const c=d.combo,maxp=100;
  const diff=['','Einsteiger','Mittel','Anspruchsvoll'][d.diff];
@@ -850,17 +923,18 @@ function deck(d){
   '<div class="pstats">'+[['b',d.share+' %','Meta-Anteil'],['g',d.tops,'Tops'],['t',d.lists,'Listen'],['o',c.steps.length,'Kombo-Schritte'],['v',d.key.length,'Kernkarten'],['r','●'.repeat(d.diff)+'○'.repeat(3-d.diff),diff]].map(x=>'<div class="ps '+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join('')+'</div></div>'+
   '<div class="fan mini">'+d.cover.map(i=>pic(i,'cards')).join('')+'</div></div>'+
   '<p class="psum">'+rich(d.sum)+'</p></div>'+
-  '<nav class="ptabs jump" aria-label="Abschnitte"><a href="#'+d.s+'" data-j="board" class="on">▶ Live-Board</a><a href="#vs/'+d.s+'/'+(d.s==='elfnote'?'angelechy':'elfnote')+'">⇄ Matchups</a><a href="#'+d.s+'" data-j="plan">◆ Spielplan</a><a href="#'+d.s+'" data-j="karten">▦ Kernkarten</a><a href="#'+d.s+'" data-j="kombo">↯ Kombo</a><a href="#'+d.s+'" data-j="stopp">⛔ Stoppen</a><a href="#'+d.s+'" data-j="tipps">✦ Tipps</a><a href="#'+d.s+'" data-j="liste">☰ Deckliste</a></nav>'+
-  '<div class="steps4" id="prog"></div></div></section>'+
-'<section class="band alt" id="board"><div class="wrap"><h2>Live-Board: '+esc(c.t)+'</h2><p class="note" style="margin:-8px 0 18px">Drück auf ▶ und die Kombo läuft wie im Simulator ab: mit Effekt-Anzeige, Kette und allen Animationen. Links stehen alle Züge mit Herkunft und Ziel, darüber der Kartenleser: Fahr mit der Maus über eine Karte, um ihren Effekt zu lesen. „Baum“ zeigt alle Züge auf einen Blick, „Vollbild“ öffnet den Player über den ganzen Bildschirm, mit „Lernen“ spielst du die Kombo selbst nach.</p>'+boardHTML(d)+'</div></section>'+
- '<section class="band" id="plan"><div class="wrap"><h2>Spielplan</h2><div class="two"><div class="box"><h3>Wenn du beginnst</h3><p>'+rich(d.first)+'</p></div><div class="box"><h3>Wenn du als Zweiter spielst</h3><p>'+rich(d.second)+'</p></div></div></div></section>'+
- '<section class="band alt" id="karten"><div class="wrap"><h2>Karten, auf die es ankommt</h2><div class="keys">'+d.key.map(k=>'<div class="key">'+pic(k[0])+'<div><h3 data-n="'+k[0]+'">'+esc(nm(k[0]))+'</h3><p>'+rich(k[1])+'</p></div></div>').join('')+'</div></div></section>'+
- '<section class="band" id="kombo"><div class="wrap"><h2>Kombo Schritt für Schritt: '+esc(c.t)+'</h2><div class="hand"><span>Starthand:</span>'+c.hand.map(i=>pic(i)).join('')+'<span>+ beliebige Karten</span></div><ol class="steps">'+c.steps.map(s=>'<li class="st"><div><div class="row">'+s[0].map(i=>pic(i)).join('')+'</div><p>'+rich(s[1])+'</p></div></li>').join('')+'</ol><div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div><p class="note">Beispiel-Linie aus den aktuellen Listen. Mit anderen Starthänden spielst du andere Reihenfolgen.</p>'+moreCombos(d)+'</div></section>'+
- '<section class="band alt" id="stopp"><div class="wrap"><h2>Wo stoppen? So hältst du '+esc(d.n)+' auf</h2><p class="lead">Wenn dein Gegner '+esc(d.n)+' spielt: An diesen Stellen der Kombo trifft eine Hand-Trap am härtesten. Durchgestrichene Karten fehlen dem Gegner danach im Endfeld. Tippe auf „Schritt“, um die Stelle auf dem Live-Board zu sehen.</p>'+stopHTML(d,{name:d.n})+'</div></section>'+
- '<section class="band" id="tipps"><div class="wrap"><div class="two"><div class="box"><h3>Tipps</h3><ul class="li">'+d.tips.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div><div class="box"><h3>Darauf musst du achten</h3><ul class="li">'+d.weak.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div></div></div></section>'+
- '<section class="band alt" id="liste"><div class="wrap"><h2>Was in den Listen steckt</h2><p class="note" style="margin:-8px 0 16px">Anteil der '+d.lists+' Top-Listen, die die Karte spielen, und durchschnittliche Anzahl.</p><div class="ratios">'+d.main.map(m=>'<div class="ra"><button class="nm" data-i="'+m[0]+'" data-n="'+m[0]+'">'+esc(nm(m[0]))+'</button><span class="t"><i style="width:'+m[1]+'%;background:var(--'+({spell:'spell',trap:'trap',xtra:'xtra'}[kind(m[0])]||'mon')+')"></i></span><em>'+m[1]+'% · ×'+m[2].toFixed(1)+'</em></div>').join('')+'</div><h3 style="margin:26px 0 10px">Häufig im Side Deck</h3><div class="side">'+d.side.map(s=>chip(s[0])+'<span class="note" style="margin:0 6px 0 -2px">'+s[1]+'%</span>').join('')+'</div></div></section>';
+  '</div></section>'+
+ '<div class="tabbar"><div class="wrap"><nav class="ptabs" role="tablist" aria-label="Abschnitte">'+DTABS.map(t=>'<button role="tab" data-tab="'+t[0]+'" aria-selected="false"><span aria-hidden="true">'+t[1]+'</span> '+t[2]+'<i aria-label="gelernt">✓</i></button>').join('')+'<a class="tl" href="#vs/'+d.s+'/'+(d.s==='elfnote'?'angelechy':'elfnote')+'">⇄ Matchups</a><span id="prog"></span></nav></div></div>'+
+
+'<section class="band dsec" id="board"><div class="wrap"><h2>Live-Board: '+esc(c.t)+'</h2><p class="note" style="margin:-8px 0 16px">▶ spielt die Kombo ab. Fahr über eine Karte, um ihren Effekt zu lesen. Mit „Lernen“ spielst du sie selbst nach.</p>'+boardHTML(d)+'</div></section>'+
+ '<section class="band dsec" id="plan" hidden><div class="wrap"><h2>Spielplan</h2><div class="two"><div class="box"><h3>Wenn du beginnst</h3><p>'+rich(d.first)+'</p></div><div class="box"><h3>Wenn du als Zweiter spielst</h3><p>'+rich(d.second)+'</p></div></div></div></section>'+
+ '<section class="band dsec" id="karten" hidden><div class="wrap"><h2>Karten, auf die es ankommt</h2><div class="keys">'+d.key.map(k=>'<div class="key">'+pic(k[0])+'<div><h3 data-n="'+k[0]+'">'+esc(nm(k[0]))+'</h3><p>'+rich(k[1])+'</p></div></div>').join('')+'</div></div></section>'+
+ '<section class="band dsec" id="kombo" hidden><div class="wrap"><h2>Kombo Schritt für Schritt: '+esc(c.t)+'</h2><div class="hand"><span>Starthand:</span>'+c.hand.map(i=>pic(i)).join('')+'<span>+ beliebige Karten</span></div><ol class="steps">'+c.steps.map(s=>'<li class="st"><div><div class="row">'+s[0].map(i=>pic(i)).join('')+'</div><p>'+rich(s[1])+'</p></div></li>').join('')+'</ol><div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div><p class="note">Beispiel-Linie aus den aktuellen Listen. Mit anderen Starthänden spielst du andere Reihenfolgen.</p>'+moreCombos(d)+'</div></section>'+
+ '<section class="band dsec" id="stopp" hidden><div class="wrap"><h2>Wo stoppen? So hältst du '+esc(d.n)+' auf</h2><p class="lead">Wenn dein Gegner '+esc(d.n)+' spielt: An diesen Stellen der Kombo trifft eine Hand-Trap am härtesten. Durchgestrichene Karten fehlen dem Gegner danach im Endfeld. Tippe auf „Schritt“, um die Stelle auf dem Live-Board zu sehen.</p>'+stopHTML(d,{name:d.n})+'</div></section>'+
+ '<section class="band dsec" id="tipps" hidden><div class="wrap"><div class="two"><div class="box"><h3>Tipps</h3><ul class="li">'+d.tips.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div><div class="box"><h3>Darauf musst du achten</h3><ul class="li">'+d.weak.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div></div></div></section>'+
+ '<section class="band dsec" id="liste" hidden><div class="wrap"><h2>Was in den Listen steckt</h2><p class="note" style="margin:-8px 0 16px">Anteil der '+d.lists+' Top-Listen, die die Karte spielen, und durchschnittliche Anzahl.</p><div class="ratios">'+d.main.map(m=>'<div class="ra"><button class="nm" data-i="'+m[0]+'" data-n="'+m[0]+'">'+esc(nm(m[0]))+'</button><span class="t"><i style="width:'+m[1]+'%;background:var(--'+({spell:'spell',trap:'trap',xtra:'xtra'}[kind(m[0])]||'mon')+')"></i></span><em>'+m[1]+'% · ×'+m[2].toFixed(1)+'</em></div>').join('')+'</div><h3 style="margin:26px 0 10px">Häufig im Side Deck</h3><div class="side">'+d.side.map(s=>chip(s[0])+'<span class="note" style="margin:0 6px 0 -2px">'+s[1]+'%</span>').join('')+'</div></div></section>';
  document.title=d.n+' Deck-Guide';
- trackProgress(d);
+ CUR=d;progRender(d);
 }
 
 /* ---------- Live-Board ---------- */
@@ -886,8 +960,8 @@ function boardHTML(d){
   '<div class="zrow"><div class="zg">'+g+'</div>'+PH('rail')+'</div>'+
   '<div class="bfoot"><div class="lp me"><small>Du</small><b>LP 8000</b><span class="lpc"><i>Hand <b data-hc>0</b></i><i>Friedhof <b data-gc>0</b></i></span></div><div class="hz" data-z="h"></div>'+
   '<div class="ctl"><span class="cg cp">'+B('again','start','Zur Starthand')+B('prev','back','Schritt zurück')+'<button class="pri" data-b="play" aria-label="Abspielen">'+svg('play')+'</button>'+B('next','fwd','Nächster Schritt')+B('end','end','Zum Endfeld')+'<span class="scn"><b data-sc>0 / '+L+'</b><small>Schritte</small></span><button data-b="speed" class="spd" aria-label="Tempo" title="Tempo">×1</button><button data-b="skipc" class="skc" aria-pressed="false" title="Auswahlfenster beim Abspielen überspringen" aria-label="Auswahlfenster beim Abspielen überspringen">'+svg('eye')+'</button><button data-b="learn" class="lb" title="Kombo selbst nachspielen">'+svg('learn')+'<span>Lernen</span></button></span>'+
-  '<span class="cg cl"><span class="lt">'+svg('learn')+'<b>Lernmodus</b><span data-lc></span></span>'+B('tip','tip','Tipp anzeigen')+B('lreset','again','Von vorn üben')+B('lexit','close','Lernmodus beenden')+'</span></div></div>'+
-  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="pick" hidden></div><div class="acts" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div><div class="lmsg" hidden></div></div>'+
+  '<span class="cg cl"><span class="lt">'+svg('learn')+'<b>Lernmodus</b><span data-lc></span></span>'+B('tip','tip','Tipp anzeigen')+B('lreset','again','Von vorn üben')+B('lexit','close','Lernmodus beenden')+'</span></div><div class="lmsg" role="status" hidden></div></div>'+
+  '<div class="layer"></div><div class="spotl" hidden><em></em><b></b></div><div class="evc" hidden></div><div class="ebox" hidden></div><div class="chain" hidden></div><div class="nxt" data-b="next" role="button" tabindex="-1" hidden></div><div class="pick" hidden></div><div class="acts" hidden></div><div class="etp" hidden>Zug beenden '+svg('fwd')+'</div></div>'+
   '<div class="prog"><button data-p="0" aria-label="Starthand"></button>'+d.board.steps.map((s,j)=>'<button data-p="'+(j+1)+'" aria-label="Schritt '+(j+1)+'"></button>').join('')+'</div></div>'+
   '<div class="bp"><div class="rd"></div><div class="bpt"><span class="bpn">'+svg('list')+'Aktionen</span><button class="tb" data-b="tree" title="Alle Züge als Baum">'+svg('tree')+'<span>Baum</span></button></div><div class="bpl" aria-live="polite"></div></div>'+
   '<div class="tree" hidden><div class="tbox" role="dialog" aria-label="Baum"><div class="thd"><span>'+svg('tree')+'<b>Baum</b><small>Tippe auf einen Zug, um dorthin zu springen.</small></span><button data-b="treex" aria-label="Schließen">'+svg('close')+'</button></div><div class="trow"></div></div></div></div>';
@@ -1022,9 +1096,10 @@ function Board(root,d,al,ttl){al=al||[];
   const hd=o.mode==='view'?'<em>'+svg(PIC[o.p])+esc(PN[o.p])+(o.p==='d'||o.p==='xd'?'':' · '+o.count)+'</em><small>'+(o.p==='d'||o.p==='xd'?'Was laut Turnierliste noch drin ist. ':'')+'Tippe eine Karte an, um ihren Effekt zu lesen.</small>':'<em>'+(many?'Wähle die Karten nacheinander':'Wähle eine Karte')+(many?' · '+o.done.length+' / '+o.need.length:'')+'</em><small>Aus: '+esc(PN[o.p])+' · die Karte, '+esc(o.dt||dstText(o.dst))+'.</small>';
   pk.innerHTML='<div class="pkh"><div>'+hd+'</div>'+(o.mode==='view'?'<button data-b="pkx" aria-label="Schließen">'+svg('close')+'</button>':'')+'</div><div class="pkl">'+o.list.map((i,q)=>{const dn=o.done.includes(q);return '<button class="pkc'+(dn?' done':'')+'" '+(o.mode==='view'?'data-i="'+i+'"':'data-pc="'+q+'" data-ri="'+i+'"')+' aria-label="'+esc(nm(i))+(dn?' (gewählt)':'')+'"'+(dn?' tabindex="-1"':'')+'><img alt="" draggable="false" src="'+IMG(i)+'"><span class="pks">'+svg(PIC[o.p])+'</span>'+(o.cnt&&o.cnt[q]>1?'<span class="pkn">×'+o.cnt[q]+'</span>':'')+'</button>'}).join('')+'</div>';
   pk.hidden=false;placePick()}
- function placePick(){if(pk.hidden)return;const Z=rel(zg);pk.style.left=(Z.x+Z.w/2)+'px';pk.style.top=PK&&PK.mode==='view'?(Z.y+Z.h/2)+'px':(Z.y+6)+'px'}
+ function placePick(){if(pk.hidden)return;const Z=rel(zg);pk.style.left=(Z.x+Z.w/2)+'px';let t=PK&&PK.mode==='view'?Z.y+Z.h/2:Z.y+6;const nar=bd.clientWidth<560;evc.classList.toggle('hold',!!(PK&&PK.mode!=='view'&&nar));if(PK&&PK.mode!=='view'&&!evc.hidden&&!nar){const e=rel(evc),p=rel(pk);if(Math.min(p.x+p.w,e.x+e.w)-Math.max(p.x,e.x)>0)t=Math.max(t,e.y+e.h+8)}pk.style.top=t+'px';pk.style.maxHeight=Math.max(110,PK&&PK.mode==='view'?Z.h-8:Z.y+Z.h-t-4)+'px';chn.classList.toggle('hold',!!(PK&&PK.mode!=='view'));if(typeof replace2==='function')replace2();ebHold()}
+ function ebHold(){if(ebox.hidden)return;let h=false;if(PK&&PK.mode!=='view'&&!pk.hidden){const e={x:ebox.offsetLeft,y:ebox.offsetTop,w:ebox.offsetWidth,h:ebox.offsetHeight},p={x:pk.offsetLeft-pk.offsetWidth/2,y:pk.offsetTop,w:pk.offsetWidth,h:pk.offsetHeight};h=Math.min(e.x+e.w,p.x+p.w)-Math.max(e.x,p.x)>-6&&Math.min(e.y+e.h,p.y+p.h)-Math.max(e.y,p.y)>-6}ebox.classList.toggle('hold',h||ebox._v>40)}
  function pickOpen(o){PK=Object.assign({done:[]},o);pickRender();pk.classList.remove('in');pk.offsetWidth;pk.classList.add('in')}
- function pickClose(){PK=null;pk.hidden=true;pk.innerHTML='';bd.classList.remove('viewing')}
+ function pickClose(){PK=null;pk.hidden=true;pk.innerHTML='';bd.classList.remove('viewing');ebox.classList.remove('hold');chn.classList.remove('hold');evc.classList.remove('hold')}
  function pickMark(i){if(!PK)return -1;const q=PK.list.findIndex((j,q2)=>j===i&&!PK.done.includes(q2));if(q>=0)PK.done.push(q);pickRender();const b=pk.querySelector('[data-pc="'+q+'"]');if(b)b.classList.add('on');return q}
  function viewPile(z){
   if(LR)return;pause();const V=[...S.values()];let list=[],cnt=[],count=0;
@@ -1049,7 +1124,15 @@ function Board(root,d,al,ttl){al=al||[];
  function setFocus(i){focus=i;if(hov==null)setReader(i)}
  /* ---- Anzeigen auf dem Feld ---- */
  function cleanFx(){pickClose();acts.hidden=true;acts.innerHTML='';fx.forEach(e=>e.remove());fx=[];ebox.hidden=true;spl.hidden=true;chn.hidden=true;etp.hidden=true;clearTimeout(ett);bd.classList.remove('spotting');bd.querySelectorAll('.bc.act').forEach(e=>e.classList.remove('act'));if(ohEl)ohEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used'))}
- function placeAbove(el,r,gap){gap=gap||10;const W=bd.clientWidth,w=el.offsetWidth,h=el.offsetHeight,Z=rel(zg);let x=r.x+r.w/2-w/2;x=Math.max(8,Math.min(W-w-8,x));let y=r.y-h-gap;if(y<Z.y-6)y=r.y+r.h+gap;el.style.left=x+'px';el.style.top=y+'px'}
+ function hudRects(ex){const B=bd.getBoundingClientRect(),out=[];bd.querySelectorAll('.bfoot .lp.me,.bfoot .ctl,.chain,.evc,.ebox,.nxt,.acts,.etp,.bhead,.lmsg,.pick').forEach(e=>{if(e===ex||e.hidden||e.closest('[hidden]'))return;const q=e.getBoundingClientRect();if(q.width<2||q.height<2)return;out.push({x:q.left-B.left-6,y:q.top-B.top-6,w:q.width+12,h:q.height+12})});return out}
+ function placeAbove(el,r,gap){gap=gap||10;el._r=r;el._g=gap;const W=bd.clientWidth,H=bd.clientHeight,w=el.offsetWidth,h=el.offsetHeight,ob=hudRects(el).concat([r]);
+  const ovl=(x,y)=>ob.reduce((t,o)=>{const ox=Math.min(x+w,o.x+o.w)-Math.max(x,o.x),oy=Math.min(y+h,o.y+o.h)-Math.max(y,o.y);return t+(ox>0&&oy>0?ox*oy:0)},0);
+  const cx=x=>Math.max(8,Math.min(W-w-8,x)),cy=y=>Math.max(8,Math.min(H-h-8,y));
+  const ys=[[r.y-h-gap,0],[r.y+r.h+gap,25],[r.y+r.h/2-h/2,60]];ob.forEach(o=>{ys.push([o.y-h-8,90],[o.y+o.h+8,90])});
+  const xs=[r.x+r.w/2-w/2,r.x+r.w+gap,r.x-w-gap];ob.forEach(o=>{xs.push(o.x+o.w+8,o.x-w-8)});
+  let best=null;for(const[y0,pen]of ys)for(const x0 of xs){const x=cx(x0),y=cy(y0),v=ovl(x,y),d=Math.hypot(x+w/2-(r.x+r.w/2),y+h/2-(r.y+r.h/2))+pen;if(!best||v<best.v-1||(Math.abs(v-best.v)<=1&&d<best.d))best={x,y,v,d}}
+  el.style.left=best.x+'px';el.style.top=best.y+'px';el._v=ob.slice(0,-1).reduce((t,o)=>{const ox=Math.min(best.x+w,o.x+o.w-6)-Math.max(best.x,o.x+6),oy=Math.min(best.y+h,o.y+o.h-6)-Math.max(best.y,o.y+6);return t+(ox>4&&oy>4?ox*oy:0)},0);if(el===ebox)ebHold()}
+ function replace2(){[ebox,nxt].forEach(e=>{if(!e.hidden&&e._r)placeAbove(e,e._r,e._g)})}
  function actorRect(s){const I=SI[s],k=I.before?I.before.k:I.own>=0?MI[s][I.own].k:null,c=k!=null&&S.get(k);
   if(c&&SHOW(c.z)&&els.get(k))return{r:rel(els.get(k)),el:els.get(k)};
   if(c&&['g','b','x'].includes(c.z))return{r:box(c.z)};
@@ -1060,9 +1143,9 @@ function Board(root,d,al,ttl){al=al||[];
   evc.classList.toggle('op',!!o.op);const was=!evc.hidden&&evc.dataset.k===o.lab+o.name;evc.dataset.k=o.lab+o.name;evc.hidden=false;placeEvc();if(!was){evc.classList.remove('in');evc.offsetWidth;evc.classList.add('in')}}
  function placeEvc(){if(evc.hidden)return;const W=bd.clientWidth,c=ctl.getBoundingClientRect(),hb=box('h'),cr=rel(ctl);
   if(W>=1060){evc.style.right=Math.max(8,W-(cr.x+cr.w))+'px';evc.style.top=Math.max(hb.y,cr.y-evc.offsetHeight-10)+'px'}
-  else{const Z=rel(zg);evc.style.right=Math.max(8,W-(Z.x+Z.w)+4)+'px';evc.style.top=(Z.y+4)+'px'}}
+  else{const Z=rel(zg);evc.style.right=Math.max(8,W-(Z.x+Z.w)+4)+'px';evc.style.top=(Z.y+4)+'px'}if(!pk.hidden)placePick();replace2()}
  function stepEvc(s,x){const T=sty(s),v=MI[s][x],a=SI[s].act;setEvc({lab:T.lab,ic:T.ic,a,i:v?v.i:null,name:cname(a),small:v?head(v,s,x)[0]+' · '+cname(v.i):''})}
- function showChain(list){chn.innerHTML='<em>'+svg('chain')+'Aktuelle Kette</em><span>'+list.map((i,j)=>'<span class="cl'+(j?' op':'')+'">'+(real(i)?'<img alt="" src="'+IMG(i)+'">':'')+'<i>'+(j+1)+'</i></span>').join('')+'</span>';chn.hidden=false;placeChain()}
+ function showChain(list){chn.innerHTML='<em>'+svg('chain')+'Aktuelle Kette</em><span>'+list.map((i,j)=>'<span class="cl'+(j?' op':'')+'">'+(real(i)?'<img alt="" src="'+IMG(i)+'">':'')+'<i>'+(j+1)+'</i></span>').join('')+'</span>';chn.hidden=false;placeChain();replace2()}
  function placeChain(){const lp=bd.querySelector('.lp.me'),Z=rel(zg);if(lp&&lp.offsetParent&&bd.clientWidth>=560){const r=rel(lp);chn.style.left=r.x+'px';chn.style.top=Math.max(Z.y,r.y-chn.offsetHeight-8)+'px'}else{chn.style.left=(Z.x+6)+'px';chn.style.top=(Z.y+6)+'px'}}
  function setPhase(p){bd.querySelectorAll('.ph b').forEach(b=>b.classList.toggle('on',b.dataset.ph===p))}
  function burst(k,big){const c=S.get(k);if(!c||!/^[meo]\d/.test(c.z))return;const b=box(c.z),e=document.createElement('span');e.className='burst'+(big?' big':'');e.style.left=(b.x+b.w/2)+'px';e.style.top=(b.y+b.h/2)+'px';e.style.setProperty('--bs',(b.w*(big?2.1:1.5))+'px');e.style.animationDelay=(380/sp)+'ms';layer.appendChild(e);setTimeout(()=>e.remove(),1400/sp+400)}
@@ -1100,7 +1183,7 @@ function Board(root,d,al,ttl){al=al||[];
   if(playing||busy||LR||n>=L||(PK&&PK.mode==='view')){nxt.hidden=true;return}
   const T=sty(n),a=SI[n].act,{r,el}=actorRect(n),cl=T.box?clause(n):'';
   if(el)el.classList.add('nx');
-  nxt.innerHTML='<em>'+svg(T.ic)+'Als Nächstes · '+esc(T.lab)+'</em><b>'+esc(cname(a))+'</b>'+(cl?'<p>'+esc(cl.length>120?cl.slice(0,116).replace(/\s+\S*$/,'')+' …':cl)+'</p>':'')+'<span class="go">'+svg('fwd')+'</span>';
+  nxt.innerHTML='<em>'+svg(T.ic)+'Als Nächstes · '+esc(T.lab)+'</em><b>'+esc(cname(a))+'</b>'+(cl?'<p>'+esc(cl.length>120?cl.slice(0,116).replace(/\s+\S*$/,'')+' …':cl)+'</p>':'')+'<span class="ngo">'+svg('fwd')+'</span>';
   nxt.setAttribute('aria-label','Nächster Schritt: '+T.lab+' '+cname(a));nxt.hidden=false;placeAbove(nxt,r,10)}
  function hideNext(){nxt.hidden=true;bd.querySelectorAll('.bc.nx').forEach(e=>e.classList.remove('nx'))}
  function endTurn(anim){setPhase('EP');setEvc({lab:'Zug beenden',ic:'endturn',name:'Dein Feld steht',small:'Ende des Zuges'});
@@ -1357,7 +1440,7 @@ const BRK={
  'Typhoon':'Zerstört eine offene Zauber- oder Fallenkarte, aus der Hand spielbar.',
  'Dharc the Dark Charmer, Gloomy':'Holt ein DARK-Monster aus dem gegnerischen Friedhof auf deine Seite.'
 };
-let VS={a:'blue-eyes',b:'elfnote',t:'first'};
+let VS={a:'blue-eyes',b:'elfnote',t:'first',u:'board'};
 function htList(X,Y){
  const AY=analyze(Y),rows=[],seen=new Set();
  const add=(i,pct,cp)=>{const n=C[i][0];if(!HT[n]||seen.has(n))return;seen.add(n);const sd=(X.side.find(s=>s[0]===i)||[0,0])[1];rows.push({i,n,pct,cp,side:sd,hits:HT[n].f(AY)})};
@@ -1509,25 +1592,32 @@ function sideBox(A,B,rA){
 }
 function vsBody(A,B,rA,rB){
  if(BD){BD.stop();BD=null}
- const el=document.getElementById('vsbody');let h,P,al;
+ const el=document.getElementById('vsbody');let h,P,al,secs;
+ const sec=(u,html)=>'<div class="vsec" data-u="'+u+'">'+html+'</div>',lead=t=>'<p class="note vlead">'+t+'</p>';
  if(VS.t==='first'){
   P=A;al=alertsOf(rB,A.board.steps.length);
   const inB=rB.filter(r=>r.pct>0);
-  h='<h2>Du beginnst mit '+esc(A.n)+'</h2><p class="note" style="margin:-8px 0 18px">So kann '+esc(B.n)+' deine Kombo stören. Die Prozente zeigen, wie viele '+esc(B.n)+'-Listen die Karte im Main Deck spielen. Tippe auf einen Schritt, um ihn auf dem Board zu sehen.</p><div class="hts">'+inB.map(r=>htRow(r,'deine Kombo')).join('')+'</div>'+
-   '<h2>Wo '+esc(B.n)+' dich stoppen will</h2><p class="note" style="margin:-8px 0 18px">Gerechnet mit den Hand-Traps, die '+esc(B.n)+'-Listen im Main Deck spielen. Rot durchgestrichen: was dir danach im Endfeld fehlt.</p>'+stopHTML(A,{allow:htAllow(B),opp:1,name:B.n})+
-   '<h2 id="vsboard">Deine Kombo mit allen Störpunkten</h2>'+boardHTML(A);
+  h='<h2>Du beginnst mit '+esc(A.n)+'</h2>';
+  secs=[['board','▶','Live-Board',sec('board',lead('Deine Kombo. Wo '+esc(B.n)+' stören kann, erscheint die Hand-Trap auf dem Feld.')+'<div id="vsboard"></div>'+boardHTML(A))],
+   ['stopp','⛔','Wo '+esc(B.n)+' stoppt',sec('stopp',lead('Gerechnet mit den Hand-Traps, die '+esc(B.n)+'-Listen im Main Deck spielen. Rot durchgestrichen: was dir danach im Endfeld fehlt.')+stopHTML(A,{allow:htAllow(B),opp:1,name:B.n}))],
+   ['ht','◆','Hand-Traps ('+inB.length+')',sec('ht',lead('So kann '+esc(B.n)+' deine Kombo stören. Die Prozente zeigen, wie viele '+esc(B.n)+'-Listen die Karte im Main Deck spielen.')+'<div class="hts">'+inB.map(r=>htRow(r,'deine Kombo')).join('')+'</div>')]];
  }else{
   P=B;al=alertsOf(rA,B.board.steps.length);
   const inA=rA.filter(r=>r.pct>0),brk=[...A.main.map(m=>[m[0],m[1],1]),...A.side.map(s=>[s[0],s[1],0])].filter(x=>BRK[C[x[0]][0]]);
-  h='<h2>'+esc(B.n)+' beginnt</h2><p class="note" style="margin:-8px 0 18px">So störst du die Kombo von '+esc(B.n)+' mit den Hand-Traps aus deinem '+esc(A.n)+'-Deck.</p><div class="hts">'+inA.map(r=>htRow(r,'die Kombo')).join('')+'</div>'+
-   '<h2>Wo du '+esc(B.n)+' stoppst</h2><p class="note" style="margin:-8px 0 18px">Gerechnet mit den Hand-Traps aus deinen '+esc(A.n)+'-Listen, Main und Side Deck. Rot durchgestrichen: was '+esc(B.n)+' danach im Endfeld fehlt.</p>'+stopHTML(B,{allow:htAllow(A,1),name:B.n})+
-   '<h2 id="vsboard">Die Kombo von '+esc(B.n)+' mit deinen Störpunkten</h2>'+boardHTML(B)+
-   '<div class="two" style="margin-top:30px"><div class="box"><h3>Das Feld, gegen das du spielst</h3><div class="endrow">'+B.combo.end.map(i=>pic(i)).join('')+'</div><p>'+rich(B.combo.et)+'</p></div>'+
-   '<div class="box"><h3>Damit brichst du das Feld</h3>'+(brk.length?'<ul class="li">'+brk.map(x=>'<li>'+chip(x[0])+' <span class="pc">'+(x[2]?x[1]+'% der Listen':'Side '+x[1]+'%')+'</span><br>'+BRK[C[x[0]][0]]+'</li>').join('')+'</ul>':'<p>'+esc(A.n)+'-Listen spielen kaum klassische Feld-Brecher. Setz auf Hand-Traps im Zug des Gegners.</p>')+'</div></div>';
+  h='<h2>'+esc(B.n)+' beginnt</h2>';
+  secs=[['board','▶','Live-Board',sec('board',lead('Die Kombo von '+esc(B.n)+'. An deinen Störpunkten erscheint deine Hand-Trap auf dem Feld.')+'<div id="vsboard"></div>'+boardHTML(B))],
+   ['stopp','⛔','Wo du stoppst',sec('stopp',lead('Gerechnet mit den Hand-Traps aus deinen '+esc(A.n)+'-Listen, Main und Side Deck. Rot durchgestrichen: was '+esc(B.n)+' danach im Endfeld fehlt.')+stopHTML(B,{allow:htAllow(A,1),name:B.n}))],
+   ['ht','◆','Deine Hand-Traps ('+inA.length+')',sec('ht',lead('So störst du die Kombo von '+esc(B.n)+' mit den Hand-Traps aus deinem '+esc(A.n)+'-Deck.')+'<div class="hts">'+inA.map(r=>htRow(r,'die Kombo')).join('')+'</div>')],
+   ['brk','✦','Feld brechen',sec('brk','<div class="two"><div class="box"><h3>Das Feld, gegen das du spielst</h3><div class="endrow">'+B.combo.end.map(i=>pic(i)).join('')+'</div><p>'+rich(B.combo.et)+'</p></div>'+
+   '<div class="box"><h3>Damit brichst du das Feld</h3>'+(brk.length?'<ul class="li">'+brk.map(x=>'<li>'+chip(x[0])+' <span class="pc">'+(x[2]?x[1]+'% der Listen':'Side '+x[1]+'%')+'</span><br>'+BRK[C[x[0]][0]]+'</li>').join('')+'</ul>':'<p>'+esc(A.n)+'-Listen spielen kaum klassische Feld-Brecher. Setz auf Hand-Traps im Zug des Gegners.</p>')+'</div></div>')]];
  }
+ if(!secs.some(x=>x[0]===VS.u))VS.u='board';
+ h+='<nav class="ptabs vsub" role="tablist" aria-label="Bereiche">'+secs.map(x=>'<button role="tab" data-vu="'+x[0]+'" aria-selected="false"><span aria-hidden="true">'+x[1]+'</span> '+x[2]+'</button>').join('')+'</nav>'+secs.map(x=>x[3]).join('');
  el.innerHTML=h;
  BD=Board(el,P,al);
+ vsSub(VS.u);
 }
+function vsSub(u){VS.u=u;document.querySelectorAll('#vsbody .vsec').forEach(x=>x.hidden=x.dataset.u!==u);document.querySelectorAll('#vsbody [data-vu]').forEach(b=>{const on=b.dataset.vu===u;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(BD&&u!=='board')BD.pause()}
 /* ---------- Mein Deck ---------- */
 const MYK='ygo-mydecks-v1',MYC=new Map();
 let MYL=[];try{MYL=JSON.parse(localStorage.getItem(MYK)||'[]')}catch(e){MYL=[]}
@@ -1785,8 +1875,10 @@ function myDl(){const {dk,e}=MYS;const t='#created by Deck-Guides\n#main\n'+dk.m
 
 function refreshNames(){document.querySelectorAll('[data-n]').forEach(e=>e.textContent=nm(+e.dataset.n));if(BD)BD.refresh()}
 
-function route(){if(PIO){PIO.disconnect();PIO=null}
- const h=location.hash.slice(1),d=D.find(x=>x.s===h);
+function setHH(){const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
+addEventListener('resize',setHH);if('ResizeObserver' in window){const hd0=document.querySelector('header');if(hd0)new ResizeObserver(setHH).observe(hd0)}
+function route(){setHH();if(PIO){PIO.disconnect();PIO=null}clearTimeout(TABT);CUR=null;
+ const h=location.hash.slice(1),hp=h.split('/'),d=D.find(x=>x.s===hp[0]);
  const dl=document.getElementById('dlg');if(dl&&dl.open)dl.close();
  if(BD){BD.stop();BD=null}
  if(h.startsWith('meindeck')){renderNav('my');h.split('/')[1]?myOpen(h):myHome();window.scrollTo(0,0);return}
@@ -1795,9 +1887,9 @@ function route(){if(PIO){PIO.disconnect();PIO=null}
  renderNav(d?d.s:'');
  d?deck(d):home();
  window.scrollTo(0,0);
- if(d)BD=Board(app.querySelector('#board'),d);
+ if(d){BD=Board(app.querySelector('#board'),d);showTab(d,hp[1]||'board')}
  const want=d?deckCards(d):D.flatMap(x=>x.cover);
- loadText(want).then(ch=>{if(ch&&location.hash.slice(1)===h)refreshNames()});
+ loadText(want).then(ch=>{if(ch&&location.hash.slice(1).split('/')[0]===hp[0])refreshNames()});
 }
 
 const dlg=document.getElementById('dlg'),md=document.getElementById('md');
@@ -1810,7 +1902,9 @@ async function open(i){
 }
 document.addEventListener('click',e=>{
  const j=e.target.closest('[data-j]');if(j){e.preventDefault();document.querySelectorAll('.ptabs a').forEach(x=>x.classList.toggle('on',x.dataset.j===j.dataset.j));document.getElementById(j.dataset.j).scrollIntoView({behavior:'smooth'});return}
- const g=e.target.closest('[data-go]');if(g&&BD){BD.go(+g.dataset.go);const bt=document.getElementById('vsboard')||document.getElementById('board');if(bt)bt.scrollIntoView({behavior:'smooth'});return}
+ const tb=e.target.closest('.ptabs [data-tab]');if(tb&&CUR){showTab(CUR,tb.dataset.tab,1);return}
+ const vu=e.target.closest('[data-vu]');if(vu){vsSub(vu.dataset.vu);return}
+ const g=e.target.closest('[data-go]');if(g&&BD){if(CUR){showTab(CUR,'board',1);BD.go(+g.dataset.go);return}if(document.getElementById('vsbody'))vsSub('board');BD.go(+g.dataset.go);const bt=document.getElementById('vsboard')||document.getElementById('board');if(bt)bt.scrollIntoView({behavior:'smooth'});return}
  const t=e.target.closest('[data-t]');if(t){VS.t=t.dataset.t;document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===t));const A=D.find(x=>x.s===VS.a),B=D.find(x=>x.s===VS.b);vsBody(A,B,htList(A,B),htList(B,A));return}
  if(e.target.closest('[data-swap]')){location.hash='#vs/'+VS.b+'/'+VS.a;return}
  if(e.target.closest('[data-myrun]')){myRun();return}
