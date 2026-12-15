@@ -717,6 +717,59 @@ body.noscroll{overflow:hidden}
 @container (max-width:560px){.pick{max-width:96%;padding:8px 9px 10px}.pkh small{font-size:10.5px}.pkc{width:44px}.ctl .skc{display:none}}
 @media(max-width:820px){.up,.three,.myhead,.mrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Wo stoppen? */
+.ckhero{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:center;padding:20px 22px;border-radius:20px;border:1px solid rgba(239,68,68,.45);background:radial-gradient(120% 140% at 0% 0%,rgba(239,68,68,.28),transparent 60%),linear-gradient(135deg,rgba(15,23,42,.9),rgba(2,6,23,.8));box-shadow:0 18px 50px -24px rgba(239,68,68,.55);margin:0 0 30px}
+.ckhero .kick{margin:0 0 4px;font:700 12px/1.2 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fca5a5}
+.ckhero h3{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px;line-height:1.2}
+.ckhero p:last-child{margin:0;color:#e2e8f0;max-width:72ch}
+.ckh3{margin:0 0 14px;font-size:19px}
+.ckl{display:grid;gap:16px;margin:0 0 30px}
+.ck{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;padding:18px 18px 18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(15,23,42,.85),rgba(2,6,23,.76));border:1px solid rgba(255,255,255,.10);transition:border-color .2s,transform .2s}
+.ck:hover{border-color:rgba(255,255,255,.22)}
+.ck.top{border-color:rgba(239,68,68,.55);box-shadow:0 0 0 1px rgba(239,68,68,.2),0 14px 44px -22px rgba(239,68,68,.7)}
+.ckn{position:absolute;top:-10px;left:-8px;z-index:2;font:800 12px/1 Poppins,sans-serif;padding:6px 9px;border-radius:999px;background:#334155;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.ck.top .ckn{background:#ef4444}
+.cka{position:relative;align-self:start}
+.cka button{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}
+.cka img{width:100%;display:block;border-radius:7px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cka em{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-14deg);font:900 17px/1 Poppins,sans-serif;font-style:normal;letter-spacing:.1em;color:#fee2e2;border:2.5px solid #ef4444;border-radius:7px;padding:5px 8px;background:rgba(127,29,29,.78);box-shadow:0 0 18px rgba(239,68,68,.55);pointer-events:none}
+.cks{margin:0 0 6px;font-size:16px;line-height:1.5}
+.cks .go{margin-right:4px}
+.ckt{margin:0 0 10px;font-size:14px;color:#cbd5e1;max-width:78ch}
+.ckw{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 12px;font-size:13px}
+.ckw>span:first-child{color:var(--mute)}
+.ckc{display:inline-flex;align-items:center;gap:6px}
+.ckc small,.ckq h4 small{font:600 11px/1 Poppins,sans-serif;color:var(--mute);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:4px 7px;border-radius:999px;white-space:nowrap}
+.ckm{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;max-width:420px}
+.ckm i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#ef4444);border-radius:99px}
+.ckr{margin:7px 0 10px;font-size:13px;color:var(--mute)}
+.ckr b{color:#fca5a5}
+.ckf{display:flex;flex-wrap:wrap;gap:7px}
+.ckf span{position:relative;width:54px}
+.ckf button{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}
+.ckf img{width:100%;display:block;border-radius:4px;transition:filter .2s}
+.ckf .ko img{filter:grayscale(1) brightness(.4)}
+.ckf .ko::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(45deg,transparent 46%,#ef4444 46%,#ef4444 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#ef4444 46%,#ef4444 54%,transparent 54%);opacity:.9}
+.ckx{margin:10px 0 0}
+.ckmore{margin:-14px 0 30px}
+.ckmore summary{cursor:pointer;display:inline-block;font:600 14px/1 Poppins,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);margin-bottom:16px}
+.ckmore summary:hover{border-color:var(--acc)}
+.ckg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:0 0 22px}
+.ckq{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:14px;background:rgba(2,6,23,.6);border:1px solid rgba(255,255,255,.08)}
+.ckq>button{padding:0;border:0;background:none;cursor:pointer}
+.ckq img{width:100%;display:block;border-radius:5px}
+.ckq .ckp{display:grid;place-items:center;aspect-ratio:59/86;border-radius:5px;background:#111827;font-size:10px;text-align:center;padding:4px;color:var(--mute)}
+.ckq h4{margin:0 0 6px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ckq p{margin:0 0 5px;font-size:13px;color:#e2e8f0}
+.ckq p.note{color:var(--mute);margin:4px 0 0}
+.ckq .ckr{margin:0 0 4px}
+.ckq.miss{opacity:.45}
+.ckbest{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);font-size:13px;line-height:1.7}
+.ckbest>span{font:700 11px/1 Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fca5a5;margin-right:4px}
+.ckbest b{color:#fca5a5;white-space:nowrap}
+.ckbest.none{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:var(--mute)}
+@media(max-width:640px){.ckhero{grid-template-columns:74px minmax(0,1fr);gap:14px;padding:16px}.ck{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px 14px}.cka em{font-size:12px;padding:4px 6px}.ckf span{width:44px}.ckg{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -766,7 +819,7 @@ function renderNav(cur){nav.innerHTML='<a href="#start"'+(cur?'':' aria-current=
 
 function home(){
  const max=D[0].share;
- app.innerHTML='<section class="band"><div class="wrap homehero"><div><h1>Die 20 Decks, die gerade gewinnen, Schritt für Schritt erklärt</h1><p class="lead">Für jedes Deck: der Spielplan als Erster und als Zweiter, die Karten, auf die es ankommt, eine Kombo in Einzelschritten mit Kartenbildern, typische Fehler und die aktuelle Liste. Jede Kombo läuft außerdem live auf einem Spielfeld ab. Tippe auf einen Kartennamen, um Bild und Effekt zu sehen.</p><a class="btn" href="#vs/blue-eyes/elfnote">Matchups vergleichen</a> <a class="btn" style="background:var(--panel);color:var(--ink);border:1px solid var(--line)" href="#meindeck">Mein Deck analysieren</a></div><div class="bars">'+D.map(d=>'<a class="bar" href="#'+d.s+'"><span>'+d.rank+'</span><b>'+esc(d.n)+'</b><span class="t"><i style="width:'+(d.share/max*100)+'%"></i></span><em>'+d.share+'%</em></a>').join('')+'<p class="note">Anteil an 476 Turnier-Tops im TCG seit 12.11.2026</p></div></div></section><section class="band alt"><div class="wrap"><h2>Alle Guides</h2><div class="grid">'+D.map(d=>'<a class="tile" href="#'+d.s+'"><span class="rk">#'+d.rank+'</span><span class="tier t'+(d.share>=10?1:d.share>=3?2:3)+'">T'+(d.share>=10?1:d.share>=3?2:3)+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p><span class="pill">'+d.share+' % Meta</span></div></a>').join('')+'</div></div></section>';
+ app.innerHTML='<section class="band"><div class="wrap homehero"><div><h1>Die 20 Decks, die gerade gewinnen, Schritt für Schritt erklärt</h1><p class="lead">Für jedes Deck: der Spielplan als Erster und als Zweiter, die Karten, auf die es ankommt, eine Kombo in Einzelschritten mit Kartenbildern, typische Fehler und die aktuelle Liste. Jede Kombo läuft außerdem live auf einem Spielfeld ab, und „Wo stoppen?“ zeigt, an welcher Stelle deine Hand-Trap den Gegner am härtesten trifft. Tippe auf einen Kartennamen, um Bild und Effekt zu sehen.</p><a class="btn" href="#vs/blue-eyes/elfnote">Matchups vergleichen</a> <a class="btn" style="background:var(--panel);color:var(--ink);border:1px solid var(--line)" href="#meindeck">Mein Deck analysieren</a></div><div class="bars">'+D.map(d=>'<a class="bar" href="#'+d.s+'"><span>'+d.rank+'</span><b>'+esc(d.n)+'</b><span class="t"><i style="width:'+(d.share/max*100)+'%"></i></span><em>'+d.share+'%</em></a>').join('')+'<p class="note">Anteil an 476 Turnier-Tops im TCG seit 12.11.2026</p></div></div></section><section class="band alt"><div class="wrap"><h2>Alle Guides</h2><div class="grid">'+D.map(d=>'<a class="tile" href="#'+d.s+'"><span class="rk">#'+d.rank+'</span><span class="tier t'+(d.share>=10?1:d.share>=3?2:3)+'">T'+(d.share>=10?1:d.share>=3?2:3)+'</span><img loading="lazy" src="'+IMG(d.cover[0],'cards_cropped')+'" alt=""><div><h3>'+esc(d.n)+'</h3><p>'+esc(d.style)+' · '+d.tops+' Tops</p><span class="pill">'+d.share+' % Meta</span></div></a>').join('')+'</div></div></section>';
  document.title='Yu-Gi-Oh! Deck-Guides';
 }
 
@@ -797,14 +850,15 @@ function deck(d){
   '<div class="pstats">'+[['b',d.share+' %','Meta-Anteil'],['g',d.tops,'Tops'],['t',d.lists,'Listen'],['o',c.steps.length,'Kombo-Schritte'],['v',d.key.length,'Kernkarten'],['r','●'.repeat(d.diff)+'○'.repeat(3-d.diff),diff]].map(x=>'<div class="ps '+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join('')+'</div></div>'+
   '<div class="fan mini">'+d.cover.map(i=>pic(i,'cards')).join('')+'</div></div>'+
   '<p class="psum">'+rich(d.sum)+'</p></div>'+
-  '<nav class="ptabs jump" aria-label="Abschnitte"><a href="#'+d.s+'" data-j="board" class="on">▶ Live-Board</a><a href="#vs/'+d.s+'/'+(d.s==='elfnote'?'angelechy':'elfnote')+'">⇄ Matchups</a><a href="#'+d.s+'" data-j="plan">◆ Spielplan</a><a href="#'+d.s+'" data-j="karten">▦ Kernkarten</a><a href="#'+d.s+'" data-j="kombo">↯ Kombo</a><a href="#'+d.s+'" data-j="tipps">✦ Tipps</a><a href="#'+d.s+'" data-j="liste">☰ Deckliste</a></nav>'+
+  '<nav class="ptabs jump" aria-label="Abschnitte"><a href="#'+d.s+'" data-j="board" class="on">▶ Live-Board</a><a href="#vs/'+d.s+'/'+(d.s==='elfnote'?'angelechy':'elfnote')+'">⇄ Matchups</a><a href="#'+d.s+'" data-j="plan">◆ Spielplan</a><a href="#'+d.s+'" data-j="karten">▦ Kernkarten</a><a href="#'+d.s+'" data-j="kombo">↯ Kombo</a><a href="#'+d.s+'" data-j="stopp">⛔ Stoppen</a><a href="#'+d.s+'" data-j="tipps">✦ Tipps</a><a href="#'+d.s+'" data-j="liste">☰ Deckliste</a></nav>'+
   '<div class="steps4" id="prog"></div></div></section>'+
 '<section class="band alt" id="board"><div class="wrap"><h2>Live-Board: '+esc(c.t)+'</h2><p class="note" style="margin:-8px 0 18px">Drück auf ▶ und die Kombo läuft wie im Simulator ab: mit Effekt-Anzeige, Kette und allen Animationen. Links stehen alle Züge mit Herkunft und Ziel, darüber der Kartenleser: Fahr mit der Maus über eine Karte, um ihren Effekt zu lesen. „Baum“ zeigt alle Züge auf einen Blick, „Vollbild“ öffnet den Player über den ganzen Bildschirm, mit „Lernen“ spielst du die Kombo selbst nach.</p>'+boardHTML(d)+'</div></section>'+
  '<section class="band" id="plan"><div class="wrap"><h2>Spielplan</h2><div class="two"><div class="box"><h3>Wenn du beginnst</h3><p>'+rich(d.first)+'</p></div><div class="box"><h3>Wenn du als Zweiter spielst</h3><p>'+rich(d.second)+'</p></div></div></div></section>'+
  '<section class="band alt" id="karten"><div class="wrap"><h2>Karten, auf die es ankommt</h2><div class="keys">'+d.key.map(k=>'<div class="key">'+pic(k[0])+'<div><h3 data-n="'+k[0]+'">'+esc(nm(k[0]))+'</h3><p>'+rich(k[1])+'</p></div></div>').join('')+'</div></div></section>'+
  '<section class="band" id="kombo"><div class="wrap"><h2>Kombo Schritt für Schritt: '+esc(c.t)+'</h2><div class="hand"><span>Starthand:</span>'+c.hand.map(i=>pic(i)).join('')+'<span>+ beliebige Karten</span></div><ol class="steps">'+c.steps.map(s=>'<li class="st"><div><div class="row">'+s[0].map(i=>pic(i)).join('')+'</div><p>'+rich(s[1])+'</p></div></li>').join('')+'</ol><div class="end"><h3>Dein Feld am Ende</h3><div class="endrow">'+c.end.map(i=>pic(i)).join('')+'</div><p>'+rich(c.et)+'</p></div><p class="note">Beispiel-Linie aus den aktuellen Listen. Mit anderen Starthänden spielst du andere Reihenfolgen.</p>'+moreCombos(d)+'</div></section>'+
- '<section class="band alt" id="tipps"><div class="wrap"><div class="two"><div class="box"><h3>Tipps</h3><ul class="li">'+d.tips.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div><div class="box"><h3>Darauf musst du achten</h3><ul class="li">'+d.weak.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div></div></div></section>'+
- '<section class="band" id="liste"><div class="wrap"><h2>Was in den Listen steckt</h2><p class="note" style="margin:-8px 0 16px">Anteil der '+d.lists+' Top-Listen, die die Karte spielen, und durchschnittliche Anzahl.</p><div class="ratios">'+d.main.map(m=>'<div class="ra"><button class="nm" data-i="'+m[0]+'" data-n="'+m[0]+'">'+esc(nm(m[0]))+'</button><span class="t"><i style="width:'+m[1]+'%;background:var(--'+({spell:'spell',trap:'trap',xtra:'xtra'}[kind(m[0])]||'mon')+')"></i></span><em>'+m[1]+'% · ×'+m[2].toFixed(1)+'</em></div>').join('')+'</div><h3 style="margin:26px 0 10px">Häufig im Side Deck</h3><div class="side">'+d.side.map(s=>chip(s[0])+'<span class="note" style="margin:0 6px 0 -2px">'+s[1]+'%</span>').join('')+'</div></div></section>';
+ '<section class="band alt" id="stopp"><div class="wrap"><h2>Wo stoppen? So hältst du '+esc(d.n)+' auf</h2><p class="lead">Wenn dein Gegner '+esc(d.n)+' spielt: An diesen Stellen der Kombo trifft eine Hand-Trap am härtesten. Durchgestrichene Karten fehlen dem Gegner danach im Endfeld. Tippe auf „Schritt“, um die Stelle auf dem Live-Board zu sehen.</p>'+stopHTML(d,{name:d.n})+'</div></section>'+
+ '<section class="band" id="tipps"><div class="wrap"><div class="two"><div class="box"><h3>Tipps</h3><ul class="li">'+d.tips.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div><div class="box"><h3>Darauf musst du achten</h3><ul class="li">'+d.weak.map(t=>'<li>'+rich(t)+'</li>').join('')+'</ul></div></div></div></section>'+
+ '<section class="band alt" id="liste"><div class="wrap"><h2>Was in den Listen steckt</h2><p class="note" style="margin:-8px 0 16px">Anteil der '+d.lists+' Top-Listen, die die Karte spielen, und durchschnittliche Anzahl.</p><div class="ratios">'+d.main.map(m=>'<div class="ra"><button class="nm" data-i="'+m[0]+'" data-n="'+m[0]+'">'+esc(nm(m[0]))+'</button><span class="t"><i style="width:'+m[1]+'%;background:var(--'+({spell:'spell',trap:'trap',xtra:'xtra'}[kind(m[0])]||'mon')+')"></i></span><em>'+m[1]+'% · ×'+m[2].toFixed(1)+'</em></div>').join('')+'</div><h3 style="margin:26px 0 10px">Häufig im Side Deck</h3><div class="side">'+d.side.map(s=>chip(s[0])+'<span class="note" style="margin:0 6px 0 -2px">'+s[1]+'%</span>').join('')+'</div></div></section>';
  document.title=d.n+' Deck-Guide';
  trackProgress(d);
 }
@@ -1317,6 +1371,114 @@ function htRow(r,stepsName){
  return '<div class="htr'+(hit?'':' miss')+'">'+pic(r.i)+'<div><h3 data-n="'+r.i+'">'+esc(nm(r.i))+'</h3><p class="pc">'+(r.pct?r.pct+'% der Listen · Ø '+r.cp.toFixed(1):'nur im Side Deck')+(r.side?' · Side '+r.side+'%':'')+'</p><p>'+h.d+'</p>'+
   (hit?'<p class="hit">Trifft '+stepsName+': '+r.hits.map(([s,w])=>'<button class="go" data-go="'+(s+1)+'">Schritt '+(s+1)+'</button> '+esc(w)).join('<br>')+'</p><p class="tip"><b>Tipp:</b> '+h.tip+'</p>':'<p class="hit">Trifft diese Beispiel-Kombo nicht.</p>')+'</div></div>';
 }
+/* ---------- Wo stoppen? ---------- */
+const STOPN={
+ 'Ash Blossom & Joyous Spring':{f:r=>r.search||r.deckSS||r.mill},
+ 'Effect Veiler':{f:r=>r.fieldEff},
+ 'Infinite Impermanence':{f:r=>r.fieldEff},
+ 'Dominus Purge':{f:r=>r.search},
+ 'Dominus Impulse':{f:r=>r.ssEff},
+ 'Skull Meister':{f:r=>r.gyEff},
+ 'D.D. Crow':{f:r=>r.gyEff},
+ 'Ghost Belle & Haunted Mansion':{f:r=>r.gyRec},
+ 'Ghost Ogre & Snow Rabbit':{f:r=>r.fieldEff||r.stEff,kill:1}
+};
+const STOPUSE={
+ 'Ash Blossom & Joyous Spring':'Warte auf die Suche, die das Feld trägt. Die erste Suche ist oft nur ein Köder.',
+ 'Effect Veiler':'Als Antwort auf den Effekt spielen, solange das Monster noch auf dem Feld liegt.',
+ 'Infinite Impermanence':'Aus der Hand nur, solange du keine Karten auf dem Feld hast.',
+ 'Dominus Purge':'Wirkt wie Ash gegen Suchen, ist aber eine Falle aus der Hand.',
+ 'Dominus Impulse':'Trifft nur Effekte, die beschwören. Link-, Synchro- und Xyz-Beschwörungen nicht.',
+ 'Skull Meister':'Trifft nur Effekte, die im Friedhof aktiviert werden.',
+ 'D.D. Crow':'Du kannst das wichtige Ziel auch schon vorher aus dem Friedhof nehmen.',
+ 'Ghost Belle & Haunted Mansion':'Trifft Effekte, die Karten aus dem Friedhof holen oder verbannen.',
+ 'Ghost Ogre & Snow Rabbit':'Der Effekt löst trotzdem auf. Lohnt sich nur, wenn die Karte danach noch gebraucht wird.',
+ 'Droll & Lock Bird':'Erst nach der ersten Suche spielen, dann fallen alle weiteren weg.',
+ 'Nibiru, the Primal Being':'Erst nach der 5. Beschwörung. Je mehr der Gegner schon liegen hat, desto besser.',
+ 'Mulcharmy Fuwalos':'So früh wie möglich spielen, dann zählt jede Beschwörung.',
+ 'Mulcharmy Purulia':'So früh wie möglich spielen, dann zählt jede Beschwörung aus der Hand.'
+};
+const STOPX=['Droll & Lock Bird','Nibiru, the Primal Being','Mulcharmy Fuwalos','Mulcharmy Purulia'];
+const CIX=new Map();const cIdx=n=>{if(!CIX.has(n)){let f=-1;for(let i=0;i<C.length;i++)if(C[i][0]===n){f=i;break}CIX.set(n,f)}return CIX.get(n)};
+let HTPOP=null;
+function htPop(){if(HTPOP)return HTPOP;HTPOP={};const tot=D.reduce((a,d)=>a+d.share,0)||1;
+ for(const n of [...Object.keys(STOPN),...STOPX]){let s=0;for(const d of D){const m=d.main.find(x=>C[x[0]][0]===n);if(m)s+=d.share*m[1]/100}HTPOP[n]=Math.round(s/tot*100)}return HTPOP}
+const fieldZ=z=>/^(m\d|s\d|e\d|f)$/.test(z.split('+')[0]);
+function stopSim(d,o){o=o||{};
+ const O=new Map(),A=new Map(),fail=[];
+ d.board.hand.forEach(([k,i])=>{O.set(k,{z:'h',i});A.set(k,{z:'h',i})});
+ d.board.steps.forEach((st,s)=>{
+  const cs=d.combo.steps[s][0];
+  let bad=!!(o.stop&&o.stop.has(s));
+  if(!bad){const seen=new Set();for(const [k] of st){if(seen.has(k))continue;seen.add(k);const a=O.get(k),b=A.get(k);if((a&&a.z)!==(b&&b.z)){bad=true;break}}}
+  if(!bad)for(const i of cs){if(typeof i!=='number'||i<0)continue;const ks=[...O].filter(([k,v])=>v.i===i&&!/^(d|gone)$/.test(v.z.split('+')[0]));if(ks.length&&!ks.some(([k,v])=>{const b=A.get(k);return b&&b.z===v.z})){bad=true;break}}
+  for(const [k,i,z] of st)O.set(k,{z,i});
+  if(bad){fail.push(s);
+   if(o.stop&&o.stop.has(s))for(const [k,i,z] of st){const a=A.get(k);if(a&&a.z==='h'&&/^m\d/.test(z)){A.set(k,{z,i});break}}}
+  else{for(const [k,i,z] of st)A.set(k,{z,i});
+   if(o.kill===s)for(const [k,v] of A)if(v.i===cs[0]&&fieldZ(v.z)){A.set(k,{z:'g',i:v.i});break}}
+  if(o.wipe===s)for(const [k,v] of A)if(/^[me]\d/.test(v.z))A.set(k,{z:'g',i:v.i});
+ });
+ const end=[...O].filter(([k,v])=>fieldZ(v.z)).map(([k,v])=>({k,i:v.i,lost:!(A.get(k)&&A.get(k).z===v.z)}));
+ const extra=[...new Set([...A].filter(([k,v])=>fieldZ(v.z)&&!(O.get(k)&&O.get(k).z===v.z)).map(([k,v])=>v.i))].filter(i=>typeof i==='number'&&i>=0);
+ return {fail,end,lost:end.filter(e=>e.lost).length,extra};
+}
+function chokes(d){
+ if(d._ck)return d._ck;
+ const X=analyze(d),base=stopSim(d),key=new Set(d.combo.end);
+ const sc=R=>R.end.filter(e=>e.lost&&key.has(e.i)).length*3+R.lost+R.fail.length*.5;
+ const rows=[];
+ X.forEach(r=>{
+  const by=Object.keys(STOPN).filter(n=>!STOPN[n].kill&&STOPN[n].f(r)),kb=Object.keys(STOPN).filter(n=>STOPN[n].kill&&STOPN[n].f(r));
+  if(by.length){const R=stopSim(d,{stop:new Set([r.s])});if(R.lost||R.fail.length>1)rows.push({s:r.s,by,R,sc:sc(R),mode:'neg'})}
+  if(kb.length){const R=stopSim(d,{kill:r.s});if(R.lost)rows.push({s:r.s,by:kb,R,sc:sc(R),mode:'kill'})}
+ });
+ const fs=X.find(r=>r.search),later=fs?X.filter(r=>r.search&&r.s>fs.s).map(r=>r.s):[];
+ let droll=fs&&later.length?{s:fs.s,R:stopSim(d,{stop:new Set(later)}),n:later.length}:null;
+ if(droll){droll.sc=sc(droll.R);if(!droll.sc)droll=null}
+ const n5=X.find(r=>r.cum>=5);let nib=n5?{s:n5.s,R:stopSim(d,{wipe:n5.s})}:null;
+ if(nib){nib.sc=sc(nib.R);if(!nib.R.lost)nib=null}
+ return d._ck={base,endN:base.end.length,rows,droll,nib,fw:X.reduce((a,r)=>a+r.fromDX,0),pu:X.reduce((a,r)=>a+r.fromH,0)};
+}
+const actorOf=(d,s)=>{const cs=d.combo.steps[s][0];return cs.find(i=>typeof i==='number'&&i>=0)};
+function stopBest(d,allow){
+ const K=chokes(d),ok=n=>!allow||allow.has(n),best=new Map();
+ K.rows.forEach(r=>{const by=r.by.filter(ok);if(!by.length)return;const p=best.get(r.s);if(!p||r.sc>p.sc)best.set(r.s,Object.assign({},r,{by}))});
+ return [...best.values()].sort((a,b)=>b.sc-a.sc||b.by.length-a.by.length||a.s-b.s);
+}
+function stopHTML(d,o){o=o||{};
+ const K=chokes(d),allow=o.allow||null,ok=n=>!allow||allow.has(n),pop=htPop(),opp=!!o.opp;
+ const list=stopBest(d,allow);
+ const lab=n=>allow?allow.get(n):(pop[n]?pop[n]+' % der Meta':'');
+ const hc=n=>{const i=cIdx(n);return '<span class="ckc">'+(i>=0?chip(i):'<span class="c">'+esc(n)+'</span>')+(lab(n)?'<small>'+lab(n)+'</small>':'')+'</span>'};
+ const endRow=R=>'<div class="ckf">'+R.end.map(e=>'<span'+(e.lost?' class="ko" title="Fehlt danach"':'')+'>'+pic(e.i)+'</span>').join('')+'</div>';
+ const dmg=R=>{const p=K.endN?Math.round(R.lost/K.endN*100):0;return '<div class="ckm" role="img" aria-label="'+R.lost+' von '+K.endN+' Karten im Endfeld fehlen"><i style="width:'+p+'%"></i></div><p class="ckr"><b>'+(R.lost?'−'+R.lost+' von '+K.endN:'0 von '+K.endN)+'</b> Karten im Endfeld'+(R.fail.length?' · '+R.fail.length+' Schritt'+(R.fail.length>1?'e':'')+' der Kombo fallen weg':'')+'</p>'};
+ const ext=R=>R.extra.length?'<p class="note ckx">Stattdessen '+(R.extra.length>1?'liegen':'liegt')+' auf dem Feld: '+R.extra.map(chip).join(' ')+'</p>':'';
+ const verb=r=>r.mode==='kill'?(opp?'Zerstört':'Zerstöre'):(opp?'Gestoppt':'Stoppe');
+ const row=(r,j)=>{const a=actorOf(d,r.s);return '<article class="ck'+(j===0?' top':'')+'"><span class="ckn">#'+(j+1)+'</span><div class="cka">'+(a!=null?pic(a):'')+'<em>'+(r.mode==='kill'?'WEG':'STOP')+'</em></div><div class="ckb"><p class="cks"><button class="go" data-go="'+(r.s+1)+'">Schritt '+(r.s+1)+'</button> '+verb(r)+' '+(a!=null?'<b data-n="'+a+'">'+esc(nm(a))+'</b>':'diesen Schritt')+'</p><p class="ckt">'+rich(d.combo.steps[r.s][1])+'</p><p class="ckw"><span>'+(r.mode==='kill'?'Zerstört mit':opp?'Mit':'Damit')+':</span>'+r.by.map(hc).join('')+'</p>'+dmg(r.R)+endRow(r.R)+ext(r.R)+'</div></article>'};
+ const who=esc(o.name||'Gegner');
+ // per hand-trap tiles
+ const names=[...new Set([...Object.keys(STOPN),...STOPX])].filter(ok).filter(n=>allow||pop[n]>0||cIdx(n)>=0);
+ const tiles=names.map(n=>{
+  let best=null,txt='',R=null,s=null;
+  if(STOPN[n]){best=list.filter(r=>r.by.includes(n))[0];if(best){R=best.R;s=best.s;const a=actorOf(d,s);txt=(best.mode==='kill'?(opp?'Zerstört ':'Zerstöre '):(opp?'Stoppt ':'Stoppe '))+(a!=null?chip(a):'den Effekt')+' in <button class="go" data-go="'+(s+1)+'">Schritt '+(s+1)+'</button>'}}
+  else if(n==='Droll & Lock Bird'&&K.droll){R=K.droll.R;s=K.droll.s;best=K.droll;txt='Nach der ersten Suche in <button class="go" data-go="'+(s+1)+'">Schritt '+(s+1)+'</button>: '+K.droll.n+' weitere Suche'+(K.droll.n>1?'n fallen':' fällt')+' weg'}
+  else if(n==='Nibiru, the Primal Being'&&K.nib){R=K.nib.R;s=K.nib.s;best=K.nib;txt='Nach der 5. Beschwörung in <button class="go" data-go="'+(s+1)+'">Schritt '+(s+1)+'</button> alle Monster opfern'}
+  else if(n==='Mulcharmy Fuwalos'&&K.fw){txt=opp?'Zieht bis zum Ende deiner Kombo <b>'+K.fw+'</b> Karte'+(K.fw>1?'n':'')+'. Hör früher auf, wenn es zu viele werden.':'Ziehst bis zum Ende der Kombo <b>'+K.fw+'</b> Karte'+(K.fw>1?'n':'')+'. Stoppt nichts, aber zwingt den Gegner, früher aufzuhören.';best={sc:K.fw}}
+  else if(n==='Mulcharmy Purulia'&&K.pu){txt=(opp?'Zieht bis zum Ende deiner Kombo <b>':'Ziehst bis zum Ende der Kombo <b>')+K.pu+'</b> Karte'+(K.pu>1?'n':'')+'.';best={sc:K.pu}}
+  const i=cIdx(n),h=HT[n];
+  return {n,sc:best?best.sc:-1,html:'<div class="ckq'+(best?'':' miss')+'">'+(i>=0?pic(i):'<span class="ckp">'+esc(n)+'</span>')+'<div><h4>'+(i>=0?'<span data-n="'+i+'">'+esc(nm(i))+'</span>':esc(n))+(lab(n)?' <small>'+lab(n)+'</small>':'')+'</h4>'+(best?'<p>'+txt+'</p>'+(R?'<p class="ckr"><b>'+(R.lost?'−'+R.lost+' von '+K.endN:'0 von '+K.endN)+'</b> Karten im Endfeld</p>':'')+((opp?h&&h.tip:STOPUSE[n])?'<p class="note">'+(opp?h.tip:STOPUSE[n])+'</p>':''):'<p class="note">Trifft diese Kombo nicht.</p>')+'</div></div>'};
+ }).sort((a,b)=>b.sc-a.sc);
+ if(!list.length&&!tiles.some(t=>t.sc>=0))return '<p>'+(allow?(opp?'Keine der Hand-Traps von '+who+' trifft diese Beispiel-Kombo.':'Keine deiner Hand-Traps trifft diese Beispiel-Kombo.'):'Diese Beispiel-Kombo bietet keinen klaren Stopp-Punkt für Hand-Traps.')+'</p>';
+ const top=list[0],ta=top?actorOf(d,top.s):null;
+ const tk=top&&top.mode==='kill';
+ const hero=top?'<div class="ckhero"><div class="cka">'+(ta!=null?pic(ta):'')+'<em>'+(tk?'WEG':'STOP')+'</em></div><div><p class="kick">'+(opp?'Hier trifft dich '+who+' am härtesten':'Der wichtigste Stopp')+'</p><h3>'+(opp?'Schütze ':tk?'Zerstöre ':'Halte ')+(ta!=null?'<span data-n="'+ta+'">'+esc(nm(ta))+'</span>':'diesen Schritt')+' in Schritt '+(top.s+1)+(opp||tk?'':' auf')+'</h3><p>'+(opp?'Trifft '+who+' hier, fehlen dir ':'Dann fehlen ')+top.R.lost+' von '+K.endN+' Karten im Endfeld'+(opp?'':' von '+who)+(top.R.fail.length?' und '+top.R.fail.length+' Schritt'+(top.R.fail.length>1?'e':'')+' der Kombo fallen weg':'')+'. '+(opp?'Leg vorher einen Köder oder halte eine Ausweichlinie bereit.':'Spar deine Hand-Trap für genau diesen Moment, auch wenn der Gegner vorher etwas Kleineres aktiviert.')+'</p></div></div>':'';
+ const head=list.slice(0,4),rest=list.slice(4);
+ return hero+(list.length?'<h3 class="ckh3">'+(opp?'Diese Schritte musst du schützen':'Die Karten, die du aufhalten musst')+'</h3><div class="ckl">'+head.map(row).join('')+'</div>'+(rest.length?'<details class="ckmore"><summary>Alle '+list.length+' Stopp-Punkte anzeigen</summary><div class="ckl">'+rest.map((r,j)=>row(r,j+4)).join('')+'</div></details>':''):'')+
+  '<h3 class="ckh3">'+(opp?'Womit '+who+' dich trifft':'Wann du welche Hand-Trap einsetzt')+'</h3><div class="ckg">'+tiles.map(t=>t.html).join('')+'</div>'+
+  '<p class="note">Die Rechnung folgt der Beispiel-Kombo: Fällt ein Schritt weg, fehlen alle Karten, die danach darauf aufbauen. Gute Spieler haben Ausweichlinien und zweite Starter. Ein Stopp am Anfang wirkt deshalb nur voll, wenn kein zweiter Starter auf der Hand ist.</p>';
+}
+const htAllow=(X,withSide)=>{const m=new Map();X.main.forEach(x=>{const n=C[x[0]][0];if((STOPN[n]||STOPX.includes(n))&&x[1]>0&&!m.has(n))m.set(n,x[1]+' % der Listen')});if(withSide)X.side.forEach(x=>{const n=C[x[0]][0];if((STOPN[n]||STOPX.includes(n))&&!m.has(n))m.set(n,'Side '+x[1]+' %')});return m};
 function vs(){
  const A=D.find(x=>x.s===VS.a),B=D.find(x=>x.s===VS.b);
  const opt=s=>D.map(d=>'<option value="'+d.s+'"'+(d.s===s?' selected':'')+'>'+esc(d.n)+'</option>').join('');
@@ -1352,11 +1514,13 @@ function vsBody(A,B,rA,rB){
   P=A;al=alertsOf(rB,A.board.steps.length);
   const inB=rB.filter(r=>r.pct>0);
   h='<h2>Du beginnst mit '+esc(A.n)+'</h2><p class="note" style="margin:-8px 0 18px">So kann '+esc(B.n)+' deine Kombo stören. Die Prozente zeigen, wie viele '+esc(B.n)+'-Listen die Karte im Main Deck spielen. Tippe auf einen Schritt, um ihn auf dem Board zu sehen.</p><div class="hts">'+inB.map(r=>htRow(r,'deine Kombo')).join('')+'</div>'+
+   '<h2>Wo '+esc(B.n)+' dich stoppen will</h2><p class="note" style="margin:-8px 0 18px">Gerechnet mit den Hand-Traps, die '+esc(B.n)+'-Listen im Main Deck spielen. Rot durchgestrichen: was dir danach im Endfeld fehlt.</p>'+stopHTML(A,{allow:htAllow(B),opp:1,name:B.n})+
    '<h2 id="vsboard">Deine Kombo mit allen Störpunkten</h2>'+boardHTML(A);
  }else{
   P=B;al=alertsOf(rA,B.board.steps.length);
   const inA=rA.filter(r=>r.pct>0),brk=[...A.main.map(m=>[m[0],m[1],1]),...A.side.map(s=>[s[0],s[1],0])].filter(x=>BRK[C[x[0]][0]]);
   h='<h2>'+esc(B.n)+' beginnt</h2><p class="note" style="margin:-8px 0 18px">So störst du die Kombo von '+esc(B.n)+' mit den Hand-Traps aus deinem '+esc(A.n)+'-Deck.</p><div class="hts">'+inA.map(r=>htRow(r,'die Kombo')).join('')+'</div>'+
+   '<h2>Wo du '+esc(B.n)+' stoppst</h2><p class="note" style="margin:-8px 0 18px">Gerechnet mit den Hand-Traps aus deinen '+esc(A.n)+'-Listen, Main und Side Deck. Rot durchgestrichen: was '+esc(B.n)+' danach im Endfeld fehlt.</p>'+stopHTML(B,{allow:htAllow(A,1),name:B.n})+
    '<h2 id="vsboard">Die Kombo von '+esc(B.n)+' mit deinen Störpunkten</h2>'+boardHTML(B)+
    '<div class="two" style="margin-top:30px"><div class="box"><h3>Das Feld, gegen das du spielst</h3><div class="endrow">'+B.combo.end.map(i=>pic(i)).join('')+'</div><p>'+rich(B.combo.et)+'</p></div>'+
    '<div class="box"><h3>Damit brichst du das Feld</h3>'+(brk.length?'<ul class="li">'+brk.map(x=>'<li>'+chip(x[0])+' <span class="pc">'+(x[2]?x[1]+'% der Listen':'Side '+x[1]+'%')+'</span><br>'+BRK[C[x[0]][0]]+'</li>').join('')+'</ul>':'<p>'+esc(A.n)+'-Listen spielen kaum klassische Feld-Brecher. Setz auf Hand-Traps im Zug des Gegners.</p>')+'</div></div>';
@@ -1609,9 +1773,13 @@ function myMu(){
  const X={main:[...M.keys()].filter(i=>HT[C[i][0]]).map(i=>[i,100,M.get(i)]),side:[...S.keys()].filter(i=>HT[C[i][0]]).map(i=>[i,100])};
  const el=document.getElementById('mymu');
  if(!X.main.length&&!X.side.length){el.innerHTML='<p>In deinem Deck sind keine Hand-Traps, für die die Seite Störpunkte kennt (zum Beispiel Ash Blossom, Effect Veiler, Infinite Impermanence, Ghost Ogre, Droll &amp; Lock Bird, Nibiru oder die Mulcharmy-Karten).</p>';return}
+ const MA=new Map();X.main.forEach(x=>{const n=C[x[0]][0];if(STOPN[n]||STOPX.includes(n))MA.set(n,'×'+x[2])});
  el.innerHTML='<div class="mtab">'+D.map(Y=>{const rows=htList(X,Y),m=rows.filter(r=>r.pct>0),h=m.filter(r=>r.hits.length),sd=rows.filter(r=>!r.pct&&r.side&&r.hits.length);
-  return '<div class="mrow"><div><a href="#'+Y.s+'">'+esc(Y.n)+'</a><span class="note" style="margin:0;display:block">'+Y.share+' % Meta</span><span class="sc">'+h.length+' / '+m.length+'</span><span class="note" style="margin:0">Hand-Traps greifen</span></div><div>'+(h.length?'<ul class="cl">'+h.map(r=>'<li><span>'+chip(r.i)+' ×'+r.cp+'</span><em>'+r.hits.map(([s,w])=>'Schritt '+(s+1)+': '+esc(w)).join('<br>')+'</em></li>').join('')+'</ul>':'<p style="margin:0">Keine deiner Main-Deck-Hand-Traps trifft die Beispiel-Kombo von '+esc(Y.n)+'.</p>')+(sd.length?'<p class="note">Aus deinem Side würden zusätzlich greifen: '+sd.map(r=>chip(r.i)).join(' ')+'</p>':'')+'</div></div>'}).join('')+'</div>';
+  return '<div class="mrow"><div><a href="#'+Y.s+'">'+esc(Y.n)+'</a><span class="note" style="margin:0;display:block">'+Y.share+' % Meta</span><span class="sc">'+h.length+' / '+m.length+'</span><span class="note" style="margin:0">Hand-Traps greifen</span></div><div>'+(h.length?'<ul class="cl">'+h.map(r=>'<li><span>'+chip(r.i)+' ×'+r.cp+'</span><em>'+r.hits.map(([s,w])=>'Schritt '+(s+1)+': '+esc(w)).join('<br>')+'</em></li>').join('')+'</ul>':'<p style="margin:0">Keine deiner Main-Deck-Hand-Traps trifft die Beispiel-Kombo von '+esc(Y.n)+'.</p>')+(sd.length?'<p class="note">Aus deinem Side würden zusätzlich greifen: '+sd.map(r=>chip(r.i)).join(' ')+'</p>':'')+myStop(Y,MA)+'</div></div>'}).join('')+'</div>';
 }
+function myStop(Y,MA){if(!MA.size)return '';const b=stopBest(Y,MA)[0],K=chokes(Y);
+ if(!b)return '<p class="ckbest none">Kein Stopp-Punkt mit deinen Hand-Traps.</p>';const a=actorOf(Y,b.s);
+ return '<p class="ckbest"><span>Bester Stopp</span> '+(b.mode==='kill'?'Zerstöre ':'Stoppe ')+(a!=null?chip(a):'den Effekt')+' in Schritt '+(b.s+1)+' mit '+b.by.map(n=>{const i=cIdx(n);return i>=0?chip(i):esc(n)}).join(' oder ')+' <b>−'+b.R.lost+' von '+K.endN+'</b> im Endfeld</p>'}
 function myFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('mytxt').value=r.result;const n=document.getElementById('myname');if(!n.value)n.value=f.name.replace(/\.(ydk|txt)$/i,'');myRun()};r.readAsText(f)}
 function myDl(){const {dk,e}=MYS;const t='#created by Deck-Guides\n#main\n'+dk.main.map(i=>C[i][1]).join('\n')+'\n#extra\n'+dk.extra.map(i=>C[i][1]).join('\n')+'\n!side\n'+dk.side.map(i=>C[i][1]).join('\n')+'\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=(e.name||'deck').replace(/[\\/:*?"<>|]/g,'')+'.ydk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
@@ -1642,7 +1810,7 @@ async function open(i){
 }
 document.addEventListener('click',e=>{
  const j=e.target.closest('[data-j]');if(j){e.preventDefault();document.querySelectorAll('.ptabs a').forEach(x=>x.classList.toggle('on',x.dataset.j===j.dataset.j));document.getElementById(j.dataset.j).scrollIntoView({behavior:'smooth'});return}
- const g=e.target.closest('[data-go]');if(g&&BD){BD.go(+g.dataset.go);document.getElementById('vsboard').scrollIntoView({behavior:'smooth'});return}
+ const g=e.target.closest('[data-go]');if(g&&BD){BD.go(+g.dataset.go);const bt=document.getElementById('vsboard')||document.getElementById('board');if(bt)bt.scrollIntoView({behavior:'smooth'});return}
  const t=e.target.closest('[data-t]');if(t){VS.t=t.dataset.t;document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===t));const A=D.find(x=>x.s===VS.a),B=D.find(x=>x.s===VS.b);vsBody(A,B,htList(A,B),htList(B,A));return}
  if(e.target.closest('[data-swap]')){location.hash='#vs/'+VS.b+'/'+VS.a;return}
  if(e.target.closest('[data-myrun]')){myRun();return}
